@@ -172,7 +172,7 @@ test('expanded plain summaries use shared highlight text or paper copy before th
       const needsPlain = /paper-2609-0000[135]"/.test(card);
       assert.equal(card.includes('class="dp-plain-summary"'), needsPlain);
       if (!needsPlain) continue;
-      assert.match(card, /<strong>通俗速览<\/strong>/);
+      assert.match(card, /<span class="dp-guide-label">研究概览<\/span>/);
       assert.ok(card.indexOf('class="dp-plain-summary"') < card.indexOf('class="dp-abstract"'));
       assert.doesNotMatch(card.slice(0, card.indexOf('class="dp-abstract"')), /<details| hidden/);
       assert.match(card, card.includes('paper-2609-00001"') ? /先说明研究问题/ : /Important result/);
@@ -189,7 +189,7 @@ test('legacy papers without either source have no empty plain-summary panel', ()
   const digest = fixture();
   delete digest.highlights;
   const html = page(prepareDigest(digest));
-  assert.doesNotMatch(html, /dp-plain-summary|通俗速览/);
+  assert.doesNotMatch(html, /dp-plain-summary|研究概览/);
   assert.equal((html.match(/class="dp-abstract"/g) || []).length, digest.papers.length);
 });
 

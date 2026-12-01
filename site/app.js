@@ -53,7 +53,7 @@
       <h3>${paper.html.title}</h3>
       <p class="dp-authors">${escape(paper.authors.join(', '))}</p>
       <p class="dp-dates">Submitted ${escape(paper.submitted)} · Updated ${escape(paper.updated)} · v${paper.version}</p>
-      ${paper.html.plain_summary ? `<div class="dp-plain-summary" lang="zh-CN"><strong>通俗速览</strong><div class="dp-plain-text">${paper.html.plain_summary}</div></div>` : ''}
+      ${paper.html.plain_summary ? `<div class="dp-plain-summary" lang="zh-CN"><span class="dp-guide-label">研究概览</span><div class="dp-plain-text">${paper.html.plain_summary}</div></div>` : ''}
       <span class="dp-guide-label">SUMMARY</span>
       <div class="dp-abstract" lang="zh-CN">${paper.html.summary}</div>
       <div class="dp-reason" lang="zh-CN"><strong>推荐理由</strong>　<span>${paper.html.reason}</span></div>
