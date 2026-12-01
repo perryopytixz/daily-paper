@@ -153,9 +153,16 @@ test('group-only highlights work and empty sections are omitted', () => {
   assert.equal(new Set(paperIds(html)).size, digest.papers.length);
 });
 
-test('Chinese summary and recommendation precede the collapsed original abstract', () => {
-  const html = page(prepareDigest(fixture()));
+test('full guides keep Chinese text and the original abstract inside a native disclosure', () => {
+  const prepared = prepareDigest(fixture());
+  const html = page(prepared);
   for (const card of html.match(/<article\b[\s\S]*?<\/article>/g)) {
+    const paper = prepared.papers.find(paper => card.includes(`id="paper-${paper.arxiv_id.replace('.', '-')}"`));
+    assert.match(card, paper.html.plain_summary ? /<details class="dp-guide">/ : /<details class="dp-guide" open>/);
+    assert.match(card, /<summary lang="zh-CN">详细导读与推荐理由<\/summary>/);
+    assert.ok(card.includes(paper.html.summary));
+    assert.ok(card.includes(paper.html.reason));
+    assert.ok(card.indexOf('class="dp-guide"') < card.indexOf('class="dp-abstract"'));
     assert.ok(card.indexOf('class="dp-abstract"') < card.indexOf('class="dp-reason"'));
     assert.ok(card.indexOf('class="dp-reason"') < card.indexOf('class="dp-original"'));
     assert.match(card, /<details class="dp-original"><summary>Abstract<\/summary>/);
@@ -194,8 +201,9 @@ test('expanded plain summaries use shared highlight text or paper copy before th
       assert.equal(card.includes('class="dp-plain-summary"'), needsPlain);
       if (!needsPlain) continue;
       assert.match(card, /<span class="dp-guide-label">研究概览<\/span>/);
-      assert.ok(card.indexOf('class="dp-plain-summary"') < card.indexOf('class="dp-abstract"'));
-      assert.doesNotMatch(card.slice(0, card.indexOf('class="dp-abstract"')), /<details| hidden/);
+      assert.ok(card.indexOf('class="dp-plain-summary"') < card.indexOf('class="dp-guide"'));
+      assert.doesNotMatch(card.slice(0, card.indexOf('<details class="dp-guide"')), /<details| hidden/);
+      assert.match(card, /<details class="dp-guide">/);
       assert.match(card, card.includes('paper-2609-00001"') ? /先说明研究问题/ : /Important result/);
     }
   };
@@ -212,6 +220,7 @@ test('legacy papers without either source have no empty plain-summary panel', ()
   const html = page(prepareDigest(digest));
   assert.doesNotMatch(html, /dp-plain-summary|研究概览/);
   assert.equal((html.match(/class="dp-abstract"/g) || []).length, digest.papers.length);
+  assert.equal((html.match(/<details class="dp-guide" open>/g) || []).length, digest.papers.length);
 });
 
 test('paper lists have no separate directory before or after filtering', () => {
