@@ -153,16 +153,16 @@ test('group-only highlights work and empty sections are omitted', () => {
   assert.equal(new Set(paperIds(html)).size, digest.papers.length);
 });
 
-test('full guides keep Chinese text and the original abstract inside a native disclosure', () => {
+test('full Chinese guides are visible and only the original abstract uses a disclosure', () => {
   const prepared = prepareDigest(fixture());
   const html = page(prepared);
   for (const card of html.match(/<article\b[\s\S]*?<\/article>/g)) {
     const paper = prepared.papers.find(paper => card.includes(`id="paper-${paper.arxiv_id.replace('.', '-')}"`));
-    assert.match(card, paper.html.plain_summary ? /<details class="dp-guide">/ : /<details class="dp-guide" open>/);
-    assert.match(card, /<summary lang="zh-CN">详细导读与推荐理由<\/summary>/);
+    assert.match(card, /<span class="dp-guide-label">导读<\/span>/);
+    assert.doesNotMatch(card, /<details class="dp-guide"/);
     assert.ok(card.includes(paper.html.summary));
     assert.ok(card.includes(paper.html.reason));
-    assert.ok(card.indexOf('class="dp-guide"') < card.indexOf('class="dp-abstract"'));
+    assert.doesNotMatch(card.slice(0, card.indexOf('class="dp-reason"')), /<details| hidden/);
     assert.ok(card.indexOf('class="dp-abstract"') < card.indexOf('class="dp-reason"'));
     assert.ok(card.indexOf('class="dp-reason"') < card.indexOf('class="dp-original"'));
     assert.match(card, /<details class="dp-original"><summary>Abstract<\/summary>/);
@@ -190,21 +190,18 @@ test('historical reading badges follow explicit provenance, independently of age
   assert.deepEqual(digest, original);
 });
 
-test('expanded plain summaries use shared highlight text or paper copy before the full guide', () => {
+test('legacy plain summaries and highlight copy never replace or duplicate full guides', () => {
   const digest = fixture();
   digest.papers.find(paper => paper.order === 1).plain_summary = '先说明研究问题，再说明取得的进展。';
   const original = structuredClone(digest);
   const app = mountPage(prepareDigest(digest));
   const checkCards = html => {
     for (const card of html.match(/<article\b[\s\S]*?<\/article>/g)) {
-      const needsPlain = /paper-2609-0000[135]"/.test(card);
-      assert.equal(card.includes('class="dp-plain-summary"'), needsPlain);
-      if (!needsPlain) continue;
-      assert.match(card, /<span class="dp-guide-label">研究概览<\/span>/);
-      assert.ok(card.indexOf('class="dp-plain-summary"') < card.indexOf('class="dp-guide"'));
-      assert.doesNotMatch(card.slice(0, card.indexOf('<details class="dp-guide"')), /<details| hidden/);
-      assert.match(card, /<details class="dp-guide">/);
-      assert.match(card, card.includes('paper-2609-00001"') ? /先说明研究问题/ : /Important result/);
+      assert.doesNotMatch(card, /dp-plain-summary|研究概览|先说明研究问题|Important result/);
+      const paper = digest.papers.find(paper => card.includes(`id="paper-${paper.arxiv_id.replace('.', '-')}"`));
+      assert.ok(card.includes(prepareDigest(digest).papers.find(p => p.arxiv_id === paper.arxiv_id).html.summary));
+      assert.equal((card.match(/class="dp-abstract"/g) || []).length, 1);
+      assert.doesNotMatch(card.slice(0, card.indexOf('class="dp-reason"')), /<details| hidden/);
     }
   };
   checkCards(app.html);
@@ -214,13 +211,14 @@ test('expanded plain summaries use shared highlight text or paper copy before th
   assert.deepEqual(digest, original);
 });
 
-test('legacy papers without either source have no empty plain-summary panel', () => {
+test('legacy papers without highlight copy still display full guides', () => {
   const digest = fixture();
   delete digest.highlights;
   const html = page(prepareDigest(digest));
   assert.doesNotMatch(html, /dp-plain-summary|研究概览/);
   assert.equal((html.match(/class="dp-abstract"/g) || []).length, digest.papers.length);
-  assert.equal((html.match(/<details class="dp-guide" open>/g) || []).length, digest.papers.length);
+  assert.equal((html.match(/<details/g) || []).length, digest.papers.length);
+  assert.equal((html.match(/<details class="dp-original">/g) || []).length, digest.papers.length);
 });
 
 test('paper lists have no separate directory before or after filtering', () => {

@@ -54,16 +54,13 @@
       <h3>${paper.html.title}</h3>
       <p class="dp-authors">${escape(paper.authors.join(', '))}</p>
       <p class="dp-dates">Submitted ${escape(paper.submitted)} · Updated ${escape(paper.updated)} · v${paper.version}</p>
-      ${paper.html.plain_summary ? `<div class="dp-plain-summary" lang="zh-CN"><span class="dp-guide-label">研究概览</span><div class="dp-plain-text">${paper.html.plain_summary}</div></div>` : ''}
       ${paper.html.update_note ? `<div class="dp-update" lang="zh-CN"><strong>Update</strong> · ${paper.html.update_note}</div>` : ''}
-      <details class="dp-guide"${paper.html.plain_summary ? '' : ' open'}>
-        <summary lang="zh-CN">详细导读与推荐理由</summary>
-        <div class="dp-guide-body">
-          <div class="dp-abstract" lang="zh-CN">${paper.html.summary}</div>
-          <div class="dp-reason" lang="zh-CN"><strong>推荐理由</strong>　<span>${paper.html.reason}</span></div>
-          <details class="dp-original"><summary>Abstract</summary><div class="dp-original-text" lang="en">${paper.html.abstract}</div></details>
-        </div>
-      </details>
+      <div class="dp-reading" lang="zh-CN">
+        <span class="dp-guide-label">导读</span>
+        <div class="dp-abstract">${paper.html.summary}</div>
+        <div class="dp-reason"><strong>推荐理由</strong>　<span>${paper.html.reason}</span></div>
+      </div>
+      <details class="dp-original"><summary>Abstract</summary><div class="dp-original-text" lang="en">${paper.html.abstract}</div></details>
       <div class="dp-actions">${demo ? '<span class="dp-meta">Illustrative paper · No source link</span>' : `<a class="dp-source" href="https://arxiv.org/abs/${escape(paper.arxiv_id)}v${paper.version}" target="_blank" rel="noopener noreferrer">Read on arXiv ↗</a>`}</div>
     </article>`;
   }

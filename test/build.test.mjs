@@ -24,7 +24,7 @@ test('historical-reading provenance is optional boolean metadata', () => {
   }
 });
 
-test('plain summaries are optional nonempty text and cannot diverge from shared highlights', () => {
+test('legacy plain summaries remain valid input without creating another web guide', () => {
   const digest = copy();
   digest.highlights = [];
   const paper = digest.papers[0];
@@ -40,15 +40,20 @@ test('plain summaries are optional nonempty text and cannot diverge from shared 
   validateDigest(digest, digest.date, config);
   delete paper.plain_summary;
   validateDigest(digest, digest.date, config);
-  assert.equal(prepareDigest(digest).papers.find(p => p.arxiv_id === paper.arxiv_id).html.plain_summary, renderText(digest.highlights[0].text));
+  const prepared = prepareDigest(digest).papers.find(p => p.arxiv_id === paper.arxiv_id);
+  assert.equal(prepared.html.plain_summary, undefined);
+  assert.equal(prepared.html.summary, renderText(paper.summary));
 });
 
-test('plain summaries escape markup and reject invalid math before publication', () => {
+test('full guides escape markup and legacy unused copy still rejects invalid math', () => {
   const digest = copy();
   digest.highlights = [];
   digest.papers[0].plain_summary = '<img src=x onerror=alert(1)> $x^2$';
+  digest.papers[0].summary = '<img src=x onerror=alert(1)> $x^2$';
   const original = structuredClone(digest);
-  const html = prepareDigest(validateDigest(digest, digest.date, config)).papers.find(p => p.arxiv_id === digest.papers[0].arxiv_id).html.plain_summary;
+  const prepared = prepareDigest(validateDigest(digest, digest.date, config)).papers.find(p => p.arxiv_id === digest.papers[0].arxiv_id);
+  const html = prepared.html.summary;
+  assert.equal(prepared.html.plain_summary, undefined);
   assert.doesNotMatch(html, /<img/);
   assert.match(html, /&lt;img/);
   assert.match(html, /class="katex"/);
