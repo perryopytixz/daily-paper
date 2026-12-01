@@ -71,6 +71,10 @@ test('guide paragraphs preserve math boundaries, escaping and non-guide fields',
   assert.equal((prepared.html.summary.match(/<p>/g) || []).length, 2);
   assert.equal((prepared.html.summary.match(/<\/p>/g) || []).length, 2);
   assert.match(prepared.html.summary, /katex-display/);
+  assert.match(prepared.html.summary, /<\/span>公式后继续解释/);
+  const separate = renderText('前文\n$$x$$\n\n后段', { paragraphs: true });
+  assert.ok(separate.endsWith('</p><p>后段</p>'));
+  assert.doesNotMatch(separate, /前文\n/);
   assert.match(prepared.html.summary, /&lt;img src=x&gt;/);
   assert.ok(prepared.html.summary.endsWith('<p>第二段说明进展。</p>'));
   assert.equal(prepared.html.abstract, renderText(digest.papers[0].abstract));
