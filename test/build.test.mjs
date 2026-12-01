@@ -11,6 +11,19 @@ const example = JSON.parse(await fs.readFile(new URL('../examples/daily.example.
 delete example.example;
 const copy = () => structuredClone(example);
 
+test('historical-reading provenance is optional boolean metadata', () => {
+  const digest = copy();
+  validateDigest(digest, digest.date, config);
+  for (const value of ['true', 1, null, {}, []]) {
+    digest.papers[0].historical_reading = value;
+    assert.throws(() => validateDigest(digest, digest.date, config), /historical_reading/);
+  }
+  for (const value of [true, false]) {
+    digest.papers[0].historical_reading = value;
+    validateDigest(digest, digest.date, config);
+  }
+});
+
 test('plain summaries are optional nonempty text and cannot diverge from shared highlights', () => {
   const digest = copy();
   digest.highlights = [];
@@ -161,6 +174,11 @@ test('build keeps archive source, excludes expired content and removes stale out
   assert.deepEqual(result.dates, window);
   assert.match(html, /href="assets\/style\.css\?v=[a-f0-9]{12}"/);
   assert.match(html, /src="assets\/app\.js\?v=[a-f0-9]{12}"/);
+  const fontName = (await fs.readdir(path.join(root, 'dist/assets/fonts'))).find(name => /^daily-paper-songti-regular-[a-f0-9]{12}\.woff2$/.test(name));
+  assert.ok(fontName, 'The reading font is included in the published artifact');
+  assert.equal((await fs.readFile(path.join(root, 'dist/assets/fonts', fontName))).subarray(0, 4).toString(), 'wOF2');
+  assert.match(await fs.readFile(path.join(root, 'dist/assets/fonts/LICENSE.txt'), 'utf8'), /SIL OPEN FONT LICENSE/);
+  assert.ok(html.includes(`href="assets/fonts/${fontName}"`));
   assert.ok(!html.includes(expired));
   const afterWindow = new Date(Date.parse('2026-09-12') + config.display_weeks * 7 * 86400000).toISOString().slice(0, 10);
   await build({ root, today: afterWindow });
