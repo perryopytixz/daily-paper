@@ -66,7 +66,7 @@ export function validateDigest(digest, fileDate, config) {
   const directions = new Set(config.directions.map(d => d.id));
   const ids = new Set(), orders = new Set();
   for (const paper of digest.papers) {
-    keys(paper, ['arxiv_id', 'version', 'title', 'authors', 'submitted', 'updated', 'directions', 'arxiv_url', 'abstract', 'summary', 'reason', 'order'], ['update_note', 'plain_summary']);
+    keys(paper, ['arxiv_id', 'version', 'title', 'authors', 'submitted', 'updated', 'directions', 'arxiv_url', 'abstract', 'summary', 'reason', 'order'], ['update_note', 'plain_summary', 'historical_reading']);
     requireThat(typeof paper.arxiv_id === 'string' && /^(\d{4}\.\d{4,5}|[a-zA-Z][a-zA-Z.-]*\/\d{7})$/.test(paper.arxiv_id), 'Invalid base arXiv ID');
     requireThat(!ids.has(paper.arxiv_id), `Duplicate paper: ${paper.arxiv_id}`); ids.add(paper.arxiv_id);
     requireThat(Number.isInteger(paper.version) && paper.version >= 1, 'Invalid arXiv version');
@@ -78,6 +78,7 @@ export function validateDigest(digest, fileDate, config) {
     requireThat(Number.isInteger(paper.order) && paper.order > 0 && !orders.has(paper.order), 'Reading order must be unique positive integers'); orders.add(paper.order);
     if (Object.hasOwn(paper, 'update_note')) requireThat(text(paper.update_note), 'update_note must be nonempty');
     if (Object.hasOwn(paper, 'plain_summary')) requireThat(text(paper.plain_summary), 'plain_summary must be nonempty text');
+    if (Object.hasOwn(paper, 'historical_reading')) requireThat(typeof paper.historical_reading === 'boolean', 'historical_reading must be boolean');
   }
   const highlights = digest.highlights ?? [];
   requireThat(Array.isArray(highlights), 'highlights must be an array');

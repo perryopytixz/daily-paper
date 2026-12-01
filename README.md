@@ -41,3 +41,9 @@ python3 -m http.server 8771 --bind 127.0.0.1 --directory .preview
 演示输出有明确提示、没有真实论文链接，保存在 Git 忽略的 `.preview/`，示例不会进入正常构建。`content/` 保存每日公开推荐；网页模板位于 `site/`，日常只需填写内容文件。
 
 公式使用固定版本 [KaTeX](https://katex.org/docs/browser.html) 在构建时排版，CSS 和字体随网站发布；浏览时不需要连接第三方公式 CDN。支持范围内的语法错误会阻止构建，需核实原文并修正。测试与浏览器检查用于确认日期切换、方向筛选、窄屏布局和公式显示。
+
+## 阅读字体与历史补读标记
+
+中文研究概览、Summary与推荐理由使用基于[思源宋体](https://github.com/adobe-fonts/source-han-serif)的自托管WOFF2字体，16px、行高1.85；英文论文标题保留Georgia，导航与元信息使用系统无衬线字体，公式使用KaTeX字体。字体与许可说明位于[site/fonts](site/fonts/)，构建时完整复制到dist，无需第三方字体CDN。字体采用常用字子集，其他字回退至系统宋体；更换字库时更新带内容哈希的文件名与CSS/preload引用。
+
+历史补读条目使用独立的“历史补读”标签，来源由`papers[].historical_reading`显式记录，不以发表年代或历史信息优化方向推断。它可以与两类亮点标签并存，不新增研究方向，也不改变计数或排序。

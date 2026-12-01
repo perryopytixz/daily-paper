@@ -56,6 +56,7 @@ export async function build({ root = ROOT, today, demo = false } = {}) {
   try {
     await fs.mkdir(path.join(staging, 'assets/katex'), { recursive: true });
     for (const file of ['style.css', 'app.js']) await fs.copyFile(path.join(ROOT, 'site', file), path.join(staging, 'assets', file));
+    await fs.cp(path.join(ROOT, 'site/fonts'), path.join(staging, 'assets/fonts'), { recursive: true });
     const katexDir = path.join(ROOT, 'node_modules/katex');
     await fs.copyFile(path.join(katexDir, 'dist/katex.min.css'), path.join(staging, 'assets/katex/katex.min.css'));
     await fs.cp(path.join(katexDir, 'dist/fonts'), path.join(staging, 'assets/katex/fonts'), { recursive: true });

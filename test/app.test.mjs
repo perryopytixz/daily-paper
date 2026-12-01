@@ -162,6 +162,27 @@ test('Chinese summary and recommendation precede the collapsed original abstract
   }
 });
 
+test('historical reading badges follow explicit provenance, independently of age, direction and highlight type', () => {
+  const digest = fixture();
+  for (const paper of digest.papers) paper.submitted = '2010-01-01';
+  for (const order of [4, 5]) digest.papers.find(paper => paper.order === order).historical_reading = true;
+  const original = structuredClone(digest);
+  const app = mountPage(prepareDigest(digest));
+  const check = (html, expected) => {
+    assert.equal((html.match(/class="dp-tag dp-tag-history"/g) || []).length, expected);
+    for (const card of html.match(/<article\b[\s\S]*?<\/article>/g)) {
+      assert.equal(card.includes('历史补读'), /paper-2609-0000[45]"/.test(card));
+    }
+  };
+  check(app.html, 2);
+  assert.deepEqual(paperIds(app.html), ['2609-00003', '2609-00005', '2609-00001', '2609-00002', '2609-00004']);
+  app.click({ direction: config.directions[1].id });
+  check(app.html, 2);
+  app.click({ direction: 'optimization-frontiers' });
+  check(app.html, 0);
+  assert.deepEqual(digest, original);
+});
+
 test('expanded plain summaries use shared highlight text or paper copy before the full guide', () => {
   const digest = fixture();
   digest.papers.find(paper => paper.order === 1).plain_summary = '先说明研究问题，再说明取得的进展。';
