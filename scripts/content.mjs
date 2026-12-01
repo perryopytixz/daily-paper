@@ -37,10 +37,18 @@ export function validateConfig(config) {
 }
 
 // Input is plain text with TeX delimiters. HTML from content is always escaped.
-export function renderText(input) {
+export function renderText(input, { paragraphs = false } = {}) {
+  const blocks = [];
   let output = '', index = 0;
   const starts = [['$$', '$$', true], ['\\[', '\\]', true], ['\\(', '\\)', false], ['$', '$', false]];
   while (index < input.length) {
+    // Math is consumed as a whole below, so blank lines inside TeX stay intact.
+    const boundary = paragraphs && (input[index] === '\n' || input[index] === '\r')
+      ? input.slice(index).match(/^\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/)
+      : null;
+    if (boundary) {
+      blocks.push(output); output = ''; index += boundary[0].length; continue;
+    }
     if (input.startsWith('\\$', index)) { output += '$'; index += 2; continue; }
     const delimiter = starts.find(([open]) => input.startsWith(open, index));
     if (!delimiter) { output += escapeHTML(input[index++]); continue; }
@@ -53,7 +61,9 @@ export function renderText(input) {
     output += katex.renderToString(expression, { displayMode, throwOnError: true, trust: false, strict: 'ignore', maxExpand: 1000, output: 'htmlAndMathml' });
     index = end + close.length;
   }
-  return output;
+  if (!paragraphs) return output;
+  blocks.push(output);
+  return blocks.filter(block => block.trim()).map(block => `<p>${block.trim()}</p>`).join('');
 }
 
 export function validateDigest(digest, fileDate, config) {
@@ -110,7 +120,7 @@ export function prepareDigest(digest) {
     priority(a) - priority(b) || a.order - b.order
   ).map(p => {
     const html = {};
-    for (const field of ['title', 'abstract', 'summary', 'reason', 'update_note']) if (p[field]) html[field] = renderText(p[field]);
+    for (const field of ['title', 'abstract', 'summary', 'reason', 'update_note']) if (p[field]) html[field] = renderText(p[field], { paragraphs: field === 'summary' });
     // Validate legacy copy without creating a second web introduction.
     if (p.plain_summary) renderText(p.plain_summary);
     return { ...p, highlight_types: [...(typesById.get(p.arxiv_id) ?? [])], html };
