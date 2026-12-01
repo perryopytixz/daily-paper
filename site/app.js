@@ -22,7 +22,7 @@
   root.querySelector('.dp-archive').href = config.archive_url;
   root.querySelector('#dp-window-label').textContent = `The latest ${config.display_weeks} weeks`;
   root.querySelector('.dp-range-hint').textContent = `The latest ${config.display_weeks} weeks · Monday–Sunday`;
-  root.querySelector('.dp-footer').textContent = `${longDate(dates.at(-1))} – ${longDate(dates[0])}`;
+  root.querySelector('.dp-footer-range').textContent = `${longDate(dates.at(-1))} – ${longDate(dates[0])}`;
 
   function visibleDirections(papers) {
     const used = new Set(papers.flatMap(p => p.directions));
@@ -138,4 +138,36 @@
   });
   window.addEventListener('hashchange', readLocation);
   readLocation();
+  startVisitCounter();
+
+  function startVisitCounter() {
+    // Only the published digest records visits, never local or illustrative previews.
+    if (demo || location.origin !== 'https://perryopytixz.github.io' || location.pathname !== '/daily-paper/' || window.__dailyPaperVisitsRequested) return;
+    window.__dailyPaperVisitsRequested = true;
+    const counter = root.querySelector('.dp-visit-counter');
+    const value = root.querySelector('.dp-visit-count');
+    const script = document.createElement('script');
+    const callback = 'DailyPaperVisitCounter';
+    let settled = false, timeout;
+    function finish() {
+      settled = true;
+      clearTimeout(timeout);
+      script.remove();
+    }
+    window[callback] = data => {
+      if (settled) return;
+      finish();
+      // page_pv scopes the count to /daily-paper/, rather than other projects on this host.
+      if (!Number.isSafeInteger(data?.page_pv) || data.page_pv < 1) return;
+      value.textContent = data.page_pv.toLocaleString('zh-CN');
+      counter.hidden = false;
+    };
+    script.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=${callback}`;
+    script.async = true;
+    // The provider keys its page counter by the referring URL; fragments are not sent.
+    script.referrerPolicy = 'no-referrer-when-downgrade';
+    script.onerror = finish;
+    timeout = setTimeout(finish, 5000);
+    document.head.appendChild(script);
+  }
 })();
