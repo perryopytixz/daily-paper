@@ -58,8 +58,14 @@ export function renderText(input, { paragraphs = false } = {}) {
     requireThat(end !== -1, `Unclosed math delimiter ${open}`);
     const expression = input.slice(index + open.length, end);
     requireThat(expression.trim(), 'Empty math expression');
+    if (paragraphs && displayMode) output = output.replace(/[ \t]*\r?\n[ \t]*$/, '');
     output += katex.renderToString(expression, { displayMode, throwOnError: true, trust: false, strict: 'ignore', maxExpand: 1000, output: 'htmlAndMathml' });
     index = end + close.length;
+    // A display already starts a new line; retain actual paragraph boundaries.
+    if (paragraphs && displayMode) {
+      const softBreak = input.slice(index).match(/^[ \t]*\r?\n(?![ \t]*\r?\n)[ \t]*/);
+      if (softBreak) index += softBreak[0].length;
+    }
   }
   if (!paragraphs) return output;
   blocks.push(output);
