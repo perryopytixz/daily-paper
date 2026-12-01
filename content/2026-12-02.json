@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-02",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2611.39599",
+      "label": "拟牛顿方法｜刻画非光滑 BFGS 的成功与失败",
+      "text": "BFGS 通过历史梯度差估计曲率。作者证明它在若干非光滑凸问题上收敛，也构造二维凸反例，让每轮下降的算法收敛到非平稳点。新的比较能量与三步失败轨迹，帮助辨认哪些历史曲率信息能支持收敛。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2611.39621",
+      "label": "约束优化｜光滑可行域仍有一阶速度障碍",
+      "text": "可行域边界光滑，并不自动加速只靠线性子问题访问约束的算法。作者构造困难实例，即使目标是强凸二次函数、线性子问题解唯一，仍存在按迭代数倒数下降的误差障碍，并给出同阶算法上界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2611.41906",
+      "label": "随机优化｜用矩阵几何解释 Muon 的优势",
+      "text": "在适合矩阵参数的光滑性和噪声模型下，作者给出 Muon、SGD 及带动量 SGD 的复杂度上、下界。分析显示，SGD 的维数代价会随噪声谱集中而加重；这解释了某类问题中的速度差异，不能直接推广到所有训练任务。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2611.40757",
+      "label": "凸优化｜精确表示一类混合行列式双曲锥",
+      "text": "一类双曲约束能否转成半正定约束，决定了两种凸优化模型之间的联系。作者为混合行列式的双曲锥构造精确表示，解决这一函数族的猜想。结果揭示了可表示结构，但矩阵规模可能很大。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2611.30100",
+      "label": "梯度下降｜补齐银比例步长的强凸下界",
+      "text": "此前版本已证明银比例步长在光滑凸函数上的速度最优。新版进一步给出强凸函数类中的匹配复杂度下界，补齐条件数和目标精度的共同依赖。结论针对预先安排步长的纯梯度下降。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2609.22481",
+      "label": "分布式优化｜验证历史模型，保持二阶迭代速度",
+      "text": "通信完整 Jacobian 很昂贵，单靠历史割线近似又可能拖慢收敛。作者沿候选步检查并修正模型，在只传向量的条件下恢复二阶方法的外层收敛阶；实际通信节省取决于检查次数。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2611.39599",
+      "version": 1,
+      "title": "BFGS on Convex Nonsmooth Functions: Convergence and Failure",
+      "authors": [
+        "Yuchen Xie"
+      ],
+      "submitted": "2026-11-29",
+      "updated": "2026-11-29",
+      "arxiv_url": "https://arxiv.org/abs/2611.39599v1",
+      "abstract": "Unmodified full BFGS with an Armijo-weak-Wolfe line search routinely succeeds on nonsmooth convex functions even as gradient jumps drive its inverse-Hessian approximations $H_k$ toward singularity and break classical trace-determinant potentials. In Part I, we show that along any bounded-gradient run with vanishing predicted decreases, an adjacent-degree hierarchy for the principal minors of $H_k$ forces the geometric and arithmetic means of $(g_k^T H_k g_k)^{-1}$ to diverge without smoothness or conditioning bounds. On structured nonsmooth objectives, a persistent optimality gap keeps that average bounded via a comparison energy $w_k^T B_k w_k$ that filters out orthogonal gradient jumps and bounds field rotation by objective decrease, proving convergence for every infinite admissible run (differentiable at accepted iterates) without assuming iterate convergence or spectral asymptotics. Static radial energies settle whole-sequence convergence on the open benchmark $F(u,v)=u^2+|v|$ of Guo and Lewis (2018) within an $n$-dimensional smooth-plus-homogeneous theorem, prove global convergence on all coercive positively homogeneous convex functions (including all norms), and yield $H_0$-independent local basins on finite polyhedral $C^{1,1}$ partitions such as $\\ell_1$-regularized losses; moving comparison fields resolve nondegenerate planar smooth maxima with curved switching curves where radial secants fail. Conversely, in Part II we construct a coercive four-piece polyhedral function in $\\mathbb{R}^2$ where unmodified BFGS ($H_0=I$, unit-first bracketing search) enters a self-similar three-step cycle and converges to a nonstationary point, plus two local counterexamples with failing starts arbitrarily near the unique minimizer: maxima of four convex $C^{2,1}$ branches and of four uniformly strongly convex $C^{1,1}$ branches.",
+      "summary": "BFGS 用相邻迭代的梯度差积累曲率信息，但目标函数不可微时，这套历史信息既可能帮助收敛，也可能把算法引向错误位置。作者分析标准 BFGS 配合 Armijo–弱 Wolfe 线搜索，证明它在若干非光滑凸函数类上收敛，并构造二维凸反例，使迭代收敛到非平稳点。\n\n一个已被正面理论覆盖的代表性问题是\n$$\\min_{u,v}\\;u^2+|v|.$$\n这里二次项在一个方向上提供曲率，绝对值项在另一方向形成折点。作者用新的矩阵曲率量和比较能量绕开传统光滑分析的困难；反例则利用重复出现的三步轨迹，说明每轮下降和合法线搜索仍不足以保证一般非光滑凸问题上的收敛。",
+      "reason": "正面定理与具体失败轨迹共同划出了历史曲率模型的适用边界。比较能量和可检查的三步反例，适合用来检验非光滑拟牛顿方法的新收敛论证。",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "order": 1
+    },
+    {
+      "arxiv_id": "2611.39621",
+      "version": 1,
+      "title": "Smoothness of the Feasible Set Does Not Accelerate Linear-Oracle Methods",
+      "authors": [
+        "Sebastian Pokutta"
+      ],
+      "submitted": "2026-11-29",
+      "updated": "2026-11-29",
+      "arxiv_url": "https://arxiv.org/abs/2611.39621v1",
+      "abstract": "Frank-Wolfe methods access the feasible region through a linear minimization oracle (LMO) and reach primal gap $O(LD^2/T)$ after $T$ oracle calls on compact convex sets of diameter $D$, the optimal order for such methods in general, and the accelerated rate $O(1/T^2)$ on strongly convex sets. We show that smoothness of the set does not help beyond a trivial reduction. For every $T\\ge0$, $\\beta>0$ and $D>2/\\beta$, and every randomized method making at most $T$ LMO calls, there is a $\\beta$-smooth convex set of diameter at most $D$, on which every nonzero linear function has a unique minimizer, such that with probability at least $1/5$ the method returns an infeasible point or a point with primal gap at least $L(D-2/\\beta)^2/(64(T+1))$ for a known $L$-smooth and $L$-strongly convex quadratic. A variant of Frank-Wolfe, which runs Frank-Wolfe on the set shrunk by $1/\\beta$ and then adds the ball back, reaches $2L(D-2/\\beta)^2/(T+1)$ on every such set, so the order $L(D-2/\\beta)^2/T$ is optimal; this answers a question of Grimmer and Liu for sets of constant smoothness. We add variants for methods with feasible outputs, for deterministic methods and with a penalty for infeasible outputs, and upper bounds for general smooth objectives and for sets with inner and outer tangent balls. In finite dimension the hard set must depend on $T$; in general Hilbert spaces a single set suffices. One smooth set with unique linear minimizers forces primal gap of order $1/t$ at every iteration $t$ of every method that queries gradients only at points of the convex hull of its previous answers, such as Frank-Wolfe; for every deterministic method with arbitrary queries, one such set forces order $1/T$ after $T$ calls, for every horizon $T$; and for randomized methods one set per method forces order $1/(T\\log T(\\log\\log T)^2)$ at infinitely many horizons. All theorems are formally verified in Lean~4.",
+      "summary": "Frank–Wolfe 一类方法通过求解线性子问题访问可行域。可行域边界更光滑，是否足以让这类方法更快？作者给出否定答案，并配上同阶上界。\n\n论文考察\n$$\\min_{x\\in C} f(x),$$\n其中 $C$ 是光滑凸集，算法通过线性最小化预言机了解它。即使目标是已知的光滑强凸二次函数、每个非零线性目标在可行域上都有唯一最优点，仍可构造使误差只能按迭代数倒数下降的困难实例。结果覆盖随机方法，并区分有限维与无限维中困难集合的构造方式。",
+      "reason": "它分清了可行域光滑性与强凸性对加速的不同作用。匹配的上、下界为设计依赖线性预言机的算法提供了明确基准。",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "order": 2
+    },
+    {
+      "arxiv_id": "2611.41906",
+      "version": 1,
+      "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
+      "authors": [
+        "Hongyi Tao",
+        "Dingzhi Yu",
+        "Difan Zou",
+        "Lijun Zhang"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2611.41906v1",
+      "abstract": "Matrix-sign optimizers such as Muon show strong empirical gains in LLM pretraining, yet a theoretical explanation for their superiority over standard Stochastic Gradient Descent (SGD) remains elusive. A fundamental barrier is that under classical Euclidean smoothness and finite variance assumptions, SGD is already minimax optimal, leaving no room for any worst-case complexity improvement. We show that a strict complexity separation emerges once the optimization framework aligns with the matrix structure of neural network parameters. Specifically, we study smooth matrix optimization under the operator norm, measure stationarity via the nuclear norm, and bound the covariance of stochastic gradient noise by a positive semidefinite matrix $\\Sigma^2$. Under this formulation, we establish matching upper and lower complexity bounds for Muon without explicit dimension factors. By contrast, we prove matching upper and lower bounds for both vanilla SGD and SGD with momentum (SGDM), showing that Euclidean updates inevitably suffer dimension penalties. In particular, SGD and SGDM incur an order-$m$ slowdown in the deterministic term and an order-$m\\chi(\\Sigma)$ slowdown in the stochastic term, where $m$ is the smaller matrix dimension and $\\chi(\\Sigma)=m\\|\\Sigma\\|_F^2/\\|\\Sigma\\|_*^2\\in[1,m]$ characterizes the spectral concentration of the gradient noise. Consequently, Muon achieves a provable complexity speedup over SGD and SGDM ranging from $\\Theta(m)$ under isotropic noise to $\\Theta(m^2)$ under spectrally concentrated noise. Extensive experiments across CNNs and LLMs up to 7B scale confirm that LLM layers exhibit strong spectral noise concentration, where Muon substantially accelerates pretraining, whereas CNN layers remain nearly isotropic, where the performance gap indeed vanishes. Together, we provide a rigorous theoretical and empirical characterization of when and why Muon outperforms SGD.",
+      "summary": "矩阵参数的结构如何影响 Muon 与 SGD 的优化效率？作者把\n$$\\min_W F(W)$$\n放在适合矩阵的几何下分析：用算子范数描述光滑性，用梯度核范数衡量平稳程度，并用矩阵协方差保留噪声在不同方向上的强弱。\n\n理论使用精确矩阵符号更新。在这个模型中，Muon 的复杂度可以避免显式维数惩罚，而论文考察的固定步长 SGD 及带动量 SGD 存在相应的维数代价。上、下界还说明，噪声越集中于少数谱方向，二者的差距越大。作者用卷积网络与语言模型实验检验这一解释；结论依赖上述矩阵几何与噪声模型，不表示 Muon 在所有训练任务中都更快。",
+      "reason": "它同时比较可实现的速度和不可避免的代价，将优化器差异与矩阵维数、噪声谱联系起来，提供了比单看训练曲线更具体的机制解释。",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "order": 3
+    },
+    {
+      "arxiv_id": "2611.40757",
+      "version": 1,
+      "title": "The generalized Lax conjecture holds for mixed determinants",
+      "authors": [
+        "Suvrit Sra"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2611.40757v1",
+      "abstract": "We prove that the mixed determinant $\\eta(\\cdot)$ of Borcea and Brändén has a spectrahedral hyperbolicity cone. More precisely, for Hermitian matrices $A_1,\\ldots,A_m$ of order $d$, the hyperbolicity cone of $\\eta(A_1,\\ldots,A_m)$ is cut out by $\\sum_j\\Phi_j(A_j)\\succeq0$, where $\\Phi_1,\\ldots,\\Phi_m$ are explicit unital completely positive maps. We argue by induction on $d$, adding one row and one column to every argument and expressing the logarithmic derivatives of $\\eta$ as extremal eigenvalues. By compressing along polynomial boundary kernels, we reduce the order of the pencil $\\sum_j\\Phi_j(A_j)$ to $\\exp(O(md^3\\log m))$; for one fixed positive semidefinite $n\\times n$ matrix $A$ a separate pencil yields the order $\\exp(O(n^2\\log n))$. We also answer four problems of Borcea and Brändén negatively.",
+      "summary": "双曲优化与半正定优化都可以处理丰富的凸约束，但一类双曲锥能否用半正定矩阵不等式精确表示，需要逐类证明。作者针对混合行列式构造了这样的表示，解决该函数族的广义 Lax 猜想。\n\n其核心形式是\n$$\\Lambda_+(p)=\\{(A_1,\\ldots,A_m):\\textstyle\\sum_j\\Phi_j(A_j)\\succeq0\\},$$\n其中 $p$ 是混合行列式，$A_j$ 是矩阵变量，$\\Phi_j$ 是作者构造的固定线性映射。它把这类双曲约束精确转成半正定约束。表示规模可能很大，因此这是结构与可表示性结果，不能直接理解为一个高效通用求解器，也没有解决所有双曲多项式的广义 Lax 猜想。",
+      "reason": "它明确扩展了可精确半正定表示的凸锥家族。构造中区分锥的表示与多项式本身的行列式表示，这一区分值得凸优化研究者留意。",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "order": 4
+    },
+    {
+      "arxiv_id": "2611.30100",
+      "version": 2,
+      "title": "Silver rate is sharp for gradient descent",
+      "authors": [
+        "Yechan Jeong",
+        "Youngjoon Hong"
+      ],
+      "submitted": "2026-11-23",
+      "updated": "2026-11-29",
+      "arxiv_url": "https://arxiv.org/abs/2611.30100v2",
+      "abstract": "We prove sharp lower bounds for gradient descent with predetermined real stepsizes on smooth convex and smooth strongly convex functions. Let $p=\\log_2(1+\\sqrt{2})\\approx1.2716$. For every $L>0$ and every schedule $h\\in\\mathbb{R}^n$ of length $n\\ge1$, there exist a convex $L$-smooth function $f$ with a minimizer $x_\\star$ and an initial point $x_0\\ne x_\\star$ for which the last iterate $x_n$ satisfies $(f(x_n)-f(x_\\star))/(L\\|x_0-x_\\star\\|^2)\\ge c\\,n^{-p}$ with an absolute constant $c>0$. Fix $L>0$, $\\kappa\\ge\\kappa_0>1$ and $0<\\varepsilon<1$. Any schedule that guarantees $\\|x_n-x_\\star\\|^2\\le\\varepsilon\\|x_0-x_\\star\\|^2$ for every initial point and every $L$-smooth and $L/\\kappa$-strongly convex function requires at least $c(\\kappa_0)\\,\\kappa^{1/p}\\log(1/\\varepsilon)$ steps, where $c(\\kappa_0)>0$ depends only on $\\kappa_0$. The two lower bounds match the rates of the silver stepsize schedules up to constant factors in the convex case and for $0<\\varepsilon\\le1/2$ in the strongly convex case. We thus prove the conjecture of Altschuler and Parrilo that the silver rates are optimal. We construct hard instances backward from the last iterate and derive a single lower bound on the ratio of final distance to initial distance across four consecutive intervals between large stepsizes. We then average over stepsize thresholds using a quantitative stability estimate for an inequality with equality at the silver ratio $1+\\sqrt{2}$.",
+      "summary": "预先安排梯度下降的步长，可以比恒定步长更快；银比例步长的速度是否已经到顶，则需要匹配的下界。论文研究光滑凸优化\n$$\\min_x f(x)$$\n中任意预先确定的实数步长序列，包括可能含负步长的安排。\n\n旧版已经证明凸函数上的银比例速度最优。新版进一步给出强凸函数类上的匹配复杂度下界，说明这种最优性在条件数与目标精度共同变化时仍然成立，并重组了支撑两类结果的轨迹构造与多尺度分析。结论针对预定步长的纯梯度下降，不排除其他信息机制或自适应算法达到不同速度。",
+      "reason": "新增强凸下界把此前凸函数上的最优性结论补成更完整的图景，适合与银比例步长上界一起阅读，辨认改进步长调度还能突破哪些限制。",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "order": 5,
+      "update_note": "与11月25日已推荐的v1相比，v2新增强凸函数类中关于条件数与精度的匹配下界，并以新的距离比与步长阈值分析统一两类结论。"
+    },
+    {
+      "arxiv_id": "2609.22481",
+      "version": 2,
+      "title": "Certified Residual Quasi-Newton Methods for Distributed Variational Inequalities",
+      "authors": [
+        "Ewsey R. Obzherin",
+        "Roman M. Mozhaev",
+        "Alexander V. Gasnikov",
+        "Martin Takáč",
+        "Artem D. Agafonov",
+        "Dmitry I. Kamzolov"
+      ],
+      "submitted": "2026-09-18",
+      "updated": "2026-11-29",
+      "arxiv_url": "https://arxiv.org/abs/2609.22481v2",
+      "abstract": "Second-order methods for smooth monotone variational inequalities reach the optimal rate $O(T^{-3/2})$, but a distributed exact Jacobian costs $d$ times more communication than an operator value. We show that similarity does part of the work for free: if the server's Jacobian differs from the global one by at most $\\beta$, using it gives $O(L_1D^3T^{-3/2}+\\beta D^2T^{-1})$ at first-order communication cost. A quasi-Newton approximation of the residual Jacobian $\\nabla F-\\nabla F_1$, built from secants already communicated, improves the model but cannot remove the $T^{-1}$ term, because any uniform bound on the Jacobian error leaves it in the rate. We therefore certify the surrogate only along the candidate step: one Jacobian-vector product tests it, and a failed test is reused as an exact correction. This attains the exact rate $O(L_1D^3T^{-3/2})$ while transmitting only vectors. Experiments on LIBSVM and synthetic instances measure accuracy against communication.",
+      "summary": "分布式变分不等式中，二阶模型能减少迭代次数，但通信完整 Jacobian 往往比传递向量昂贵得多。作者研究\n$$\\langle F(x^\\star),x-x^\\star\\rangle\\ge0,\\qquad x\\in C,$$\n其中 $F$ 是由多个节点共同提供的单调算子，$C$ 是可行域。\n\n方法先利用服务器与全局算子的相似性，再从已有通信形成的割线中学习剩余 Jacobian。仅控制整个矩阵的近似误差，仍会留下较慢的误差项；作者改为沿当前候选步验证模型，验证失败的信息又用于精确修正。这样可以只通信向量，同时恢复精确二阶方法的外层收敛阶。通信节省取决于验证次数，最坏情况下每个外层步仍可能需要与维数同阶的验证通信。",
+      "reason": "关键是让历史割线模型接受逐步证书检查，而不是持续假定整个近似矩阵足够准确。它直接连接历史信息复用、局部模型精度与分布式通信代价。",
+      "directions": [
+        "distributed",
+        "historical-information"
+      ],
+      "order": 6
+    },
+    {
+      "arxiv_id": "2611.38362",
+      "version": 1,
+      "title": "Beyond Second-Order Stationarity: Finding Local Minimax Points with Gradient and Comparison Oracles",
+      "authors": [
+        "Haichen Hu",
+        "David Simchi-Levi"
+      ],
+      "submitted": "2026-11-27",
+      "updated": "2026-11-27",
+      "arxiv_url": "https://arxiv.org/abs/2611.38362v1",
+      "abstract": "We study first-order methods for finding local minimax optima of smooth nonconvex-nonconcave objectives. We provide a partial resolution of the open problem posed by Chae et al. (2023) for nondegenerate calm local minimax points (Ma et al., 2025). Calmness bounds the maximizer's response radius proportionally to the minimizer's perturbation radius. We develop the Comparison-Augmented Gradient Descent Ascent $\\texttt{CA-GDA}$ algorithm, which combines first-order gradient updates with zeroth-order function comparisons. Each comparison can be implemented using two function-value evaluations, so the algorithm is implementable with the standard first-order oracle. We prove local convergence to every nondegenerate calm local minimax point, including non-strict optima with singular maximizer Hessians. Convergence is geometric after finitely many restarts. If every stationary point is nondegenerate and at least one calm local minimax point exists, we further establish almost-sure convergence of the entire iterate sequence to a calm local minimax point from any nonstationary initialization. These results establish attraction to every point in the desired solution class and, under the global assumptions, convergence exclusively to that class. The guarantees therefore go beyond second-order stationarity: they identify local minimax optima themselves, rather than merely stationary points satisfying second-order necessary conditions.",
+      "summary": "非凸非凹极小极大问题中，找到满足二阶必要条件的平稳点，仍可能没有找到真正的局部解。论文针对\n$$\\min_x\\max_y f(x,y)$$\n设计结合梯度更新与函数值比较的方法，研究具有受控局部响应的极小极大点：当 $x$ 小幅变化时，$y$ 的有效响应也限制在相应大小的邻域内。\n\n对于这类非退化局部解，算法从足够近的位置出发可以收敛，且有限次重启后达到几何速度，允许最大化变量对应的 Hessian 奇异。若进一步对全部平稳点施加非退化等全局假设，论文还证明随机探索后的整体收敛；该结论不涵盖任意非凸非凹问题。",
+      "reason": "它把收敛目标从必要条件提升到明确定义的局部极小极大解，并展示少量函数值比较如何补充梯度信息。",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "order": 7
+    },
+    {
+      "arxiv_id": "2611.40934",
+      "version": 1,
+      "title": "Dual-Accelerated Linearized Augmented Lagrangian Method with a Constant Penalty for Nonconvex Composite Optimization",
+      "authors": [
+        "Luxuan Li",
+        "Kangkang Deng",
+        "Jiang Hu",
+        "Chunfeng Cui"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2611.40934v1",
+      "abstract": "We study single-loop linearized augmented Lagrangian methods (ALMs) for nonsmooth nonconvex composite optimization. Existing single-loop penalty methods and linearized ALMs typically attain $\\mathcal{O}(\\epsilon^{-3})$ complexity for finding an $\\epsilon$-KKT point by letting a penalty or regularization parameter grow as $\\epsilon$ decreases. Whether a single-loop linearized ALM can keep the penalty constant and still match or improve on this rate remains unclear. By introducing a regularized augmented Lagrangian and constructing a unified family of linearized regularized ALMs (LRALM) with moving centers, we establish tight complexity bounds across constant center-update rules: $\\Theta(\\epsilon^{-4})$ when both the penalty and dual regularization are accuracy-independent, and $\\Theta(\\epsilon^{-3})$ when a constant penalty is paired with $\\Theta(\\epsilon^{-1})$ dual regularization. Even in the latter regime, slow dual tracking prevents faster rates within this family. To improve on this rate, we propose Fast LRALM, a single-loop method that exploits the smooth strongly concave dual objective under a constant penalty via a Nesterov extrapolation step on the multiplier update. Using one first-order oracle call per iteration, Fast LRALM attains $\\mathcal{O}(\\epsilon^{-5/2})$ iteration complexity. To the best of our knowledge, it is the first ALM-based single-loop method with a constant penalty to attain this rate for nonconvex composite optimization, matching both the best-known complexity of multi-loop methods and the optimal game-stationarity complexity for smooth nonconvex-concave minimax problems.",
+      "summary": "非光滑非凸复合优化常采用辅助变量与增广拉格朗日方法求解。论文研究\n$$\\min_x\\; f(x)+h(A(x)),$$\n其中 $f$ 与 $A$ 光滑，$h$ 是凸的、允许不可微的函数。难点是同时避免嵌套内循环、不断增大的罚参数和过慢的对偶变量跟踪。\n\n作者先刻画一类线性化方法的复杂度限制，再在乘子更新中加入 Nesterov 外推。在论文的结构与正则性假设下，新方法保持罚参数不随目标精度增大，以单循环获得更好的近似 KKT 点复杂度；对偶正则化强度仍需随目标精度调整。保证针对平稳性与辅助约束残差，不是一般非凸问题的全局最优误差。",
+      "reason": "先分析同一算法族的障碍，再用对偶加速突破，清楚说明了复杂度改进来自哪里。常罚参数与单循环设计也便于比较每轮计算代价。",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "order": 8
+    },
+    {
+      "arxiv_id": "2611.08468",
+      "version": 2,
+      "title": "An Accelerated Proximal Gradient Method for Wasserstein Space",
+      "authors": [
+        "Jakob Nylöf",
+        "Sloan Nietert",
+        "Julien Pallage",
+        "Giancarlo Ferrari-Trecate",
+        "Daniel Kuhn",
+        "John Lygeros"
+      ],
+      "submitted": "2026-11-05",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2611.08468v2",
+      "abstract": "We study composite optimization over the 2-Wasserstein space of probability measures. We identify conditions under which the objective lifts to a Hilbert space of transport maps as the sum of a smooth convex functional and a convex proximable functional. This leads us to $\\mathtt{W-FISTA}$, an accelerated proximal gradient method that achieves an objective gap of $O(k^{-2})$ after $k$ iterations and accelerated linear convergence when the smooth lift is strongly convex. Under typical assumptions, its deterministic gradient oracle complexity is minimax optimal up to constant factors over the general composite class. We also derive stochastic convergence bounds under a multiplicative noise model, showing that acceleration governs the initial convergence regime, while noise dominates in later iterations. Our principal application is variational inference with a log-concave, log-smooth target over the classes of Gaussian, product, and radially symmetric measures. We handle negative entropy through tractable proximal steps and obtain deterministic outer iteration bounds with square-root dependence on the target condition number in the strongly log-concave case. Synthetic experiments for Gaussian variational inference illustrate the predicted improvements.",
+      "summary": "概率分布上的复合优化，常因分布空间的几何结构而难以直接使用欧氏加速方法。论文研究\n$$\\min_{\\mu\\in\\mathcal Q}\\;G(\\mu)+R(\\mu),$$\n其中 $\\mathcal Q$ 是待优化的分布族，$G$ 与 $R$ 分别承担光滑项和可用近端步骤处理的项。\n\n作者辨认可通过传输映射提升为 Hilbert 空间凸复合问题的结构，再应用加速近端方法。相较只处理高斯分布的旧版，新版覆盖更一般的合适分布族，包括乘积与径向情形，并补充强凸加速线性界、预言机最优性及相应噪声模型下的随机分析。这套提升依赖特定凸性与可近端结构，不能直接套用于所有 Wasserstein 优化问题。",
+      "reason": "新版的独立价值在于从高斯几何走向更广的传输映射框架，并说明加速保证、原分布几何与计算原语之间如何对应。",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "order": 9,
+      "update_note": "与11月6日已推荐的v1相比，v2将高斯Bures–Wasserstein框架扩展到一般适合的Wasserstein分布族，新增乘积／径向实例、强凸加速界及预言机复杂度刻画。"
+    },
+    {
+      "arxiv_id": "2611.38643",
+      "version": 1,
+      "title": "Applying Potential Theory to Lower Bounds for Gradient Methods with a Relative Error Oracle",
+      "authors": [
+        "Artem Vasin",
+        "Alexander Gasnikov"
+      ],
+      "submitted": "2026-11-28",
+      "updated": "2026-11-28",
+      "arxiv_url": "https://arxiv.org/abs/2611.38643v1",
+      "abstract": "We establish a lower bound for first-order methods with relative gradient errors in smooth strongly convex optimization. The bound applies to methods satisfying the standard linear-span condition and is realized by quadratic objectives with fixed affine gradient perturbations. Our analysis combines matrix perturbation theory with potential theory. The result quantifies the joint dependence on the condition number $L/\\mu$ and the relative error level $\\alpha$. In particular, it identifies $\\alpha=\\Omega\\left( 1/ \\ln(L / \\mu) \\right)$ as a scale at which relative errors cause a non-vanishing deterioration of the accelerated convergence factor.",
+      "summary": "梯度计算的相对误差会怎样限制加速？作者在光滑强凸优化中研究\n$$\\|\\widetilde\\nabla f(x)-\\nabla f(x)\\|\\le\\alpha\\|\\nabla f(x)\\|,$$\n其中 $\\widetilde\\nabla f$ 是实际取得的梯度信息，$\\alpha$ 控制相对误差。\n\n论文为迭代点位于历史梯度线性张成空间的一阶方法构造下界，困难实例是带固定仿射梯度扰动的二次目标。通过把矩阵谱区域与势论联系起来，作者量化了误差水平和条件数对最坏收敛因子的共同影响，说明相对误差即使随问题条件改善而缩小，也可能造成持续的加速损失。",
+      "reason": "固定扰动即可产生下界，减少了对每轮对抗性噪声的依赖。谱区域与多项式逼近之间的联系，也为分析不精确一阶方法提供了工具。",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "order": 10
+    },
+    {
+      "arxiv_id": "2611.41468",
+      "version": 1,
+      "title": "Dual-Anchoring Accelerates Stochastic Fixed-Point Iteration",
+      "authors": [
+        "Jongmin Lee"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2611.41468v1",
+      "abstract": "In this work, we propose the Stochastic Dual-Anchored Krasnoselskii--Mann (SDAKM) iteration for solving stochastic fixed-point problems. SDAKM applies dual-anchoring to stochastic Krasnoselskii--Mann iteration to efficiently reduce the fixed-point residual. In $(\\mathbb{R}^d,\\|\\cdot\\|_p)$ for $p\\in[2,\\infty]$, SDAKM exhibits an oracle complexity of $\\widetilde{O}(\\epsilon^{-3})$ under iterate-dependent martingale-difference noise with nonexpansive maps. Notably, this improves the state-of-the-art oracle complexity bounds under this noise condition for both Euclidean and non-Euclidean spaces, and for $p=\\infty$, our oracle complexity matches the lower bound up to logarithmic factors in $\\epsilon$.",
+      "summary": "随机不动点问题要求找到\n$$T(x^\\star)=x^\\star,$$\n但每次只能取得带噪声的算子值。作者将双锚定机制加入随机 Krasnoselskii–Mann 迭代，利用相邻阶段的信息差加快不动点残差下降。\n\n分析允许噪声方差随迭代点变化，并覆盖欧氏及一部分非欧氏范数。新方法改善这类噪声条件下的预言机复杂度，在无穷范数情形与已知精度下界只差对数因子。论文也给出随机优化和博弈实例；残差保证反映接近不动点条件的程度，不能一概解释为目标函数误差。",
+      "reason": "历史信息以双锚定差分的形式参与加速，证明同时处理迭代点相关噪声，适合研究随机环境中的锚定与外推机制。",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "order": 11
+    },
+    {
+      "arxiv_id": "2611.39302",
+      "version": 1,
+      "title": "Federated Optimization under Averaged Strong Convexity Assumption",
+      "authors": [
+        "Sirong Dai",
+        "Ming Yan"
+      ],
+      "submitted": "2026-11-29",
+      "updated": "2026-11-29",
+      "arxiv_url": "https://arxiv.org/abs/2611.39302v1",
+      "abstract": "This work studies federated optimization under the averaged strong convexity assumption, which allows the global objective to be strongly convex even when the individual local objectives are only convex. Under this assumption, we establish new convergence guarantees for the federated optimization algorithms FedDyn and SCAFFOLD under partial client participation. For FedDyn, we derive the communication complexity for both exact and inexact subproblem solutions and further establish the expected parallel gradient complexity for the inexact case. For SCAFFOLD, we strengthen the original convergence analysis by establishing a last-iterate error bound that holds from the first communication round, and we derive the corresponding communication complexity. Our analysis establishes almost sure convergence of the iterates and linear convergence of the last iterate in mean square for FedDyn with exact subproblem solutions and for SCAFFOLD with exact local gradients. Finally, we illustrate the theoretical results through numerical experiments on distributed least squares and binary logistic regression.",
+      "summary": "联邦优化中，客户端数据可能各自缺少足够曲率，合并后的全局目标却仍是强凸的。论文研究\n$$\\min_x\\;\\frac1N\\sum_{i=1}^{N}f_i(x),$$\n只要求局部函数 $f_i$ 凸、平均目标强凸，并允许每轮只有部分客户端参与。\n\n作者在这一条件下重新分析 FedDyn 与 SCAFFOLD。精确局部子问题或精确局部梯度情形下，可以证明末次迭代的均方线性收敛与几乎必然收敛；FedDyn 的分析还给出不精确局部求解的通信和计算代价。这里的改进是放宽局部曲率要求、加强收敛刻画，不是提出一种全新的联邦算法。",
+      "reason": "它把全局曲率如何弥补局部退化说清楚，也区分部分参与、局部求解误差和末次迭代保证，适合分布式优化的收敛分析。",
+      "directions": [
+        "distributed"
+      ],
+      "order": 12
+    },
+    {
+      "arxiv_id": "2611.38216",
+      "version": 1,
+      "title": "Quadratic Envelope Search for Evaluation-Efficient Derivative-Free Optimization",
+      "authors": [
+        "Fatih Demirci",
+        "Lorenzo Sabug Jr.",
+        "Urban Fasel",
+        "Eric C. Kerrigan"
+      ],
+      "submitted": "2026-11-27",
+      "updated": "2026-11-27",
+      "arxiv_url": "https://arxiv.org/abs/2611.38216v1",
+      "abstract": "We introduce Quadratic Upper-Lower Envelope Search (QULES), a derivative-free method for unconstrained nonconvex optimization. A nonconvex subproblem seeks to reduce the curvature gap between quadratic envelopes that bound sampled objective values and share a center in a trust region around the incumbent. QULES evaluates the objective at this center, where the upper envelope attains its minimum, and compares the actual decrease with the envelope's prediction. To represent curvature away from the coordinate axes, we introduce QULES-R, a variant that adapts the envelopes' orthogonal frame using previously evaluated points without needing additional objective evaluations. We prove that the gradient norm tends to zero along the full sequence for continuously differentiable objectives with a compact initial lower level set and uniformly bounded upper-envelope curvature on radius reductions. With the same curvature bound, Lipschitz gradients on sample segments and objective values bounded below along the iterates, we bound the objective evaluations needed to reach a gradient norm of at most $\\varepsilon$. Including initialization and geometry repair, the bounds are $\\mathcal{O}(n^2\\varepsilon^{-2})$ for QULES with $\\mathcal{O}(n)$ retained samples and $\\mathcal{O}(n^3\\varepsilon^{-2})$ for QULES-R with $\\mathcal{O}(n^2)$ retained samples, when the remaining constants are independent of $n$. Within $50(n+1)$ evaluations per problem at a relative objective-gap tolerance of $10^{-7}$, QULES-R reached 25/25 targets on rotated ill-conditioned problems and 30/35 on the Moré-Garbow-Hillstrom suite, compared with 13/25 and 26/35, respectively, for Powell's quadratic-interpolation method NEWUOA.",
+      "summary": "昂贵黑箱优化中，过去评估过的函数值应当尽量复用。作者针对\n$$\\min_{x\\in\\mathbb R^n}f(x)$$\n构造共同中心的二次上、下包络，使它们夹住保留样本的函数值，再以该中心作为下一次评估点。旋转版本还从历史样本调整坐标框架，无需为这项调整增加函数评估。\n\n在模型曲率有界等假设下，论文证明梯度趋零及函数评估复杂度，并在旋转病态问题和标准测试集上报告收益。包络约束针对已知样本，不能理解为全空间的真实上下界；非凸问题的理论目标仍是平稳性。",
+      "reason": "值得借鉴的是历史样本、模型几何修复与新评估点之间的组织方式，以及把初始化和几何修复计入评估成本的分析。",
+      "directions": [
+        "historical-information"
+      ],
+      "order": 13
+    },
+    {
+      "arxiv_id": "2611.40145",
+      "version": 1,
+      "title": "Strong Hierarchical Selection for Inertial Forward--Backward at the Critical Tikhonov Exponent",
+      "authors": [
+        "Yekini Shehu"
+      ],
+      "submitted": "2026-11-29",
+      "updated": "2026-11-29",
+      "arxiv_url": "https://arxiv.org/abs/2611.40145v1",
+      "abstract": "We establish strong hierarchical selection and endpoint convergence rates for a Nesterov-type inertial forward--backward iteration at the critical Tikhonov exponent, with a single anchor $c k^{-2}(y_k-a)$ evaluated at the extrapolated point. For a general composite convex objective in a real Hilbert space, and for every $\\alpha>3$, $c>0$, anchor $a$, and stepsize $0<s<1/L$, the iterates converge strongly to the projection of $a$ onto the solution set, with $F(x_k)-F^*=o(k^{-2})$ and $\\|x_{k+1}-x_k\\|=o(k^{-1})$. The conclusions hold for every admissible initialization, with no geometric restriction on the solution set or a priori boundedness assumption on the trajectory. The proof develops a critical-scale energy analysis: weighted square-summability of the Tikhonov-path increments controls the moving-target terms, while a sign-sensitive bootstrap reduces the generally nonsummable radial forcing to $o(k^{-1})$. A jointly coercive regularized energy and a two-index logarithmic convergence lemma then yield strong selection and both endpoint rates. The same analysis covers additive errors $e_k$ in the proximal arguments whenever $\\sum_k k\\|e_k\\|<\\infty$, preserving strong selection and both rates.",
+      "summary": "加速近端算法在最优解不唯一时，目标值下降并不自动说明迭代会选择哪一个解。论文在凸复合问题\n$$\\min_x F(x)=f(x)+g(x)$$\n的惯性前向后向迭代中加入逐渐减弱的锚定，使算法选择距离给定锚点 $a$ 最近的最优解。\n\n作者处理锚定强度按迭代数平方倒数衰减的临界情形，在实 Hilbert 空间证明迭代强收敛，并保留加速的目标值下降阶。分析同时跟踪移动的正则化最优点与惯性误差，不预先假定整条轨迹有界；较弱的锚定仍可能带来很长的选择过渡期。",
+      "reason": "它同时控制加速与解的选择，移动目标的能量分析可用于研究历史外推和渐消正则化如何协调。",
+      "directions": [
+        "historical-information"
+      ],
+      "order": 14
+    },
+    {
+      "arxiv_id": "2611.41731",
+      "version": 1,
+      "title": "Universal Restart-Free Proximal Acceleration with Upper and Lower Curvature Adaptation",
+      "authors": [
+        "Ilya Kuruzov",
+        "Alexander Vyguzov",
+        "Ivan Dorofeev",
+        "Alexander Gasnikov"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2611.41731v1",
+      "abstract": "ELENCHUS is a restart-free accelerated proximal-gradient method for composite convex optimization that adapts its stepsize and momentum to upper and lower curvature along a single trajectory. It requires no curvature constants, smoothness or growth exponents, or target accuracy. Backtracking uses a running energy forecast to set the upper-model allowance, while the lower controller raises its curvature estimate at a clock-capped rate and uses an affine-minorant certificate and a protected secant to lower it when refuted, preserving the momentum point and weight across each correction. When the differentiable term is smooth and strongly convex, the objective gap satisfies an accelerated linear bound at every iterate after an additive transient, with square-root dependence on the condition number. Under global smoothness, strong convexity on the trajectory ball suffices even when the global modulus vanishes. More generally, upper and lower curvature moduli on bounded regions govern the oracle cost of first reaching a target gap, recovering the optimal power-law dependence on both accuracy and the uniform-convexity constant up to logarithms under Hölder gradients and $p$-uniform convexity. Under global smoothness and without requiring global strong convexity, once all query, primal, and momentum points remain in a more strongly curved neighborhood of the minimizer, the estimate permanently recovers at least half the local modulus in finitely many steps. Experiments on composite, Hölder, quartic, and Huber objectives examine stepsize growth, two-chord protection, and local curvature recovery.",
+      "summary": "近端加速方法的步长与动量通常依赖曲率估计，估计失准时常要重启。作者针对\n$$\\min_x F(x)=f(x)+g(x)$$\n设计单条轨迹上的自适应方法，用当前试探和缓存的历史函数值共同检查曲率，同时调整步长与动量。\n\n方法无需预先知道曲率常数或目标精度，修正曲率估计时保留动量状态。在光滑强凸情形，论文证明经历一个过渡阶段后的加速线性界；更一般的曲率条件下，也分析达到目标误差所需的预言机次数。复杂度计入回溯与修正，不能将每个接受步等同于一次函数计算。",
+      "reason": "它把历史割线用于纠正曲率估计，而不只是增大步长。可重点阅读如何在保留动量的同时防止过于乐观的下曲率估计。",
+      "directions": [
+        "historical-information"
+      ],
+      "order": 15
+    },
+    {
+      "arxiv_id": "2602.10022",
+      "version": 3,
+      "title": "Acceleration for Polyak-Łojasiewicz Functions with a Gradient Aiming Condition",
+      "authors": [
+        "Julien Hermant"
+      ],
+      "submitted": "2026-02-10",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2602.10022v3",
+      "abstract": "It is known that when minimizing smooth Polyak-Łojasiewicz (PL) functions, momentum algorithms cannot significantly improve the convergence bound of gradient descent, contrasting with the acceleration phenomenon occurring in the strongly convex case. To bridge this gap, the literature has proposed strongly quasar-convex functions as an intermediate non-convex class, for which accelerated bounds have been suggested to persist. We show that this is not true in general: the additional structure of strong quasar-convexity does not suffice to guaranty better worst-case bounds for momentum compared to gradient descent. As an alternative, we study PL functions under an aiming condition that measures how well the descent direction points toward a minimizer. This perspective clarifies the geometric ingredient enabling provable acceleration by momentum when minimizing PL functions.",
+      "summary": "Polyak–Łojasiewicz 条件允许非凸函数具有良好的下降性质，但本身不足以保证动量加速。论文进一步研究梯度朝向最优解的几何关系，并用\n$$\\langle\\nabla f(x),x-x^\\star\\rangle$$\n这类量衡量下降方向与解的相对位置，其中 $x^\\star$ 是相应的最优解。\n\n作者指出，更强的拟凸结构也未必带来所期待的最坏情形动量改进，随后分析带梯度朝向条件的函数类，并为随机参数化的 Nesterov 动量给出加速界；足够好的方向对齐是其中的关键。结论针对论文规定的函数类和参数条件，不把所有满足 PL 条件的非凸问题都视作可加速。",
+      "reason": "它把动量是否有效的问题从函数值下降性质推进到方向几何，适合用来比较历史外推算法所需的结构假设。",
+      "directions": [
+        "historical-information"
+      ],
+      "order": 16
+    },
+    {
+      "arxiv_id": "2507.17346",
+      "version": 3,
+      "title": "Taming Latency and Bandwidth: A Theoretical Framework and Adaptive Algorithm for Communication-Constrained Training",
+      "authors": [
+        "Rongwei Lu",
+        "Jingyan Jiang",
+        "Chunyang Li",
+        "Xingguang Wei",
+        "Zhi Wang"
+      ],
+      "submitted": "2025-07-23",
+      "updated": "2026-11-30",
+      "arxiv_url": "https://arxiv.org/abs/2507.17346v3",
+      "abstract": "Regional energy caps limit the growth of any single data center used for large-scale model training. This single-center training paradigm works when model size remains manageable, but exponential growth in the model size and computational demand challenges it. A natural alternative is to distribute training across multiple data centers over wide-area networks. This pools distributed resources, but suffers from high latency and low, time-varying bandwidth, sharply reducing throughout. Employing jointly gradient compression and delayed aggregation can alleviate communication problems, but introduces a complex three-way trade-off among compression ratio, staleness (delayed synchronization steps), and convergence rate. Existing work lacks theoretical guidance and can only propose fixed strategies, insensitive to computation and communication conditions. We address this with a new theoretical tool, decomposing the joint optimization problem into a traditional process plus multiple analyzable noise terms. Our analysis yields the first convergence rate for this setting and shows that increasing staleness exponentially amplifies the detrimental effect of compression. Leveraging these insights, we propose DeCo-SGD, which dynamically selects the compression ratio and staleness based on the real-time communication and computation conditions. DeCo-SGD achieves up to $5.07\\times$ and $1.37\\times$ speed-ups over distributed SGD and static strategy in high-latency and low, varying bandwidth networks, respectively.",
+      "summary": "跨数据中心训练同时受到通信延迟和带宽限制，压缩梯度与延后聚合会相互影响。论文以分布式随机优化\n$$\\min_x f(x)=\\mathbb E_\\xi[f(x;\\xi)]$$\n为基础，把训练过程分成主迭代与若干通信噪声项，分析压缩比例、信息陈旧程度和收敛之间的联系。\n\n作者的界显示，增加陈旧程度会放大压缩造成的不利影响，因此提出随通信与计算状态调整这两个量的算法。实验在高延迟、带宽变化的环境中报告训练加速。理论与方法针对论文的延后聚合机制，不等同于任意无同步分布式系统的收敛保证。",
+      "reason": "它把延迟与压缩的耦合写进收敛分析，而不是分别讨论两种误差，适合研究陈旧信息下的通信与优化协调。",
+      "directions": [
+        "asynchronous-distributed",
+        "distributed",
+        "stochastic"
+      ],
+      "order": 17
+    }
+  ]
+}
