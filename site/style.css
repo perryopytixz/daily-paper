@@ -63,6 +63,9 @@
     #dp-design .dp-dates{font-size:11px;color:var(--dp-muted);margin:0 0 12px}
     #dp-design .dp-reading{color:light-dark(#4a554f,#c3cdc6)}
     #dp-design .dp-abstract{margin:10px 0;font-family:var(--dp-reading-font);font-size:13px;font-weight:400;line-height:1.85}
+    #dp-design .dp-abstract p{margin:0 0 1.85em;text-indent:2em}
+    #dp-design .dp-abstract p:last-child{margin-bottom:0}
+    #dp-design .dp-abstract .katex-display{text-indent:0}
     #dp-design .dp-guide-label{display:block;margin:12px 0 3px;color:var(--dp-muted);font-family:var(--dp-ui-font);font-size:11px;font-weight:500;letter-spacing:.035em}
     #dp-design .dp-original>summary:focus-visible{outline:2px solid var(--dp-accent);outline-offset:3px;border-radius:2px}
     #dp-design .dp-original{margin:12px 0;border:0;border-top:1px solid var(--dp-line);background:transparent;border-radius:0;padding:0}

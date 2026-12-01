@@ -42,7 +42,7 @@ test('legacy plain summaries remain valid input without creating another web gui
   validateDigest(digest, digest.date, config);
   const prepared = prepareDigest(digest).papers.find(p => p.arxiv_id === paper.arxiv_id);
   assert.equal(prepared.html.plain_summary, undefined);
-  assert.equal(prepared.html.summary, renderText(paper.summary));
+  assert.equal(prepared.html.summary, renderText(paper.summary, { paragraphs: true }));
 });
 
 test('full guides escape markup and legacy unused copy still rejects invalid math', () => {
@@ -60,6 +60,22 @@ test('full guides escape markup and legacy unused copy still rejects invalid mat
   assert.deepEqual(digest, original);
   digest.papers[0].plain_summary = '$\\notARealCommand$';
   assert.throws(() => prepareDigest(validateDigest(digest, digest.date, config)), /Undefined control sequence/);
+});
+
+
+test('guide paragraphs preserve math boundaries, escaping and non-guide fields', () => {
+  const digest = copy();
+  digest.papers[0].summary = '第一段引出模型：\n$$x+\n\n y$$\n公式后继续解释 <img src=x>。\n\n第二段说明进展。';
+  const original = structuredClone(digest);
+  const prepared = prepareDigest(digest).papers.find(p => p.arxiv_id === digest.papers[0].arxiv_id);
+  assert.equal((prepared.html.summary.match(/<p>/g) || []).length, 2);
+  assert.equal((prepared.html.summary.match(/<\/p>/g) || []).length, 2);
+  assert.match(prepared.html.summary, /katex-display/);
+  assert.match(prepared.html.summary, /&lt;img src=x&gt;/);
+  assert.ok(prepared.html.summary.endsWith('<p>第二段说明进展。</p>'));
+  assert.equal(prepared.html.abstract, renderText(digest.papers[0].abstract));
+  assert.equal(prepared.html.reason, renderText(digest.papers[0].reason));
+  assert.deepEqual(digest, original);
 });
 
 test('three calendar weeks start on Monday and stop at today across year and leap boundaries', () => {
