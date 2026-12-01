@@ -105,15 +105,14 @@ export function prepareDigest(digest) {
     text: renderText(highlight.text)
   } }));
   const typesById = new Map(highlights.map(item => [item.arxiv_id, item.types ?? ['field']]));
-  const plainById = new Map(highlights.map(item => [item.arxiv_id, item.html.text]));
   const priority = paper => typesById.has(paper.arxiv_id) ? 0 : 1;
   return { ...digest, highlights, papers: [...digest.papers].sort((a, b) =>
     priority(a) - priority(b) || a.order - b.order
   ).map(p => {
     const html = {};
     for (const field of ['title', 'abstract', 'summary', 'reason', 'update_note']) if (p[field]) html[field] = renderText(p[field]);
-    const plainSummary = plainById.get(p.arxiv_id) ?? (p.plain_summary ? renderText(p.plain_summary) : undefined);
-    if (plainSummary) html.plain_summary = plainSummary;
+    // Validate legacy copy without creating a second web introduction.
+    if (p.plain_summary) renderText(p.plain_summary);
     return { ...p, highlight_types: [...(typesById.get(p.arxiv_id) ?? [])], html };
   }) };
 }
