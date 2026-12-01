@@ -22,14 +22,15 @@ function fixture() {
 }
 
 // Exercise the actual app renderer with only the DOM surfaces it uses.
-function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(item => item.date) } = {}) {
+function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(item => item.date), demo = false, origin = 'http://127.0.0.1:8772', pathname = '/' } = {}) {
   const elements = new Map();
   const rootEvents = new Map(), windowEvents = new Map();
-  const location = { hash };
+  const location = { hash, origin, pathname };
+  const scripts = [], timers = new Map();
   const root = {
     querySelector(selector) {
       if (!elements.has(selector)) elements.set(selector, {
-        innerHTML: '',
+        innerHTML: '', hidden: true, textContent: '',
         addEventListener() {},
         focus() {}
       });
@@ -38,8 +39,13 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
     addEventListener(type, handler) { rootEvents.set(type, handler); },
     contains() { return true; }
   };
-  const payload = { config, dates, digests, demo: false };
+  const payload = { config, dates, digests, demo };
+  const window = {
+    addEventListener(type, handler) { windowEvents.set(type, handler); }
+  };
   const document = {
+    head: { appendChild(script) { scripts.push(script); } },
+    createElement() { return { remove() { this.removed = true; } }; },
     getElementById(id) {
       if (id === 'dp-design') return root;
       if (id === 'daily-paper-data') return { textContent: JSON.stringify(payload) };
@@ -49,15 +55,17 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
   vm.runInNewContext(source, {
     document, location,
     history: { replaceState(_state, _title, url) { location.hash = url; } },
-    window: {
-      addEventListener(type, handler) { windowEvents.set(type, handler); }
-    },
+    window,
+    setTimeout(handler) { const id = timers.size + 1; timers.set(id, handler); return id; },
+    clearTimeout(id) { timers.delete(id); },
     URLSearchParams, Intl
   });
   return {
     get html() { return root.querySelector('#dp-results').innerHTML; },
     element(selector) { return root.querySelector(selector); },
-    location,
+    location, scripts, timers,
+    counterResponse(data) { window.DailyPaperVisitCounter(data); },
+    counterTimeout() { for (const handler of [...timers.values()]) handler(); },
     click(dataset, disabled = false) { rootEvents.get('click')({ target: { closest: () => ({ dataset, disabled }) } }); },
     navigate(hash) { location.hash = hash; windowEvents.get('hashchange')(); }
   };
@@ -314,5 +322,57 @@ test('calendar navigation handles year changes and leap day without extra weeks'
     assert.deepEqual(weeksInTabs(app), expected);
     assert.equal(datesInStrip(app).length, 7);
     if (today === '2028-03-01') assert.ok(datesInStrip(app).includes('2028-02-29'));
+  }
+});
+
+
+const published = { origin: 'https://perryopytixz.github.io', pathname: '/daily-paper/' };
+test('published footer records one page visit across date and direction navigation', () => {
+  const digest = fixture();
+  const app = mountPage(prepareDigest(digest), '', published);
+  assert.equal(app.scripts.length, 1);
+  assert.equal(app.element('.dp-visit-counter').hidden, true);
+  assert.equal(app.scripts[0].referrerPolicy, 'no-referrer-when-downgrade');
+  assert.match(app.scripts[0].src, /^https:\/\/busuanzi\.ibruce\.info\/busuanzi\?jsonpCallback=DailyPaperVisitCounter$/);
+  app.counterResponse({ page_pv: 1234, site_pv: 999999 });
+  assert.equal(app.element('.dp-visit-count').textContent, '1,234');
+  assert.equal(app.element('.dp-visit-counter').hidden, false);
+  assert.equal(app.timers.size, 0);
+  assert.equal(app.scripts[0].removed, true);
+  app.click({ direction: 'optimization-frontiers' });
+  app.navigate(`#date=${digest.date}`);
+  assert.equal(app.scripts.length, 1);
+  assert.equal(app.element('.dp-visit-count').textContent, '1,234');
+  assert.match(app.element('.dp-footer-range').textContent, /2026/);
+});
+
+test('local, demo, and unrelated project previews never contact the counter', () => {
+  const digest = prepareDigest(fixture());
+  for (const options of [{}, { ...published, demo: true }, { ...published, origin: 'https://example.org' }, { ...published, pathname: '/another-project/' }]) {
+    const app = mountPage(digest, '', options);
+    assert.equal(app.scripts.length, 0);
+    assert.equal(app.element('.dp-visit-counter').hidden, true);
+    assert.ok(app.html.includes('<article'));
+  }
+});
+
+test('counter timeout, network failure, and invalid data leave reading intact without a fake count', () => {
+  const digest = prepareDigest(fixture());
+  for (const response of [undefined, {}, { page_pv: 0 }, { page_pv: -1 }, { page_pv: '42' }, { page_pv: 1.5 }, { page_pv: Infinity }, { page_pv: '<img src=x onerror=alert(1)>' }]) {
+    const app = mountPage(digest, '', published);
+    app.counterResponse(response);
+    assert.equal(app.element('.dp-visit-counter').hidden, true);
+    assert.equal(app.element('.dp-visit-count').textContent, '');
+    assert.ok(app.html.includes('<article'));
+  }
+  for (const mode of ['error', 'timeout']) {
+    const app = mountPage(digest, '', published);
+    if (mode === 'error') app.scripts[0].onerror();
+    else app.counterTimeout();
+    app.counterResponse({ page_pv: 12 });
+    assert.equal(app.element('.dp-visit-counter').hidden, true);
+    assert.equal(app.timers.size, 0);
+    assert.equal(app.scripts[0].removed, true);
+    assert.ok(app.html.includes('<article'));
   }
 });
