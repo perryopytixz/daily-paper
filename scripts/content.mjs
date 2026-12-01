@@ -66,7 +66,7 @@ export function validateDigest(digest, fileDate, config) {
   const directions = new Set(config.directions.map(d => d.id));
   const ids = new Set(), orders = new Set();
   for (const paper of digest.papers) {
-    keys(paper, ['arxiv_id', 'version', 'title', 'authors', 'submitted', 'updated', 'directions', 'arxiv_url', 'abstract', 'summary', 'reason', 'order'], ['update_note']);
+    keys(paper, ['arxiv_id', 'version', 'title', 'authors', 'submitted', 'updated', 'directions', 'arxiv_url', 'abstract', 'summary', 'reason', 'order'], ['update_note', 'plain_summary']);
     requireThat(typeof paper.arxiv_id === 'string' && /^(\d{4}\.\d{4,5}|[a-zA-Z][a-zA-Z.-]*\/\d{7})$/.test(paper.arxiv_id), 'Invalid base arXiv ID');
     requireThat(!ids.has(paper.arxiv_id), `Duplicate paper: ${paper.arxiv_id}`); ids.add(paper.arxiv_id);
     requireThat(Number.isInteger(paper.version) && paper.version >= 1, 'Invalid arXiv version');
@@ -77,6 +77,7 @@ export function validateDigest(digest, fileDate, config) {
     requireThat(Array.isArray(paper.directions) && paper.directions.length && paper.directions.every(d => directions.has(d)) && new Set(paper.directions).size === paper.directions.length, `Unknown or duplicate paper direction: ${paper.arxiv_id}`);
     requireThat(Number.isInteger(paper.order) && paper.order > 0 && !orders.has(paper.order), 'Reading order must be unique positive integers'); orders.add(paper.order);
     if (Object.hasOwn(paper, 'update_note')) requireThat(text(paper.update_note), 'update_note must be nonempty');
+    if (Object.hasOwn(paper, 'plain_summary')) requireThat(text(paper.plain_summary), 'plain_summary must be nonempty text');
   }
   const highlights = digest.highlights ?? [];
   requireThat(Array.isArray(highlights), 'highlights must be an array');
@@ -86,6 +87,8 @@ export function validateDigest(digest, fileDate, config) {
     requireThat(ids.has(highlight.arxiv_id), `Highlight paper is not in this digest: ${highlight.arxiv_id}`);
     requireThat(!highlighted.has(highlight.arxiv_id), `Duplicate highlight: ${highlight.arxiv_id}`); highlighted.add(highlight.arxiv_id);
     requireThat(text(highlight.label) && text(highlight.text), `Empty highlight: ${highlight.arxiv_id}`);
+    const paper = digest.papers.find(paper => paper.arxiv_id === highlight.arxiv_id);
+    requireThat(!Object.hasOwn(paper, 'plain_summary') || paper.plain_summary === highlight.text, `Highlight plain_summary must match highlight text: ${highlight.arxiv_id}`);
     const types = highlight.types === undefined ? ['field'] : highlight.types;
     requireThat(Array.isArray(types) && types.length > 0 && new Set(types).size === types.length && types.every(type => ['field', 'group'].includes(type)), `Invalid highlight types: ${highlight.arxiv_id}`);
   }
@@ -101,12 +104,15 @@ export function prepareDigest(digest) {
     text: renderText(highlight.text)
   } }));
   const typesById = new Map(highlights.map(item => [item.arxiv_id, item.types ?? ['field']]));
+  const plainById = new Map(highlights.map(item => [item.arxiv_id, item.html.text]));
   const priority = paper => typesById.has(paper.arxiv_id) ? 0 : 1;
   return { ...digest, highlights, papers: [...digest.papers].sort((a, b) =>
     priority(a) - priority(b) || a.order - b.order
   ).map(p => {
     const html = {};
     for (const field of ['title', 'abstract', 'summary', 'reason', 'update_note']) if (p[field]) html[field] = renderText(p[field]);
+    const plainSummary = plainById.get(p.arxiv_id) ?? (p.plain_summary ? renderText(p.plain_summary) : undefined);
+    if (plainSummary) html.plain_summary = plainSummary;
     return { ...p, highlight_types: [...(typesById.get(p.arxiv_id) ?? [])], html };
   }) };
 }

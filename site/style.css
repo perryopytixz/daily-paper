@@ -60,6 +60,9 @@
     #dp-design h3{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:400;line-height:1.32;letter-spacing:-.015em;margin:0 0 9px}
     #dp-design .dp-authors{font-size:12px;color:var(--dp-muted);margin:0 0 3px}
     #dp-design .dp-dates{font-size:11px;color:var(--dp-muted);margin:0 0 12px}
+    #dp-design .dp-plain-summary{margin:14px 0;padding:12px 14px;border:1px solid var(--dp-line);border-radius:5px;background:var(--dp-soft);font-size:13px;line-height:1.85}
+    #dp-design .dp-plain-summary strong{display:block;color:var(--dp-accent);font-weight:500;margin-bottom:5px}
+    #dp-design .dp-plain-text{white-space:pre-wrap}
     #dp-design .dp-abstract{margin:10px 0;font-size:13px;line-height:1.85}
     #dp-design .dp-guide-label{display:block;margin:12px 0 3px;color:var(--dp-muted);font-size:11px;font-weight:500;letter-spacing:.035em}
     #dp-design .dp-original{margin:12px 0;border:1px solid var(--dp-line);background:var(--dp-paper);border-radius:4px;padding:0 12px}

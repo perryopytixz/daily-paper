@@ -162,6 +162,37 @@ test('Chinese summary and recommendation precede the collapsed original abstract
   }
 });
 
+test('expanded plain summaries use shared highlight text or paper copy before the full guide', () => {
+  const digest = fixture();
+  digest.papers.find(paper => paper.order === 1).plain_summary = '先说明研究问题，再说明取得的进展。';
+  const original = structuredClone(digest);
+  const app = mountPage(prepareDigest(digest));
+  const checkCards = html => {
+    for (const card of html.match(/<article\b[\s\S]*?<\/article>/g)) {
+      const needsPlain = /paper-2609-0000[135]"/.test(card);
+      assert.equal(card.includes('class="dp-plain-summary"'), needsPlain);
+      if (!needsPlain) continue;
+      assert.match(card, /<strong>通俗速览<\/strong>/);
+      assert.ok(card.indexOf('class="dp-plain-summary"') < card.indexOf('class="dp-abstract"'));
+      assert.doesNotMatch(card.slice(0, card.indexOf('class="dp-abstract"')), /<details| hidden/);
+      assert.match(card, card.includes('paper-2609-00001"') ? /先说明研究问题/ : /Important result/);
+    }
+  };
+  checkCards(app.html);
+  app.click({ direction: config.directions[1].id });
+  checkCards(app.html);
+  assert.deepEqual(paperIds(app.html), ['2609-00005', '2609-00001', '2609-00002', '2609-00004']);
+  assert.deepEqual(digest, original);
+});
+
+test('legacy papers without either source have no empty plain-summary panel', () => {
+  const digest = fixture();
+  delete digest.highlights;
+  const html = page(prepareDigest(digest));
+  assert.doesNotMatch(html, /dp-plain-summary|通俗速览/);
+  assert.equal((html.match(/class="dp-abstract"/g) || []).length, digest.papers.length);
+});
+
 test('paper lists have no separate directory before or after filtering', () => {
   const digest = prepareDigest(fixture());
   for (const hash of ['', `#direction=${config.directions[1].id}`]) {

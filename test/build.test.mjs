@@ -4,12 +4,45 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { build } from '../scripts/build.mjs';
-import { validateConfig, validateDigest, renderText, weekWindow } from '../scripts/content.mjs';
+import { validateConfig, validateDigest, prepareDigest, renderText, weekWindow } from '../scripts/content.mjs';
 
 const config = JSON.parse(await fs.readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
 const example = JSON.parse(await fs.readFile(new URL('../examples/daily.example.json', import.meta.url), 'utf8'));
 delete example.example;
 const copy = () => structuredClone(example);
+
+test('plain summaries are optional nonempty text and cannot diverge from shared highlights', () => {
+  const digest = copy();
+  digest.highlights = [];
+  const paper = digest.papers[0];
+  for (const value of ['', ' ', null, 3, {}]) {
+    paper.plain_summary = value;
+    assert.throws(() => validateDigest(digest, digest.date, config), /plain_summary/);
+  }
+  paper.plain_summary = '研究问题与新增进展。';
+  validateDigest(digest, digest.date, config);
+  digest.highlights = [{ arxiv_id: paper.arxiv_id, label: '常见研究方向', text: '另一份文案。' }];
+  assert.throws(() => validateDigest(digest, digest.date, config), /must match highlight text/);
+  digest.highlights[0].text = paper.plain_summary;
+  validateDigest(digest, digest.date, config);
+  delete paper.plain_summary;
+  validateDigest(digest, digest.date, config);
+  assert.equal(prepareDigest(digest).papers.find(p => p.arxiv_id === paper.arxiv_id).html.plain_summary, renderText(digest.highlights[0].text));
+});
+
+test('plain summaries escape markup and reject invalid math before publication', () => {
+  const digest = copy();
+  digest.highlights = [];
+  digest.papers[0].plain_summary = '<img src=x onerror=alert(1)> $x^2$';
+  const original = structuredClone(digest);
+  const html = prepareDigest(validateDigest(digest, digest.date, config)).papers.find(p => p.arxiv_id === digest.papers[0].arxiv_id).html.plain_summary;
+  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /&lt;img/);
+  assert.match(html, /class="katex"/);
+  assert.deepEqual(digest, original);
+  digest.papers[0].plain_summary = '$\\notARealCommand$';
+  assert.throws(() => prepareDigest(validateDigest(digest, digest.date, config)), /Undefined control sequence/);
+});
 
 test('three calendar weeks start on Monday and stop at today across year and leap boundaries', () => {
   for (const [today, first, count] of [

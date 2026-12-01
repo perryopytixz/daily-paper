@@ -163,7 +163,8 @@
       "abstract": "The convex hull of a projected subgradient trajectory provides a common performance benchmark for individual iterates, best observed points, and weighted averages. For any prescribed stepsizes, we establish finite-horizon minimax strong duality over admissible instances of arbitrary dimension: at each horizon one weight vector fixed in advance achieves the same worst-case error as weights optimized in hindsight for each instance. We then determine the sharp asymptotic hull limits for two classical families of diminishing stepsizes. For convex objectives with feasible points within distance $R$ of a minimizer and queried subgradients bounded by $G$, the family $aR/(G\\sqrt t)$ yields the optimal leading constant approximately $1.0261$ in units of $RG/\\sqrt T$, attained uniquely at $a\\approx0.3303$. For $\\mu$-strongly convex objectives, $a/(\\mu t)$ yields the optimal constant $\\pi^2/8$ in units of $G^2/(\\mu T)$, attained uniquely at $a=1$. Explicit suffix and sine averages realize these limits. Cubic and quadratic online averages accommodate an unknown stopping horizon and have sharp leading constants approximately $0.24\\%$ and $0.18\\%$ above the respective optimal limits. Experiments on hard instances exhibit the predicted agreement with the hull optima, and the proposed averages reduce the number of subgradient queries needed to reach a target accuracy on ball-constrained sparse regression problems. The results give precise worst-case benchmarks and practical averaging rules that nearly attain them with anytime convergence.",
       "summary": "投影次梯度法的输出可以是单点、最佳观测点或历史点列的凸组合。该文以轨迹凸包内的最小目标误差为统一基准，证明在允许任意维数的给定问题类上，预先固定一组平均权重的最坏误差，与观察实例后再选择权重的最坏误差相同。对步长 $aR/(G\\sqrt{t})$，在全部可行点距某最优点不超过 $R$、查询次梯度范数不超过 $G$ 时，优化后的渐近凸包常数约为 $1.026071$，以 $RG/\\sqrt{T}$ 为单位，对应 $a\\approx0.330334$。强凸类的步长 $a/(\\mu t)$ 在 $a=1$ 时达到常数 $\\pi^2/8$，以 $G^2/(\\mu T)$ 为单位。作者还给出无需预知停止时刻、接近这些常数的在线平均规则。以上最优性针对指定步长族及轨迹凸包基准。",
       "reason": "论文把输出平均方式也纳入精确最坏情形比较，而不是只比较收敛阶。强对偶与显式权重构造值得结合阅读：它们说明事后挑选凸组合的优势在何种最坏情形意义下可被预先设计的平均规则消除。",
-      "order": 6
+      "order": 6,
+      "plain_summary": "次梯度法运行多轮后，可以把已有迭代结果加权平均，平均方式会影响最终误差。作者分析指定递减步长下平均方式的理论极限，并设计了接近最优的在线平均规则，事先不用知道何时停止计算。"
     },
     {
       "arxiv_id": "2608.04884",
@@ -182,7 +183,8 @@
       "abstract": "We develop accelerated algorithms for convex $(H_0,H_1)$-smooth optimization, where $\\left\\|\\nabla^2 f(x) \\right\\| \\le H_0+H_1(f(x)-f^*)$ and $f^*:=\\min_x f(x)$. This class generalizes standard smoothness and strictly contains the $(L_0,L_1)$-smooth class. Combining Nesterov acceleration with a two-regime weight schedule and a realized curvature correction, we obtain the displayed asymptotic $(H_0,H_1,R,\\varepsilon)$-dependence of full-gradient oracle complexity: $\\mathcal{O}(R\\sqrt{H_0/\\varepsilon}+R\\sqrt{H_1}\\log(1/\\varepsilon))$, where $R\\ge \\left\\|x^0-x^*\\right\\|$ and $\\varepsilon$ is the desired accuracy. The approach also yields randomized coordinate methods: curvature-dependent terms carry $d$ under uniform sampling and are governed by $S_{1/2}^{(j)}=\\sum_i\\sqrt{H_{j,i}}$ under non-uniform sampling. These results provide, to our knowledge, the first accelerated full-gradient and coordinate guarantees for this convex class. Moreover, for full-gradient linear-span and uniformly sampled coordinate methods, lower bounds show that the dependence on $H_1$ is optimal up to logarithmic factors. Experiments on two real-data generalized linear models compare our method and its closest accelerated counterparts in iteration count, oracle cost, and wall-clock performance.",
       "summary": "该文研究曲率随目标差增长的凸优化类，例如满足 $\\|\\nabla^2 f(x)\\|\\le H_0+H_1(f(x)-f^*)$ 的函数。把初始目标差对应的最大曲率冻结后直接加速，会忽略接近最优点时曲率减小的结构。作者以两阶段权重安排和已实现曲率校正构造加速全梯度与随机坐标方法；给定初始距离界 $R$、目标差上界 $\\Delta_0$、光滑性参数及目标精度，完整全梯度复杂度为 $O(R\\sqrt{H_0/\\varepsilon}+(1+R\\sqrt{H_1})(1+\\log(\\Delta_0/\\varepsilon)))$。每轮复用一次梯度，不调用函数值、线搜索或重启。坐标版本分别分析均匀与非均匀抽样；线性张成全梯度及均匀坐标模型下的下界表明，部分曲率依赖在对数因子以内不可改进。",
       "reason": "最有价值的是把“目标差控制曲率”落实为可比较的加速复杂度，而非用一个保守全局常数替代。完整定理中的初始误差、常数项及参数知识都应保留；摘要中的渐近表达不能理解为对所有精度和参数都成立的简化公式。",
-      "order": 7
+      "order": 7,
+      "plain_summary": "有些凸优化问题的曲率会随目标误差变化，用初始误差对应的曲率估计整个过程，会浪费这种结构。作者据此设计加速梯度法和坐标更新算法，并给出所需计算量的理论界；梯度法每轮只用一次梯度，无须额外试探步长或重启。"
     },
     {
       "arxiv_id": "2611.37894",
@@ -203,7 +205,8 @@
       "abstract": "We introduce a primal-dual splitting algorithm with line search for monotone inclusions involving a merely continuous operator, neither Lipschitzian nor monotone on the whole space, together with a maximally monotone, a cocoercive, and a linearly composed maximally monotone operator. Its step-sizes are selected via a new backtracking procedure which compares the variation of the continuous operator with a joint primal-dual displacement. This condition is weaker than the purely primal tests used in Tseng-type line searches, allowing for larger step-sizes. We show through examples that without the dual part, the line search may fail to terminate or the iterates can converge to a point that is not a solution. The line search is well defined under a local boundedness condition which is weaker than those in the literature and cannot be removed. We prove weak convergence when either the step-sizes are bounded away from zero or the continuous operator is uniformly continuous on weakly compact sets. As an application, we consider convex problems involving the composition of a $K$-nondecreasing function with a continuously differentiable $K$-convex mapping. Numerical experiments in computed tomography with Poisson noise show that the proposed method reduces the computational time with respect to existing methods with line search.",
       "summary": "对含连续非 Lipschitz 前向算子的原始—对偶分裂，单纯比较原变量位移的回溯条件可能不终止，甚至允许迭代收敛到非解。该文设计联合原始与对偶位移的线搜索，将其用于包含最大单调、余强单调及线性复合项的算子问题；连续算子无须在全空间单调，但总包含问题仍须满足论文规定的单调结构。在所需局部有界条件下，回溯有限终止。若步长有正下界，或连续算子满足相应局部一致连续性／弱紧集上一致连续性条件，作者证明原始—对偶点列弱收敛。反例表明联合位移与局部条件各有作用。",
       "reason": "值得阅读的是线搜索究竟应观测哪一组变量。把对偶位移引入接受测试，可以放宽仅依赖原变量的限制，同时避免错误停点；对非 Lipschitz 复合优化而言，这比单纯调整回溯常数更具方法意义。",
-      "order": 8
+      "order": 8,
+      "plain_summary": "一些原始—对偶算法只观察一类变量来试探步长，可能试不出合适步长，甚至停在错误位置。作者让两类变量的更新共同参与判断，扩大了可以处理的问题范围，并证明新规则的终止和收敛性质。"
     },
     {
       "arxiv_id": "2611.37748",
@@ -224,7 +227,8 @@
       "abstract": "Quadratic programming over the Stiefel, Grassmannian, and flag manifolds is NP-hard in general, even though the corresponding linear optimization problems are easy. We show that there is a broad and natural tractable region between these two facts. If the quadratic part is relatively smaller than the spectral gap of the linear part, then the standard semidefinite relaxation will be exact: solving the SDP will solve the original nonconvex problem. This gives polynomial-time algorithms for approximating the optimum value throughout this region. We also prove converse hardness results showing that this tractable region is close to the best possible. In short, the problem remains tractable when the separated linear term dominates, but NP-hard examples reappear once the quadratic term is large enough to overcome that separation.",
       "summary": "一般的 Stiefel、Grassmann 与旗流形二次优化是困难问题，线性部分则有谱结构可利用。该文给出“线性项谱隙压过二次扰动”时的半定松弛精确性条件，并据此在弱多项式时间内将最优值逼近到指定加性精度。例如，Stiefel 情形中线性系数矩阵 $A$ 满列秩，二次系数矩阵 $B$ 满足 $\\|B\\|_2<\\sigma_k(A)/(1+\\sqrt{k})$ 时，Shor 松弛具有唯一秩一最优解，精确算术下可恢复全局极小点。作者还构造接近这一尺度的困难实例，说明可解区间并非任意扩大；Stiefel 困难性是维数随输入变化的结论。",
       "reason": "论文为非凸矩阵流形问题划出可核查的全局可解区域，并用困难性结果约束谱隙条件的改进空间。应关注由线性扰动稳定性产生 SDP 证书的证明，而不是把结论概括为一般流形二次规划都能高效求解。",
-      "order": 9
+      "order": 9,
+      "plain_summary": "带正交等结构约束的矩阵二次优化通常很难全局求解。作者找出一类由线性项主导的可解区域，在这一区域可高效逼近全局最优值；同时构造附近仍然困难的例子，说明结果不能推广到任意此类问题。"
     },
     {
       "arxiv_id": "2611.37642",
@@ -243,7 +247,8 @@
       "abstract": "We study global optimization with function evaluations only: we want to compute the supremum of a function from a convex and symmetric class $F$ of bounded functions, using $n$ function values, that is, $n$ queries to a zeroth-order oracle. We compare deterministic algorithms with randomized algorithms in the worst case over $F$. We show that for every such class the error of the best deterministic algorithm with $8n-1$ queries is at most $Cn^2$ times the error of the best randomized algorithm with $n$ queries, where $C$ is a universal constant. The same holds, up to one function value, for the problems of finding a maximizer or minimizer. On the other hand, for all $m$ and $n$ there is a class for which deterministic algorithms with $m$ function values are worse than randomized algorithms with $n$ function values by a factor of order $n^{3/2}$, up to a logarithmic factor, for the computation of the supremum. The upper bound is obtained from a lower bound for randomized algorithms in terms of Bernstein widths. We conjecture that this bound can be improved by a factor $\\sqrt{n}$, which would make the exponent $3/2$ sharp. We also show that, for randomized algorithms, finding a point at which the supremum is almost attained can be harder than computing the supremum by a factor of order $n/\\log n$, while the two problems are known to be equivalent for deterministic algorithms and convex and symmetric input classes.",
       "summary": "随机化能使仅依赖函数值的全局优化改善多少？该文在有界函数构成的凸、中心对称输入类上比较最坏情形误差；“凸”指函数类对线性组合封闭，并不要求每个目标函数是凸函数。作者证明，对 $n\\ge50$，使用 $8n-1$ 次查询的最优确定性算法，其误差至多为使用 $n$ 次查询的最优随机算法误差的常数倍 $n^2$。另有函数类使确定性算法即使获得任意给定的有限查询预算，仍落后随机算法约 $n^{3/2}/\\log(n+1)$ 倍。论文还区分估计最优值与找到近最优点，并用 Bernstein 宽度建立随机误差下界；上下界间仍留有指数缺口。",
       "reason": "这项工作给随机化在黑箱全局优化中的收益提供了统一上界和分离实例。函数类的几何、目标函数的凸性、最优值估计与解点搜索是不同对象，原文将它们分开比较，适合用于澄清随机优化复杂度中的问题设定。",
-      "order": 10
+      "order": 10,
+      "plain_summary": "黑箱优化只能通过查询函数值来了解目标。作者研究随机查询能比确定性规则带来多大收益，在一类函数集合上给出理论上界，并构造随机化明显更有利的例子。这项比较不要求每个目标函数都是凸函数。"
     },
     {
       "arxiv_id": "2611.35897",
@@ -261,7 +266,8 @@
       "abstract": "Nash multi-task learning combines task gradients into a direction that improves every task. Risk budgeting allocates a portfolio so that each asset contributes a prescribed share of its risk. We show how to convert the weights of one problem into those of the other by using the matrix of gradient inner products as the portfolio covariance matrix. A unique positive solution exists exactly when the tasks admit a strict common descent direction, including cases with linearly dependent gradients. How accurately must we solve for the weights before taking a training step? A cyclic coordinate solver updates one weight at a time and stops when every relative budget error is within a fixed tolerance smaller than one. We bound the number of sweeps needed for a fixed subproblem. For smooth, lower-bounded objectives, we prove that the resulting normalized update decreases every task objective for a specified step size and that the best squared Pareto stationarity measure over $T$ steps is $O(1/T)$. We also quantify the effects of using an older or regularized Gram matrix and of estimating the gradients themselves.",
       "summary": "该文建立 Nash 多任务梯度聚合与二次风险预算问题之间的双向对应：将梯度 Gram 矩阵作为协方差矩阵后，正权重解存在且唯一，当且仅当各任务具有严格共同下降方向；允许 Gram 矩阵奇异。作者给出逐坐标更新权重的求解器，以各坐标相对预算残差小于固定容差作为停止条件，并证明固定子问题的逐轮线性收缩。在各任务目标光滑且有下界、步长按光滑常数与残差容差选择时，归一化的非精确聚合步仍使所有任务下降，最佳平方 Pareto 平稳度为 $O(1/T)$。文中还分析陈旧、正则化 Gram 矩阵及梯度估计误差的传递。",
       "reason": "推荐阅读从内层相对残差证书到外层共同下降保证的推导。跨领域等价性在这里直接导出可停止的内层算法与外层复杂度；陈旧信息分析针对聚合误差，不据此把论文归为异步分布式优化。",
-      "order": 11
+      "order": 11,
+      "plain_summary": "多个任务的梯度不总能朝同一方向改进。作者研究共同下降方向存在时如何高效选择组合权重，将问题转化为风险分配，并给出可检查的停止标准；内层无需精确求解，也能保证各目标共同下降。"
     },
     {
       "arxiv_id": "2611.36188",
@@ -282,7 +288,8 @@
       "abstract": "Generalized Nash equilibrium problems model noncooperative agents whose decisions are coupled through shared constraints. This paper addresses the computation of variational equilibria of such games when the pseudo-gradient is merely monotone and the coupling constraints are convex but nonlinear. In this setting, the variational equilibrium does not need to be unique, and the projection onto the feasible set requires the solution of a constrained optimization problem at every iteration. We propose a randomized algorithm that combines a Tikhonov-regularized forward step with a projection onto the local action sets intersected with the halfspace obtained by linearizing a single, randomly selected coupling constraint. This projection is computed exactly by a one-dimensional search, and its cost does not depend on the number of coupling constraints; in particular, no projection onto the nonlinear feasible set is required. When the constraints satisfy an error bound (e.g., under Slater's condition or when they are affine), we show that the expected distance of the iterates from the feasible set is of the order of the step size. We further prove that the iterates converge in mean square to the minimum-norm variational equilibrium, without assuming strong monotonicity of the pseudo-gradient.",
       "summary": "对仅单调的变分广义 Nash 均衡问题，解可能不唯一，而每轮投影到含非线性耦合约束的可行域成本较高。作者将 Tikhonov 正则化前向步与随机单约束线性化投影结合，只投影到局部行动集与一个半空间的交，后者可通过一维搜索精确计算。局部行动集紧、伪梯度在该集合上单调连续，约束系统满足误差界，且步长与渐消正则参数满足协调条件时，点列均方收敛到最小范数变分均衡，期望可行距离为步长的 $O(\\alpha_k)$。中间点可违反耦合约束，最小范数解的均方收敛本身没有给出显式速率。",
       "reason": "该工作把随机约束处理、低成本投影与均衡选择合并到一个算法。值得看误差界如何控制非可行前向点带来的项，以及正则化轨迹变化如何与步长协调；均衡求解并不自动等同于网络分布式算法。",
-      "order": 12
+      "order": 12,
+      "plain_summary": "多个决策者共享非线性约束时，寻找均衡往往需要反复投影到复杂的可行域，计算成本很高。作者每轮只随机处理一个约束的线性近似，以简化投影；再用逐渐减弱的正则项，从多个均衡中选出范数最小的解。中间迭代不要求始终满足共享约束。"
     },
     {
       "arxiv_id": "2611.35859",
@@ -303,7 +310,8 @@
       "abstract": "In minimization problems, the direction in parameter space that lowers a cost function most in a single step need not be the best choice over several steps, because the choice also changes what the algorithm remembers. We investigate this effect for gradient descent, sign descent (which keeps only the signs of gradient components), and intermediate power-gradient directions, all combined with a correction that uses information about local curvature and the preceding step. Examination of an example involving an exact three-dimensional positive-definite quadratic surface shows that the direction giving the larger immediate decrease in cost can lead to a higher cost after two steps. In numerical experiments on three families of smooth convex functions, an idealized two-step search shows that changing the gradient direction can be useful away from the nearly quadratic regime. When intermediate ways of weighting gradient components are allowed, rather than just gradient descent and sign descent, an intermediate first direction is preferred in about one third of the sampled states. A diagnostic based on curvature changes along the preceding step predicts the average preferred exponent well, even when the family being tested is excluded from the fit. But using that prediction to choose directions during minimization does not reliably outperform gradient descent with the same memory. We find that knowing which exponent is preferred on average does not tell us which choice will help a particular trajectory.",
       "summary": "带历史方向校正的算法中，当步下降最多的方向可能给下一步留下更差的记忆状态。该文比较梯度、符号梯度及中间幂次方向，并在相同曲率记忆校正与精确线搜索下，构造三维正定二次反例：符号方向第一步更好，但两步后的最佳轨迹来自先选梯度方向。作者进一步在三类光滑凸测试函数中开展理想化两步搜索，观察方向几何随曲率区域变化；基于前一步曲率变化的诊断可以预测平均偏好，却未稳定改善实际优化表现。该机制认识依赖给定的记忆校正与方向候选集，不构成通用加速定理。",
       "reason": "它为“历史信息有用”补上了一个可计算的反面问题：局部贪心选择可能破坏未来可用的历史方向。推荐把精确二次反例作为新方向选择规则的检验案例，并区分平均诊断有效与在线决策有效这两种证据。",
-      "order": 13
+      "order": 13,
+      "plain_summary": "带记忆的梯度法会把过去的方向用于后续更新。作者用一个简单的凸二次例子说明：第一步下降更快的选择，可能让两步后的结果更差。测试中，用历史曲率判断方向也未能稳定带来加速。"
     },
     {
       "arxiv_id": "2504.01474",
@@ -324,7 +332,8 @@
       "abstract": "Convex hull pricing, used in US electricity markets and raising interest in Europe, is a pricing rule designed to handle markets with non-convexities such as startup costs and minimum up and down times. This pricing rule aims at minimizing total lost opportunity costs, which include both actual losses and missed profit opportunities. The optimal prices are obtained by solving a partial Lagrangian dual of the original unit-commitment mixed-integer program, where power balance constraints are dualized. The dual objective to minimize corresponds to a sum of non-smooth convex objective functions, where each term depends only on a single generator. The subgradient of each term can be obtained independently by solving one mixed-integer program per generator. In this work, we benchmark a large panel of first-order methods to solve this dual convex hull pricing problem. We test several dual methods, most of which have not previously been considered for convex hull pricing, namely subgradient methods with three different stepsize strategies, two recent parameter-free methods, an accelerated gradient method on a smoothed dual, and new variable-metric bundle level methods, including proximal, preconditioned multi-cut, and dynamic level parameter variants. We compare these methods on two representative sets of real-world large-scale instances and complement the comparison with a (Dantzig-Wolfe) primal column generation method shown to be efficient at computing convex hull prices, for reference. Our numerical experiments show that the preconditioned multi-cut bundle methods clearly dominate across both datasets, with an accelerated gradient method on a smoothed dual as the most competitive alternative for short time budgets.",
       "summary": "电力市场凸包定价可转化为非光滑凸对偶优化，但每次次梯度查询都涉及各发电机的混合整数子问题，因而查询成本很高。该文比较次梯度、参数自适应、平滑加速及束水平方法，并构造多割与变度量束变体：保留各发电机的历史切平面，用历史次梯度的均方根统计调整水平集投影的对角度量。作者还比较动态水平参数及热启动。两组大型真实实例中，预条件多割束方法的整体表现最佳，短时间预算下平滑加速法有竞争力。结果来自给定实例、求解器与调参协议的数值比较，并非一般问题上的复杂度支配定理。",
       "reason": "对于历史信息驱动的非光滑优化，最值得看的是多割模型、度量更新与昂贵 oracle 成本之间的关系。它给出在实际高成本对偶问题上比较束方法与近期参数自适应方法的具体证据，可用于思考应优先减少查询次数还是降低每次模型维护成本。",
-      "order": 14
+      "order": 14,
+      "plain_summary": "电力市场定价中，每次获取更新方向都要解多个优化子问题，代价很高。作者复用过去计算得到的线性模型，并用历史信息调整更新方式；改进方法在两组大型真实实例的对比实验中总体表现最好。"
     }
   ]
 }
