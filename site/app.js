@@ -146,28 +146,39 @@
     window.__dailyPaperVisitsRequested = true;
     const counter = root.querySelector('.dp-visit-counter');
     const value = root.querySelector('.dp-visit-count');
+    const unit = root.querySelector('.dp-visit-unit');
+    counter.hidden = false;
+    value.textContent = '读取中…';
+    unit.hidden = true;
     const script = document.createElement('script');
-    const callback = 'DailyPaperVisitCounter';
+    const callback = `DailyPaperVisitCounter_${Date.now().toString(36)}_${Math.floor(Math.random() * 2 ** 48).toString(36)}`;
     let settled = false, timeout;
     function finish() {
       settled = true;
       clearTimeout(timeout);
       script.remove();
     }
-    window[callback] = data => {
+    function unavailable() {
       if (settled) return;
       finish();
-      // page_pv scopes the count to /daily-paper/, rather than other projects on this host.
-      if (!Number.isSafeInteger(data?.page_pv) || data.page_pv < 1) return;
+      value.textContent = '暂不可用';
+      counter.title = '累计访问量暂时无法读取。刷新页面可重新读取；切换日报日期不会清零。';
+    }
+    window[callback] = data => {
+      if (settled) return;
+      // One canonical page counter spans every digest date, including previous days.
+      if (!Number.isSafeInteger(data?.page_pv) || data.page_pv < 1) { unavailable(); return; }
+      finish();
       value.textContent = data.page_pv.toLocaleString('zh-CN');
-      counter.hidden = false;
+      unit.hidden = false;
+      counter.title = '本站自接入统计以来的累计访问次数，包含打开或刷新，不按日报日期清零。';
     };
     script.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=${callback}`;
     script.async = true;
     // The provider keys its page counter by the referring URL; fragments are not sent.
     script.referrerPolicy = 'no-referrer-when-downgrade';
-    script.onerror = finish;
-    timeout = setTimeout(finish, 5000);
+    script.onerror = unavailable;
+    timeout = setTimeout(unavailable, 12000);
     document.head.appendChild(script);
   }
 })();

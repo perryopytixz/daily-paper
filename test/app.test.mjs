@@ -64,7 +64,7 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
     get html() { return root.querySelector('#dp-results').innerHTML; },
     element(selector) { return root.querySelector(selector); },
     location, scripts, timers,
-    counterResponse(data) { window.DailyPaperVisitCounter(data); },
+    counterResponse(data) { const callback = new URL(scripts.at(-1).src).searchParams.get('jsonpCallback'); window[callback](data); },
     counterTimeout() { for (const handler of [...timers.values()]) handler(); },
     click(dataset, disabled = false) { rootEvents.get('click')({ target: { closest: () => ({ dataset, disabled }) } }); },
     navigate(hash) { location.hash = hash; windowEvents.get('hashchange')(); }
@@ -331,12 +331,15 @@ test('published footer records one page visit across date and direction navigati
   const digest = fixture();
   const app = mountPage(prepareDigest(digest), '', published);
   assert.equal(app.scripts.length, 1);
-  assert.equal(app.element('.dp-visit-counter').hidden, true);
+  assert.equal(app.element('.dp-visit-counter').hidden, false);
+  assert.equal(app.element('.dp-visit-count').textContent, '读取中…');
+  assert.equal(app.element('.dp-visit-unit').hidden, true);
   assert.equal(app.scripts[0].referrerPolicy, 'no-referrer-when-downgrade');
-  assert.match(app.scripts[0].src, /^https:\/\/busuanzi\.ibruce\.info\/busuanzi\?jsonpCallback=DailyPaperVisitCounter$/);
+  assert.match(app.scripts[0].src, /^https:\/\/busuanzi\.ibruce\.info\/busuanzi\?jsonpCallback=DailyPaperVisitCounter_[a-z0-9]+_[a-z0-9]+$/);
   app.counterResponse({ page_pv: 1234, site_pv: 999999 });
   assert.equal(app.element('.dp-visit-count').textContent, '1,234');
   assert.equal(app.element('.dp-visit-counter').hidden, false);
+  assert.equal(app.element('.dp-visit-unit').hidden, false);
   assert.equal(app.timers.size, 0);
   assert.equal(app.scripts[0].removed, true);
   app.click({ direction: 'optimization-frontiers' });
@@ -356,13 +359,14 @@ test('local, demo, and unrelated project previews never contact the counter', ()
   }
 });
 
-test('counter timeout, network failure, and invalid data leave reading intact without a fake count', () => {
+test('counter timeout, network failure, and invalid data keep a visible unavailable status without a fake count', () => {
   const digest = prepareDigest(fixture());
   for (const response of [undefined, {}, { page_pv: 0 }, { page_pv: -1 }, { page_pv: '42' }, { page_pv: 1.5 }, { page_pv: Infinity }, { page_pv: '<img src=x onerror=alert(1)>' }]) {
     const app = mountPage(digest, '', published);
     app.counterResponse(response);
-    assert.equal(app.element('.dp-visit-counter').hidden, true);
-    assert.equal(app.element('.dp-visit-count').textContent, '');
+    assert.equal(app.element('.dp-visit-counter').hidden, false);
+    assert.equal(app.element('.dp-visit-count').textContent, '暂不可用');
+    assert.equal(app.element('.dp-visit-unit').hidden, true);
     assert.ok(app.html.includes('<article'));
   }
   for (const mode of ['error', 'timeout']) {
@@ -370,9 +374,25 @@ test('counter timeout, network failure, and invalid data leave reading intact wi
     if (mode === 'error') app.scripts[0].onerror();
     else app.counterTimeout();
     app.counterResponse({ page_pv: 12 });
-    assert.equal(app.element('.dp-visit-counter').hidden, true);
+    assert.equal(app.element('.dp-visit-counter').hidden, false);
+    assert.equal(app.element('.dp-visit-count').textContent, '暂不可用');
+    assert.equal(app.element('.dp-visit-unit').hidden, true);
     assert.equal(app.timers.size, 0);
     assert.equal(app.scripts[0].removed, true);
     assert.ok(app.html.includes('<article'));
   }
+});
+
+
+test('one cumulative footer count remains shared while browsing different digest dates', () => {
+  const current = prepareDigest(fixture());
+  const previous = { ...structuredClone(current), date: new Date(Date.parse(current.date) - 86400000).toISOString().slice(0, 10) };
+  const app = mountPage(current, '', { ...published, digests: [current, previous] });
+  app.counterResponse({ page_pv: 42 });
+  app.navigate(`#date=${previous.date}`);
+  assert.equal(app.element('.dp-visit-count').textContent, '42');
+  assert.equal(app.element('.dp-visit-unit').hidden, false);
+  app.navigate(`#date=${current.date}`);
+  assert.equal(app.element('.dp-visit-count').textContent, '42');
+  assert.equal(app.scripts.length, 1);
 });
