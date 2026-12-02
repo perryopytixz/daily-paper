@@ -168,7 +168,7 @@
     timeout = setTimeout(unavailable, 12000);
     // Preserve the verified Busuanzi total at 2026-12-02 16:36 Singapore time.
     // This migration offset is fixed; never reset it during daily publishing.
-    const params = new URLSearchParams({ view: 'total', label: '本站累计访问', extraCount: '16', style: 'flat', color: '36624a', labelColor: '647067' });
+    const params = new URLSearchParams({ view: 'total', label: '累计访问', extraCount: '16', style: 'flat-square', color: '707070', labelColor: '707070' });
     badge.src = `https://hits.sh/perryopytixz.github.io/daily-paper.svg?${params}`;
   }
 })();

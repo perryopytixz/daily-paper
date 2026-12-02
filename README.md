@@ -44,7 +44,7 @@ python3 -m http.server 8771 --bind 127.0.0.1 --directory .preview
 
 ## 页脚访问统计
 
-正式网页页脚显示[Hits.sh](https://github.com/silentsoft/hits)提供的访问量徽章，标签为“本站累计访问”，只显示累计总数。徽章按`perryopytixz.github.io/daily-paper`独立计数，所有日报日期共用一个固定地址；跨日、三周阅读窗口轮换及重新部署都不重置。
+正式网页页脚显示[Hits.sh](https://github.com/silentsoft/hits)提供的访问量徽章，采用18px高的单色灰色紧凑样式，标签简写为“累计访问”，只显示累计总数。徽章按`perryopytixz.github.io/daily-paper`独立计数，所有日报日期共用一个固定地址；跨日、三周阅读窗口轮换及重新部署都不重置。
 
 每次正式页面打开或刷新直接请求一张SVG图片，不加载第三方计数脚本，也不依赖JSONP或完整页面来源地址。图片立即加载，不等读者滚到页脚才请求；切换日期、方向不再次请求。本地预览、演示和其他域名不加载计数图片。不要把同一个实时徽章嵌入仓库README或其他页面，以免混入它们的流量。
 
