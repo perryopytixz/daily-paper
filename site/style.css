@@ -83,8 +83,8 @@
     #dp-design .dp-empty strong{font-size:17px;display:block;color:var(--dp-ink);font-weight:500;margin-bottom:8px}
     #dp-design .dp-empty p{font-size:13px;margin:0}
     #dp-design .dp-visit-counter{white-space:nowrap}
-    #dp-design .dp-visit-count{font-variant-numeric:tabular-nums}
-    #dp-design .dp-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;font-size:11px;color:var(--dp-muted)}
+    #dp-design .dp-visit-badge{display:block;height:20px;max-width:100%;width:auto}
+    #dp-design .dp-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;font-size:11px;color:var(--dp-muted)}
     #dp-design .dp-toast{margin:12px 0 0;font-size:12px;color:var(--dp-accent)}
     #dp-design[data-density="compact"] .dp-paper{padding:15px 0}
     #dp-design[data-style="serif"] h1{font-family:Georgia,"Songti SC",serif;font-weight:400}
