@@ -141,44 +141,34 @@
   startVisitCounter();
 
   function startVisitCounter() {
-    // Only the published digest records visits, never local or illustrative previews.
+    // Load only on the published site; date/direction navigation shares one badge.
     if (demo || location.origin !== 'https://perryopytixz.github.io' || location.pathname !== '/daily-paper/' || window.__dailyPaperVisitsRequested) return;
     window.__dailyPaperVisitsRequested = true;
     const counter = root.querySelector('.dp-visit-counter');
-    const value = root.querySelector('.dp-visit-count');
-    const unit = root.querySelector('.dp-visit-unit');
+    const badge = root.querySelector('.dp-visit-badge');
+    const fallback = root.querySelector('.dp-visit-fallback');
+    const status = root.querySelector('.dp-visit-status');
     counter.hidden = false;
-    value.textContent = '读取中…';
-    unit.hidden = true;
-    const script = document.createElement('script');
-    const callback = `DailyPaperVisitCounter_${Date.now().toString(36)}_${Math.floor(Math.random() * 2 ** 48).toString(36)}`;
-    let settled = false, timeout;
-    function finish() {
-      settled = true;
-      clearTimeout(timeout);
-      script.remove();
-    }
+    counter.title = '本站累计访问次数，跨日报日期持续累积。';
+    fallback.hidden = false;
+    status.textContent = '读取中…';
+    let loaded = false, timeout;
     function unavailable() {
-      if (settled) return;
-      finish();
-      value.textContent = '暂不可用';
-      counter.title = '累计访问量暂时无法读取。刷新页面可重新读取；切换日报日期不会清零。';
+      if (loaded) return;
+      clearTimeout(timeout);
+      status.textContent = '暂不可用';
     }
-    window[callback] = data => {
-      if (settled) return;
-      // One canonical page counter spans every digest date, including previous days.
-      if (!Number.isSafeInteger(data?.page_pv) || data.page_pv < 1) { unavailable(); return; }
-      finish();
-      value.textContent = data.page_pv.toLocaleString('zh-CN');
-      unit.hidden = false;
-      counter.title = '本站自接入统计以来的累计访问次数，包含打开或刷新，不按日报日期清零。';
+    badge.onload = () => {
+      loaded = true;
+      clearTimeout(timeout);
+      badge.hidden = false;
+      fallback.hidden = true;
     };
-    script.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=${callback}`;
-    script.async = true;
-    // The provider keys its page counter by the referring URL; fragments are not sent.
-    script.referrerPolicy = 'no-referrer-when-downgrade';
-    script.onerror = unavailable;
+    badge.onerror = unavailable;
     timeout = setTimeout(unavailable, 12000);
-    document.head.appendChild(script);
+    // Preserve the verified Busuanzi total at 2026-12-02 16:36 Singapore time.
+    // This migration offset is fixed; never reset it during daily publishing.
+    const params = new URLSearchParams({ view: 'total', label: '本站累计访问', extraCount: '16', style: 'flat', color: '36624a', labelColor: '647067' });
+    badge.src = `https://hits.sh/perryopytixz.github.io/daily-paper.svg?${params}`;
   }
 })();

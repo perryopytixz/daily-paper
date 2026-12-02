@@ -26,14 +26,17 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
   const elements = new Map();
   const rootEvents = new Map(), windowEvents = new Map();
   const location = { hash, origin, pathname };
-  const scripts = [], timers = new Map();
+  const scripts = [], images = [], timers = new Map();
   const root = {
     querySelector(selector) {
-      if (!elements.has(selector)) elements.set(selector, {
-        innerHTML: '', hidden: true, textContent: '',
-        addEventListener() {},
-        focus() {}
-      });
+      if (!elements.has(selector)) {
+        const element = { innerHTML: '', hidden: true, textContent: '', addEventListener() {}, focus() {} };
+        if (selector === '.dp-visit-badge') Object.defineProperty(element, 'src', {
+          get() { return this.imageSource; },
+          set(value) { this.imageSource = value; images.push(value); }
+        });
+        elements.set(selector, element);
+      }
       return elements.get(selector);
     },
     addEventListener(type, handler) { rootEvents.set(type, handler); },
@@ -63,8 +66,9 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
   return {
     get html() { return root.querySelector('#dp-results').innerHTML; },
     element(selector) { return root.querySelector(selector); },
-    location, scripts, timers,
-    counterResponse(data) { const callback = new URL(scripts.at(-1).src).searchParams.get('jsonpCallback'); window[callback](data); },
+    location, scripts, images, timers,
+    badgeLoaded() { root.querySelector('.dp-visit-badge').onload(); },
+    badgeFailed() { root.querySelector('.dp-visit-badge').onerror(); },
     counterTimeout() { for (const handler of [...timers.values()]) handler(); },
     click(dataset, disabled = false) { rootEvents.get('click')({ target: { closest: () => ({ dataset, disabled }) } }); },
     navigate(hash) { location.hash = hash; windowEvents.get('hashchange')(); }
@@ -327,72 +331,73 @@ test('calendar navigation handles year changes and leap day without extra weeks'
 
 
 const published = { origin: 'https://perryopytixz.github.io', pathname: '/daily-paper/' };
-test('published footer records one page visit across date and direction navigation', () => {
+test('production loads one project badge, preserves the migrated total, and never injects counter scripts', () => {
   const digest = fixture();
   const app = mountPage(prepareDigest(digest), '', published);
-  assert.equal(app.scripts.length, 1);
+  assert.equal(app.scripts.length, 0);
+  assert.equal(app.images.length, 1);
+  const url = new URL(app.images[0]);
+  assert.equal(url.origin, 'https://hits.sh');
+  assert.equal(url.pathname, '/perryopytixz.github.io/daily-paper.svg');
+  assert.equal(url.searchParams.get('view'), 'total');
+  assert.equal(url.searchParams.get('extraCount'), '16');
+  assert.equal(url.searchParams.get('label'), '本站累计访问');
   assert.equal(app.element('.dp-visit-counter').hidden, false);
-  assert.equal(app.element('.dp-visit-count').textContent, '读取中…');
-  assert.equal(app.element('.dp-visit-unit').hidden, true);
-  assert.equal(app.scripts[0].referrerPolicy, 'no-referrer-when-downgrade');
-  assert.match(app.scripts[0].src, /^https:\/\/busuanzi\.ibruce\.info\/busuanzi\?jsonpCallback=DailyPaperVisitCounter_[a-z0-9]+_[a-z0-9]+$/);
-  app.counterResponse({ page_pv: 1234, site_pv: 999999 });
-  assert.equal(app.element('.dp-visit-count').textContent, '1,234');
-  assert.equal(app.element('.dp-visit-counter').hidden, false);
-  assert.equal(app.element('.dp-visit-unit').hidden, false);
+  assert.equal(app.element('.dp-visit-status').textContent, '读取中…');
+  assert.equal(app.element('.dp-visit-badge').hidden, true);
+  app.badgeLoaded();
+  assert.equal(app.element('.dp-visit-badge').hidden, false);
+  assert.equal(app.element('.dp-visit-fallback').hidden, true);
   assert.equal(app.timers.size, 0);
-  assert.equal(app.scripts[0].removed, true);
   app.click({ direction: 'optimization-frontiers' });
   app.navigate(`#date=${digest.date}`);
-  assert.equal(app.scripts.length, 1);
-  assert.equal(app.element('.dp-visit-count').textContent, '1,234');
+  assert.equal(app.images.length, 1);
   assert.match(app.element('.dp-footer-range').textContent, /2026/);
 });
 
-test('local, demo, and unrelated project previews never contact the counter', () => {
+test('local, demo, and unrelated projects never load the live counter badge', () => {
   const digest = prepareDigest(fixture());
   for (const options of [{}, { ...published, demo: true }, { ...published, origin: 'https://example.org' }, { ...published, pathname: '/another-project/' }]) {
     const app = mountPage(digest, '', options);
+    assert.equal(app.images.length, 0);
     assert.equal(app.scripts.length, 0);
     assert.equal(app.element('.dp-visit-counter').hidden, true);
     assert.ok(app.html.includes('<article'));
   }
 });
 
-test('counter timeout, network failure, and invalid data keep a visible unavailable status without a fake count', () => {
+test('badge errors and timeouts show an explicit status; a late successful image can recover without another request', () => {
   const digest = prepareDigest(fixture());
-  for (const response of [undefined, {}, { page_pv: 0 }, { page_pv: -1 }, { page_pv: '42' }, { page_pv: 1.5 }, { page_pv: Infinity }, { page_pv: '<img src=x onerror=alert(1)>' }]) {
-    const app = mountPage(digest, '', published);
-    app.counterResponse(response);
-    assert.equal(app.element('.dp-visit-counter').hidden, false);
-    assert.equal(app.element('.dp-visit-count').textContent, '暂不可用');
-    assert.equal(app.element('.dp-visit-unit').hidden, true);
-    assert.ok(app.html.includes('<article'));
-  }
   for (const mode of ['error', 'timeout']) {
     const app = mountPage(digest, '', published);
-    if (mode === 'error') app.scripts[0].onerror();
+    if (mode === 'error') app.badgeFailed();
     else app.counterTimeout();
-    app.counterResponse({ page_pv: 12 });
     assert.equal(app.element('.dp-visit-counter').hidden, false);
-    assert.equal(app.element('.dp-visit-count').textContent, '暂不可用');
-    assert.equal(app.element('.dp-visit-unit').hidden, true);
+    assert.equal(app.element('.dp-visit-fallback').hidden, false);
+    assert.equal(app.element('.dp-visit-status').textContent, '暂不可用');
+    assert.equal(app.element('.dp-visit-badge').hidden, true);
     assert.equal(app.timers.size, 0);
-    assert.equal(app.scripts[0].removed, true);
+    assert.equal(app.images.length, 1);
     assert.ok(app.html.includes('<article'));
+    if (mode === 'timeout') {
+      app.badgeLoaded();
+      assert.equal(app.element('.dp-visit-badge').hidden, false);
+      assert.equal(app.element('.dp-visit-fallback').hidden, true);
+      assert.equal(app.images.length, 1);
+    }
   }
 });
 
-
-test('one cumulative footer count remains shared while browsing different digest dates', () => {
+test('all digest dates share the same cumulative badge and migration baseline', () => {
   const current = prepareDigest(fixture());
   const previous = { ...structuredClone(current), date: new Date(Date.parse(current.date) - 86400000).toISOString().slice(0, 10) };
   const app = mountPage(current, '', { ...published, digests: [current, previous] });
-  app.counterResponse({ page_pv: 42 });
+  const source = app.images[0];
+  app.badgeLoaded();
   app.navigate(`#date=${previous.date}`);
-  assert.equal(app.element('.dp-visit-count').textContent, '42');
-  assert.equal(app.element('.dp-visit-unit').hidden, false);
+  assert.equal(app.element('.dp-visit-badge').src, source);
+  assert.equal(app.element('.dp-visit-badge').hidden, false);
   app.navigate(`#date=${current.date}`);
-  assert.equal(app.element('.dp-visit-count').textContent, '42');
-  assert.equal(app.scripts.length, 1);
+  assert.equal(app.element('.dp-visit-badge').src, source);
+  assert.equal(app.images.length, 1);
 });
