@@ -341,7 +341,7 @@ test('production loads one project badge, preserves the migrated total, and neve
   assert.equal(url.pathname, '/perryopytixz.github.io/daily-paper.svg');
   assert.equal(url.searchParams.get('view'), 'total');
   assert.equal(url.searchParams.get('extraCount'), '16');
-  assert.equal(url.searchParams.get('label'), '本站累计访问');
+  assert.equal(url.searchParams.get('label'), '累计访问');
   assert.equal(app.element('.dp-visit-counter').hidden, false);
   assert.equal(app.element('.dp-visit-status').textContent, '读取中…');
   assert.equal(app.element('.dp-visit-badge').hidden, true);
