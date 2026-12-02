@@ -30,7 +30,8 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
   const root = {
     querySelector(selector) {
       if (!elements.has(selector)) {
-        const element = { innerHTML: '', hidden: true, textContent: '', addEventListener() {}, focus() {} };
+        const events = new Map();
+        const element = { innerHTML: '', hidden: true, textContent: '', value: '', events, addEventListener(type, handler) { events.set(type, handler); }, focus() {} };
         if (selector === '.dp-visit-badge') Object.defineProperty(element, 'src', {
           get() { return this.imageSource; },
           set(value) { this.imageSource = value; images.push(value); }
@@ -71,12 +72,64 @@ function mountPage(digest, hash = '', { digests = [digest], dates = digests.map(
     badgeFailed() { root.querySelector('.dp-visit-badge').onerror(); },
     counterTimeout() { for (const handler of [...timers.values()]) handler(); },
     click(dataset, disabled = false) { rootEvents.get('click')({ target: { closest: () => ({ dataset, disabled }) } }); },
-    navigate(hash) { location.hash = hash; windowEvents.get('hashchange')(); }
+    navigate(hash) { location.hash = hash; windowEvents.get('hashchange')(); },
+    input(value, composing = false) { const field = root.querySelector('#dp-search-input'); field.value = value; field.events.get('input')({ target: field, isComposing: composing }); },
+    finishComposition() { const field = root.querySelector('#dp-search-input'); field.events.get('compositionend')({ target: field }); }
   };
 }
 const page = (digest, hash = '') => mountPage(digest, hash).html;
 const paperIds = html => [...html.matchAll(/<article class="dp-paper" id="paper-([^"]+)"/g)].map(match => match[1]);
 const numbers = html => [...html.matchAll(/class="dp-number">(\d+)</g)].map(match => match[1]);
+
+function searchFixture(options = {}) {
+  const latest = fixture(), older = fixture();
+  older.date = '2026-09-11';
+  latest.papers = [latest.papers[0]]; latest.highlights = [];
+  older.papers = [older.papers[0]]; older.highlights = [];
+  latest.papers[0].title = older.papers[0].title = 'BFGS with Gradient Tracking';
+  latest.papers[0].version = 2;
+  latest.papers[0].authors = ['Ada Lovelace']; older.papers[0].authors = ['Grace Hopper'];
+  latest.papers[0].summary = '曲率信息与梯度跟踪'; older.papers[0].summary = '曲率信息与随机优化';
+  older.papers[0].directions = ['distributed'];
+  return mountPage(prepareDigest(latest), '', { digests: [prepareDigest(latest), prepareDigest(older)], dates: [latest.date, older.date], ...options });
+}
+
+test('search spans loaded dates and matches normalized title, author, versioned ID and Chinese guide', () => {
+  const mounted = searchFixture();
+  mounted.input('ＢＦＧＳ');
+  assert.equal(paperIds(mounted.html).length, 2);
+  assert.equal(new Set(paperIds(mounted.html)).size, 2);
+  assert.match(mounted.html, /September 11, 2026/);
+  mounted.input('ada tracking'); assert.equal(paperIds(mounted.html).length, 1);
+  mounted.input('2609.00004v1'); assert.equal(paperIds(mounted.html).length, 1);
+  assert.match(mounted.html, /paper-2609-00004-2026-09-11/);
+  mounted.input('随机优化'); assert.match(mounted.html, /paper-2609-00004-2026-09-11/);
+});
+
+test('search preserves direction filters including zero matches, and clearing restores the selected day', () => {
+  const mounted = searchFixture();
+  mounted.input('BFGS'); mounted.click({ direction: 'distributed' });
+  assert.equal(paperIds(mounted.html).length, 1);
+  mounted.input('Lovelace'); assert.match(mounted.html, /No matching papers/);
+  assert.match(mounted.location.hash, /direction=distributed/);
+  mounted.click({ clearSearch: '' });
+  assert.equal(mounted.element('#dp-search-input').value, '');
+  assert.doesNotMatch(mounted.location.hash, /[?&]q=/);
+  assert.equal(mounted.element('#dp-date-title').textContent, 'September 12, 2026');
+});
+
+test('search URL navigation, Chinese composition and date selection work without extra counter requests', () => {
+  const mounted = searchFixture({ origin: 'https://perryopytixz.github.io', pathname: '/daily-paper/' });
+  mounted.input('曲', true); assert.equal(mounted.element('#dp-date-title').textContent, 'September 12, 2026');
+  mounted.finishComposition(); assert.equal(mounted.element('#dp-date-title').textContent, 'Search results');
+  mounted.navigate('#date=2026-09-12&q=hopper'); assert.equal(paperIds(mounted.html).length, 1);
+  assert.equal(mounted.element('#dp-search-input').value, 'hopper');
+  mounted.click({ date: '2026-09-11' });
+  assert.equal(mounted.element('#dp-date-title').textContent, 'September 11, 2026');
+  assert.equal(mounted.element('#dp-search-input').value, '');
+  mounted.input('<img onerror=alert(1)>'); assert.match(mounted.html, /No matching papers/);
+  assert.doesNotMatch(mounted.html, /<img onerror/); assert.equal(mounted.images.length, 1);
+});
 
 test('highlight papers come first, each group retains reading order and input is unchanged', () => {
   const digest = fixture();
@@ -342,6 +395,8 @@ test('production loads one project badge, preserves the migrated total, and neve
   assert.equal(url.searchParams.get('view'), 'total');
   assert.equal(url.searchParams.get('extraCount'), '16');
   assert.equal(url.searchParams.get('label'), '累计访问');
+  assert.equal(url.searchParams.get('color'), 'transparent');
+  assert.equal(url.searchParams.get('labelColor'), 'transparent');
   assert.equal(app.element('.dp-visit-counter').hidden, false);
   assert.equal(app.element('.dp-visit-status').textContent, '读取中…');
   assert.equal(app.element('.dp-visit-badge').hidden, true);

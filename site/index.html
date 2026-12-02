@@ -31,13 +31,22 @@
         <nav class="dp-datebar" aria-label="Select a day in this week"></nav>
         <p class="dp-range-hint"></p>
       </div>
+      <div class="dp-search" role="search" aria-label="Search recent papers">
+        <label class="dp-sr-only" for="dp-search-input">Search titles, authors, arXiv IDs or Chinese guides</label>
+        <div class="dp-search-field">
+          <svg class="dp-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg>
+          <input id="dp-search-input" type="search" placeholder="Search papers…" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dp-search-hint">
+          <button type="button" class="dp-search-clear" data-clear-search hidden>Clear</button>
+        </div>
+        <p id="dp-search-hint">Titles, authors, arXiv IDs and Chinese guides · Latest 3 weeks</p>
+      </div>
       <div class="dp-heading"><div><h1 id="dp-date-title"></h1><p class="dp-meta" id="dp-status"></p></div></div>
       <div id="dp-results" aria-live="polite"></div>
       <noscript>Please enable JavaScript to browse papers by date and direction.</noscript>
       <footer class="dp-footer">
         <span class="dp-footer-range"></span>
         <span class="dp-visit-counter" lang="zh-CN" role="status" hidden>
-          <img class="dp-visit-badge" alt="本站累计访问次数" height="18" loading="eager" decoding="async" referrerpolicy="no-referrer" hidden>
+          <img class="dp-visit-badge" alt="本站累计访问次数" height="20" loading="eager" decoding="async" referrerpolicy="no-referrer" hidden>
           <span class="dp-visit-fallback">本站累计访问 <span class="dp-visit-status">读取中…</span></span>
         </span>
       </footer>
