@@ -273,7 +273,7 @@
       "updated": "2026-11-30",
       "arxiv_url": "https://arxiv.org/abs/2611.41468v1",
       "abstract": "In this work, we propose the Stochastic Dual-Anchored Krasnoselskii--Mann (SDAKM) iteration for solving stochastic fixed-point problems. SDAKM applies dual-anchoring to stochastic Krasnoselskii--Mann iteration to efficiently reduce the fixed-point residual. In $(\\mathbb{R}^d,\\|\\cdot\\|_p)$ for $p\\in[2,\\infty]$, SDAKM exhibits an oracle complexity of $\\widetilde{O}(\\epsilon^{-3})$ under iterate-dependent martingale-difference noise with nonexpansive maps. Notably, this improves the state-of-the-art oracle complexity bounds under this noise condition for both Euclidean and non-Euclidean spaces, and for $p=\\infty$, our oracle complexity matches the lower bound up to logarithmic factors in $\\epsilon$.",
-      "summary": "随机不动点问题要求找到\n$$T(x^\\star)=x^\\star,$$\n但每次只能取得带噪声的算子值。作者将双锚定机制加入随机 Krasnoselskii–Mann 迭代，利用相邻阶段的信息差加快不动点残差下降。\n\n分析允许噪声方差随迭代点变化，并覆盖欧氏及一部分非欧氏范数。新方法改善这类噪声条件下的预言机复杂度，在无穷范数情形与已知精度下界只差对数因子。论文也给出随机优化和博弈实例；残差保证反映接近不动点条件的程度，不能一概解释为目标函数误差。",
+      "summary": "对非扩张算子（不放大两点距离的映射），随机不动点问题要求找到\n$$T(x^\\star)=x^\\star,$$\n但每次只能取得带噪声的算子值。作者将双锚定机制加入随机 Krasnoselskii–Mann 迭代，利用相邻阶段的信息差加快不动点残差下降。\n\n分析允许噪声方差随迭代点变化，并覆盖欧氏及一部分非欧氏范数。新方法改善这类噪声条件下的预言机复杂度，在无穷范数情形与已知精度下界只差对数因子。论文也给出随机优化和博弈实例；残差保证反映接近不动点条件的程度，不能一概解释为目标函数误差。",
       "reason": "历史信息以双锚定差分的形式参与加速，证明同时处理迭代点相关噪声，适合研究随机环境中的锚定与外推机制。",
       "directions": [
         "historical-information",
