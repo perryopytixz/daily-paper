@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-03",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.00355",
+      "label": "高斯—牛顿法｜用匹配上下界刻画线性化成本",
+      "text": "每一步都要计算残差与雅可比，究竟需要多少步才够？作者对几类非线性系统构造困难实例，并给出达到相应量级的方法；新的分析还改善了可解系统的全局估计。这里计算的是线性化次数。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.00831",
+      "label": "随机优化｜用多项式规模规划求精确最坏表现",
+      "text": "不同随机轨迹必须来自同一个目标函数，直接对确定性界取期望可能丢掉这一要求。论文用半定规划刻画可实现数据的闭包，并得到固定随机预言机下、确定步长随机梯度下降的精确最坏末次目标误差。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.01305",
+      "label": "分裂算法｜确定末次目标误差的尖锐界",
+      "text": "Douglas—Rachford 分裂停止时，最后一个近端输出能有多好？作者通过移动比较点证明精确误差界，给出达到等号的实例，并确定对所有迭代次数共同有效的最大步长范围。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.01289",
+      "label": "非凸优化｜刻画深矩阵分解的最坏平坦程度",
+      "text": "深度与秩亏会让接近最优的损失变平。作者给出尖锐的梯度—损失关系，不要求各层平衡；结果区分过参数化与秩匹配情形，说明局部收敛速率为何不同。结论适用于相应的小损失区域。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2608.16009",
+      "label": "拟牛顿法｜去掉强凸性仍有全局复杂度保证",
+      "text": "经典 BFGS 如何在一般光滑凸问题上利用历史割线信息？作者重新分析曲率势函数，给出最佳迭代梯度界及额外有界性下的目标误差界，并用例子证明前者的阶数不可改善。结论针对全记忆方法。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2605.17963",
+      "label": "非凸优化｜二阶测度方法改善总传输复杂度",
+      "text": "只加快逃离鞍点，仍可能被小梯度阶段拖慢。新版加入中间梯度试探和负曲率处理，使允许的平衡精度下，总传输次数从四次改善到三次曲率精度依赖；计数针对精确测度传输。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.00895",
+      "label": "差分凸优化｜在 DC 步终点学习割线曲率",
+      "text": "作者先完成精确 DC 步，再在其终点作 BFGS 修正，建立平稳性保证与从解附近出发的全记忆超线性收敛。结构允许时，筛选测试还能省去锚点求值；实例也说明它并不总优于标量外推。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.00355",
+      "version": 1,
+      "title": "Optimal Gauss-Newton Methods: Lower Complexity Bounds and Matching Algorithms for Nonlinear Systems",
+      "authors": [
+        "Nikita Yudin",
+        "Alexander Gasnikov"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00355v1",
+      "abstract": "We study the number of linearizations needed to solve a system of nonlinear equations $F(x)=0$ by Gauss-Newton-type methods, that is, by methods which query the residual $F$ together with its Jacobian and move inside the span of the Jacobian rows seen so far. The Jacobian is Lipschitz with constant $L$ and progress is measured by the residual norm. We give upper and lower complexity bounds for five problem classes. The stationarity rate, the global phase for solvable systems and the accelerated convex rates are sharp up to absolute constants in the parameter ranges of the lower bounds. With smoothness alone, the number of linearizations needed to make either regularized model step $\\varepsilon$-short in the scaled stationarity measure is of order $L\\Delta/\\varepsilon^{2}$, where $\\Delta$ is the initial gap of the residual norm. For solvable systems under a Polyak-Lojasiewicz inequality with constant $\\mu$, in particular under uniform nondegeneracy of the Jacobian, of order $L\\|F(x_0)\\|/\\mu$ linearizations bring the residual to the level $\\mu/L$, from which convergence is superlinear; the lower bound comes from a new chain construction whose Jacobian is nondegenerate on the whole space. A positive residual floor adds a term proportional to the logarithm of the accuracy. When the linearized model minorizes the merit function, as for systems of convex inequalities, acceleration replaces these counts by their square roots, both in the general case and under sharpness, where restarts are driven by the known optimal level. The upper bounds are attained by Nesterov's method of three squares, by the norm-model Gauss-Newton method and by their accelerated versions; for the method of three squares the analysis removes the logarithmic factor of the known global estimate and gives local quadratic convergence under uniform nondegeneracy.",
+      "summary": "非线性方程组的高斯—牛顿法，每次需要获取残差和雅可比矩阵，但达到目标精度究竟需要多少次线性化，长期缺少相匹配的下界。作者围绕\n$$F(x)=0,\\qquad f(x)=\\|F(x)\\|,$$\n在由已见雅可比行空间生成迭代点的算法类中，比较一般非凸、可解且满足梯度支配关系、以及具有凸复合结构等情形。\n\n论文构造困难实例，并给出达到相应量级的正则化高斯—牛顿方法。对非退化可解系统，新的分析去掉三平方方法原有全局估计中的对数因子，并建立局部二次收敛；凸复合情形则展示加速与重启能改善哪些复杂度项。这里计量的是线性化次数，不能直接当作全部函数求值或线性代数运算的成本。",
+      "reason": "上下界使用明确的同一算法类比较，适合阅读如何构造全局非退化的困难实例，以及如何把全局下降阶段与局部快速收敛阶段分开分析。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.00831",
+      "version": 1,
+      "title": "Stochastic Interpolation via a Polynomial-Size Semidefinite Program",
+      "authors": [
+        "Hao Hu",
+        "Yuyuan Ouyang"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00831v1",
+      "abstract": "Stochastic interpolation asks whether prescribed expected function values and moments are realizable, that is, whether they can arise from one deterministic function and a stochastic oracle. The oracle uses one measurable map and fresh independent samples whose distributions may vary from call to call. At each query, the oracle returns the true gradient plus a random error. This error has mean zero, and its expected squared norm is bounded by a constant plus a multiple of the squared gradient norm. For smooth convex or strongly convex functions, we characterize the closure of the set of realizable expected function values and moments over all finite dimensions by a polynomial-size semidefinite program (SDP). For $N$ oracle calls, the SDP uses $N+1$ positive semidefinite matrix variables, the largest of order $2N+2$, and $O(N^3)$ scalar inequalities. For every feasible solution of the SDP and every positive tolerance, there is an instance that satisfies the function and oracle assumptions exactly and matches all the corresponding expected function values and moments within that tolerance. The interpolation SDP provides a framework for studying stochastic first-order methods by incorporating their update equations. We illustrate this approach with stochastic gradient descent with deterministic stepsizes. For this method, the resulting SDP gives the exact worst-case expected final objective gap under the same fixed oracle model.",
+      "summary": "随机一阶法的最坏情形分析，不能简单地对确定性插值条件取期望，因为不同随机轨迹仍须来自同一个目标函数。作者研究光滑凸及强凸函数，将预期函数值、迭代点和梯度的相关矩组织成一个规模随调用次数多项式增长的半定规划。\n\n该规划刻画的是可实现数据的闭包：每个可行解都能由满足函数与噪声假设的实例任意逼近，并非所有可行数据都能精确实现。对使用确定步长的随机梯度下降，作者进一步证明加入更新约束后的规划，给出末次迭代期望目标误差的精确最坏值。所用噪声来自同一可测随机预言机，每次输入独立样本，允许样本分布随调用变化。",
+      "reason": "把随机轨迹之间的相容性纳入可计算的插值框架，为随机算法的性能估计提供了比直接放松期望不等式更精确的分析工具。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.01305",
+      "version": 1,
+      "title": "Sharp Last-Iterate Objective Bounds for Douglas--Rachford Splitting",
+      "authors": [
+        "Kang Liu",
+        "Jianchen Hu"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.01305v1",
+      "abstract": "We determine the exact worst-case objective error at the last proximal point of Douglas--Rachford splitting for the sum of a smooth convex function and a proper closed convex function. Let $\\gamma$ be the stepsize, $L$ a Lipschitz bound on the gradient of the smooth term, and $R$ the initial distance to the fixed state associated with a minimizer. After $N$ iterations the sharp bound is $R^2/(4\\gamma N)$ whenever $0<\\gamma L\\le 2\\sqrt{2}-1$. This is the largest stepsize range common to all $N$. Above the threshold a two-dimensional example violates the bound in one step, while for every $N\\ge2$ the same bound holds on a larger interval extending beyond $\\gamma L=2$. For $N\\ge2$ equality forces the proximal points to advance along one line in equal increments, with the states following a translate of that line. The proof compares the last objective value with that at an arbitrary point. Moving the comparison point towards each successive proximal output yields an induction in $N$, an exact bound for a class of varying relaxation parameters, and a bound for additive errors in the state updates.",
+      "summary": "Douglas—Rachford 分裂通常通过平均迭代点或固定点残差分析，而实际停止时输出的最后一个近端点，其目标误差可以有更精确的保证。论文考虑\n$$\\min_x F(x)=f(x)+g(x),$$\n其中一个函数光滑凸，另一个为闭凸函数。作者通过随迭代移动的比较点，证明最后一个近端输出的目标误差界，并构造达到等号的简单实例。\n\n结果确定了对所有迭代次数共同有效的最大步长范围；迭代至少两步时，同一界可在更大范围成立，但这个范围的最优端点仍未完全确定。分析还延伸到部分变化松弛参数及带加性更新误差的情形。",
+      "reason": "值得借鉴的是移动比较点的归纳证明：它同时解释精确常数、步长边界与误差传播，而不依赖把最后一次输出换成平均值。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.00572",
+      "version": 1,
+      "title": "Growth and Error Bounds for Overparameterized Burer--Monteiro Formulations of Semidefinite Programs",
+      "authors": [
+        "Lijun Ding"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00572v1",
+      "abstract": "The popular and scalable Burer--Monteiro approach to semidefinite programming (SDP) replaces the positive semidefinite variable $X \\in \\mathbb{R}^{n\\times n}$ by the product $YY^\\top$ with $Y\\in \\mathbb{R}^{n\\times p}$. This approach often uses overparameterization: the width $p$ exceeds the rank of any optimal solution. Overparameterization is practical because the exact solution rank is typically unknown, but an upper bound is usually available. However, recent work on overparameterization in related problems shows that it can lead to higher-order growth and slow algorithmic convergence. In this paper, we characterize when the semidefinite program's regularity prevents this loss of growth. In particular, strict complementarity preserves quadratic growth of the overparameterized Burer--Monteiro formulation near a maximum-rank solution; the converse holds under the usual linear independence constraint qualification (LICQ). Our analysis relies on the augmented Lagrangian at a maximum-rank optimal dual slack. Its growth provides an error bound for the overparameterized formulation and is quadratic if and only if strict complementarity holds. We further determine higher-order growth of the overparameterized formulation using singularity degree, a classical measure of SDP difficulty. In particular, under LICQ, we show that sharp quartic growth of the overparameterized formulation is equivalent to the degree being equal to two when the factor width $p$ is large enough.",
+      "summary": "半定规划用低秩因子代替矩阵变量后，多加几列可能使目标在最优解附近变平。作者研究 Burer—Monteiro 形式\n$$\\min_Y \\langle C,YY^\\top\\rangle,\\qquad \\mathcal A(YY^\\top)=b,$$\n解释原半定规划的正则性何时能防止这种退化。\n\n在最大秩最优因子附近，论文把严格互补与最优乘子处增广拉格朗日残差的二次增长联系起来；在相应约束资格条件下，这种刻画也适用于可行目标。作者进一步利用奇异度分析更高阶增长，并用例子说明因子宽度会改变增长阶数。这些是局部几何结论，并不自动保证任意初始化的算法快速收敛。",
+      "reason": "把过参数化的退化现象与原半定规划的对偶几何联系起来，有助于判断低秩求解器究竟受哪种误差界控制。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.01289",
+      "version": 1,
+      "title": "Sharp worst-case Kurdyka--{\\L}ojasiewicz exponents for deep matrix factorization",
+      "authors": [
+        "Ali Elhishi",
+        "Christophe Roux",
+        "Alexandre d'Aspremont"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.01289v1",
+      "abstract": "We establish sharp worst-case Kurdyka--Łojasiewicz (KŁ) exponents for deep matrix factorization. For the loss $H(W)=\\|W_L\\cdots W_1-M\\|_{\\mathrm F}^2$ with nonzero target $M$, we prove a KŁ inequality with exponent $1-1/(2L)$ and explicit constants, valid uniformly at sufficiently small loss when the first and last factors, $W_1$ and $W_L$, have bounded operator norm. No balancedness assumptions or bounds on intermediate factors are required. The exponent is sharp when every layer dimension exceeds $\\operatorname{rank}(M)$. When the smallest layer width equals $\\mathrm{rank}(M)$, the inequality holds with exponent $1/2$. Numerical experiments illustrate how depth, initialization, and algorithmic schemes influence convergence behavior, revealing regimes in which observed convergence rates closely match our sharp worst-case predictions.",
+      "summary": "深矩阵分解的损失即使接近零，也可能因深度和秩亏而十分平坦。作者分析\n$$H(W)=\\|W_L\\cdots W_1-M\\|_{\\mathrm F}^2,$$\n其中目标矩阵非零，给出控制梯度与损失关系的尖锐 Kurdyka—Łojasiewicz 指数。\n\n在小损失区域、首尾因子的算子范数有界时，指数为 $1-1/(2L)$，不要求各层平衡或中间因子有界；当各层维数都大于目标秩时，这个最坏指数无法改善。最窄层宽度等于目标秩时，指数改善为 $1/2$。相应收敛速率用于保持在该区域的有界算法轨迹，不能据此推断任意初始化都能快速进入零损失附近。",
+      "reason": "明确分离深度、过参数化与平衡性对局部收敛的作用，并提供能检验速率分析是否尖锐的退化实例。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.01913",
+      "version": 1,
+      "title": "The Unbalanced Procrustes Problem Is NP-hard",
+      "authors": [
+        "Kevin Shu"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.01913v1",
+      "abstract": "The unbalanced orthogonal Procrustes problem (UPP) is the problem of finding an orthogonal projection which approximately maps a list of points in a higher dimensional space to a list of points in a lower dimensional space. Formally, given natural numbers $n,m,d$ with $m \\le n$ and matrices $A \\in \\mathbb{R}^{d \\times n}$ and $B \\in \\mathbb{R}^{d \\times m}$, the problem is that of minimizing the function $\\|AX-B\\|_F$ over $X$ in the Stiefel manifold $\\text{St}^{n,m}$. Here, $\\text{St}^{n,m} = \\{X \\in \\mathbb{R}^{n\\times m} : X^{\\intercal}X = I\\}$, and the norm is the Frobenius norm. The problem has been studied since 1979, and several heuristic methods for this question have been proposed, but no efficient complete solution has been found. We explain this absence of a solution by showing that the UPP is NP-hard, even when $m$ is fixed to be $n-1$.",
+      "summary": "非平衡正交 Procrustes 问题要求在较高维到较低维的正交映射中拟合给定数据，可写为\n$$\\min_{X^\\top X=I_m}\\|AX-B\\|_{\\mathrm F}.$$\n平衡情形可以用奇异值分解求解，但这个矩形版本能否同样高效地求到全局最优，一直不明确。\n\n作者通过球面几何与超立方体二次优化之间的归约，证明相应判定问题是 NP 困难的，甚至只比方阵少一列时仍成立。结果针对全局求解的计算困难，不排除特殊数据结构下的精确方法，也没有给出相应的近似困难性结论。",
+      "reason": "为一个结构很强的连续矩阵优化问题划清可计算性边界，也解释了为何局部算法有效并不意味着存在通用的全局闭式解。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2608.16009",
+      "version": 2,
+      "title": "On the Complexity of BFGS Method for Smooth Convex Optimization without Strong Convexity",
+      "authors": [
+        "Lijun Ding",
+        "Qiujiang Jin",
+        "Jinwen Yang",
+        "Baoyu Zhou"
+      ],
+      "submitted": "2026-08-17",
+      "updated": "2026-12-01",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2608.16009v2",
+      "abstract": "We study the BFGS method with an Armijo-Wolfe line search for minimizing convex functions with Lipschitz-continuous gradients that are bounded below, without assuming strong convexity. We establish a global iteration complexity bound of $\\mathcal{O}(k^{-1/2})$ for the smallest gradient norm among the first $k$ iterates. When the initial sublevel set is bounded, we show that the function value gap converges at a rate of $\\mathcal{O}(k^{-1})$. We also provide a quadratic function example to show that our convergence bound on the gradient norm is sharp. Furthermore, under the global Polyak-Lojasiewicz (PL) condition, we improve the sublinear convergence rate to the non-asymptotic global linear convergence rate. More precisely, these guarantees apply to arbitrary positive definite initial Hessian approximations, with explicit bounds that quantify the dependence on initialization and the Armijo-Wolfe parameters. Our analysis leverages the classical trace-log-determinant potential function. A key observation is that a critical inequality underlying the trace-log-determinant potential function remains valid without strong convexity.",
+      "summary": "经典 BFGS 在没有强凸性的光滑凸问题上，能否给出明确的全局复杂度，是理解历史割线信息作用的基本问题。作者针对\n$$\\min_x f(x)$$\n及 Armijo—Wolfe 线搜索，重新分析曲率矩阵的迹与对数行列式势函数，证明其中一个关键不等式无需强凸性。\n\n由此得到前若干步中最小梯度范数的次线性界；初始水平集到最优解集的距离有界时，目标误差也有显式次线性界；增加全局梯度支配条件后则得到线性收敛。论文还构造二次函数说明最佳迭代梯度界的阶数是尖锐的。结论适用于全记忆 BFGS，不自动延伸到有限记忆实现。",
+      "reason": "直接说明割线曲率信息在缺少强凸性时仍能支持哪些保证，势函数中无需强凸性的部分尤其值得与其他历史信息算法比较。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2605.15388",
+      "version": 2,
+      "title": "Unified High-Probability Analysis of Stochastic Variance-Reduced Estimation",
+      "authors": [
+        "Zhankun Luo",
+        "Antesh Upadhyay",
+        "M. Berk Sahin",
+        "Sang Bin Moon",
+        "Anuran Makur",
+        "Abolfazl Hashemi"
+      ],
+      "submitted": "2026-05-14",
+      "updated": "2026-11-29",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2605.15388v2",
+      "abstract": "Stochastic estimators are fundamental to large-scale optimization, where population quantities must be inferred from noisy oracle observations. Although influential methods such as momentum, SPIDER, STORM, and PAGE have been highly successful, their analyses are largely estimator-specific and expectation-based, obscuring the structural tradeoffs that determine reliability. In this paper, we develop a unified framework for stochastic variance-reduced estimation based on a recursion with three components: memory retention, reset probability, and a correction term for iterate movement. This framework recovers several classical estimators, motivates new second-order variants, and yields a bias-variance decomposition of estimation error. Our main result is a unified high-probability bound proved using a new dimension-free vector-valued Freedman inequality, valid for smooth normed spaces involving random sums of vector martingales. The result applies in both Euclidean and non-Euclidean settings, including the analysis of mirror-descent-based methods in Banach spaces. As applications, we obtain high-probability oracle complexities for unconstrained optimization with mirror descent, establishing the logarithmic dependence on the confidence level. We also derive the first $\\tilde{\\mathcal{O}}(\\varepsilon^{-3})$ oracle-complexity bounds for stochastic optimization with expectation constraints, improving upon the existing $\\tilde{\\mathcal{O}}(\\varepsilon^{-4})$ complexity by leveraging variance-reduced estimation for the first time in this setting.",
+      "summary": "随机方差缩减方法往往分别分析各自的递推估计器，难以看清历史信息保留、重置频率和迭代位移修正各自起什么作用。作者把动量、SPIDER、STORM 和 PAGE 等估计器纳入同一个递推框架，并用向量鞅集中工具给出统一的高概率误差界，覆盖欧氏与适当的非欧氏几何。\n\n应用包括随机镜像下降，以及通过带噪约束估计决定更新方式的期望约束优化。后者在论文讨论的凸期望约束、仅更新原变量的切换方法及相应噪声假设下，方差缩减把主要预言机复杂度从四次精度依赖改善到三次。这个比较不涵盖不同预言机模型或不同解标准下的所有随机约束算法。",
+      "reason": "统一递推与高概率误差分解具有独立阅读价值；约束应用还展示了估计器精度如何影响可行性判断，而不只是梯度方向。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2605.17963",
+      "version": 3,
+      "title": "Wasserstein Saddle-Free Newton: Improved Transport Complexity for Second-Order Stationarity",
+      "authors": [
+        "Razvan-Andrei Lascu",
+        "Taiji Suzuki"
+      ],
+      "submitted": "2026-05-18",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2605.17963v3",
+      "abstract": "We analyze Wasserstein Saddle-Free Newton (WSFN) for nonconvex optimization on Wasserstein space. WSFN preconditions the gradient using a regularized inverse square root of the squared kernel Hessian. Under coupling Lipschitz regularity of the kernel and local control of the multiplication Hessian on a buffered sublevel, it reaches an $(\\varepsilon,\\delta)$-second-order critical point with high probability in $\\widetilde O(1+\\Delta_0(\\varepsilon^{-3/2}+\\delta^{-3}))$ transport steps, where $\\Delta_0$ is the initial objective gap. The analysis combines intermediate gradient trial steps that certify a small gradient or negative curvature with kernel-guided Gaussian perturbations and curvature normalized saddle escape. For balanced tolerances $\\varepsilon=\\widetilde\\Theta(\\delta^2)$ and fixed gap and confidence, the total complexity is $\\widetilde O(\\delta^{-3})$, improving the $\\delta$-dependence of the $\\widetilde O(\\delta^{-4})$ guarantee of Yamamoto et al. (2025) for perturbed Wasserstein gradient flow under their regularity assumptions. We also establish proximity to global minimizers under a benign landscape condition and characterize the local spectral behavior of the linearized WSFN update.",
+      "summary": "Wasserstein 空间中的非凸优化，需要同时加快小梯度阶段并避免被鞍点吸引。作者的 saddle-free Newton 方法用正则化核 Hessian 调整曲率大小，同时保留负曲率方向的排斥作用。新版增加中等梯度区间的试探步，并结合与核 Hessian 匹配的高斯扰动控制逃离鞍点的成本。\n\n新的高概率保证将达到近似二阶临界点所需的总传输次数改善为 $\\widetilde O(1+\\Delta_0(\\varepsilon^{-3/2}+\\delta^{-3}))$。在允许的一阶与曲率精度配比下，整体达到三次曲率精度依赖。计数对象是精确测度传输步，有限粒子实现的全部计算成本不包含在内；全局最优解邻近性还需要额外的良性景观条件。",
+      "reason": "新版解决了旧分析中一阶精度项仍主导总成本的问题。中间梯度试探、负曲率识别与分阶段下降的组合值得研究。",
+      "update_note": "相较已推荐的 v2，新版增加中等梯度区间的试探及负曲率处理，把总传输界的一阶精度项从 ε 的 −2 次改善为 −3/2 次，并放宽乘法 Hessian 的控制要求；平衡精度下整体由四次改善为三次曲率精度依赖。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.00986",
+      "version": 1,
+      "title": "The instance-dependent price of certified Lipschitz optimization",
+      "authors": [
+        "Ruiqi Zhao"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00986v1",
+      "abstract": "We determine, instance by instance, how many evaluations are needed to certify an $\\varepsilon$-maximizer of a function $f$ on $[0,1]^d$ with a known Lipschitz bound $L$. Without noise and with $\\mathrm{Lip}(f)<L$, every certified algorithm needs at least $L^d\\int(\\max f-f+\\varepsilon)^{-d}/K_d(\\mathrm{Lip}(f)/L)-1$ evaluations; for $d\\ge2$ this removes the logarithmic factor of the lower bound of Bachoc, Cesari and Gerchinovitz, and $K_d$ cannot be improved uniformly over functions with a given $\\mathrm{Lip}(f)$. With Gaussian noise and $\\mathrm{Lip}(f)<L$, every $(\\varepsilon,\\gamma)$-PAC algorithm needs of the order of $\\sigma^2\\log(1/\\gamma)L^dJ_\\varepsilon$ evaluations, $J_\\varepsilon:=\\int(\\max f-f+\\varepsilon)^{-(d+2)}$. As $\\gamma\\to0$ the optimal constant is, for every $\\varepsilon<L/2$, the value $T^\\ast_\\varepsilon(f)$ of a sampling game; $T^\\ast_\\varepsilon(f)\\asymp\\sigma^2L^dJ_\\varepsilon$ if $\\mathrm{Lip}(f)<L$, and $T^\\ast_\\varepsilon(f)/(\\sigma^2L^dJ_\\varepsilon)\\to(d+1)(d+2)/2^d$ as $\\varepsilon\\to0$ when $f$ is continuously differentiable near its maximizers and these are interior. For small $\\varepsilon$, the condition $\\mathrm{Lip}(f)<L$ can be replaced by a slope margin near the maximizers; with noise, in dimension one it can be dropped, with a small absolute constant, but not in higher dimension. An anytime tree search attains $\\sigma^2[\\log(1/\\gamma)+O(\\log\\log(L/\\varepsilon))]L^dJ_\\varepsilon+L^d\\int(\\max f-f+\\varepsilon)^{-d}$ up to constants, with high probability, and in expectation when run with parallel restarts.",
+      "summary": "黑箱全局优化不仅要找到一个好点，还可能需要证明它离全局最优已足够近。论文在立方体上研究已知 Lipschitz 上界的函数最大化：\n$$\\max_{x\\in[0,1]^d}f(x).$$\n作者用围绕潜在最优点的困难替代函数，刻画认证近似最优解所需的实例相关求值量。\n\n无噪声时，结果在高维情形消除了已有下界中的一个对数损失；高斯噪声下，作者用采样博弈描述高置信度极限中的最优常数，并给出接近相应下界的树搜索。积分型复杂度依赖函数离最优值的分布，主要结果要求真实 Lipschitz 常数严格小于给定上界，或用最优点附近的斜率余量替代，不能忽略这个认证边界。",
+      "reason": "把找到好解和证明好解所付出的成本明确区分，并用单个实例的几何结构解释全局优化的采样难度。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.00366",
+      "version": 1,
+      "title": "Fast Diagonal Methods for Convex Optimization over Monotone Inclusions",
+      "authors": [
+        "Radu Ioan Bot",
+        "Enis Chenchene",
+        "David Alexander Hulett"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00366v1",
+      "abstract": "We propose the Bilevel Fast Reflected Forward-Backward algorithm, an accelerated diagonal method for minimizing a convex objective over the solution set of a monotone inclusion. By combining vanishing regularization with fast reflected forward-backward splitting, we establish improved convergence rates for inner-level optimality measures, together with guarantees for the regularized residual and outer-level objective gap. The algorithm is supplemented by a second-order dynamical system, whose convergence properties are not only in and of themselves interesting, but also inform the convergence analysis of the algorithm; moreover, the algorithm can be recovered through an Euler discretization of the system. Numerical experiments illustrate the theoretical findings and compare the proposed method with existing diagonal schemes.",
+      "summary": "层级优化需要在满足一个单调包含的解中，再选择外层目标更小的点。作者考虑\n$$\\min_{x\\in\\operatorname{zer}(F+\\widehat F)} h(x)+\\widehat h(x),$$\n把消失正则化与带历史外推的快速反射前向—后向分裂结合，允许内层算子不来自某个函数的次梯度。\n\n论文同时构造连续动力系统和离散算法，建立内层最优性量、正则化残差及外层目标的收敛保证。一般条件下部分结论针对加权平均序列；增加内层几何条件后，才得到原迭代序列的弱收敛及相应末次迭代界。相较非加速的层级方案，分析展示了外推如何改善内外层之间的速率权衡。",
+      "reason": "将加速机制推广到一般单调包含上的层级选择问题，连续与离散能量估计的对应关系适合用于研究历史外推的分析方式。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.00895",
+      "version": 1,
+      "title": "Secant Acceleration of DC Iterations",
+      "authors": [
+        "Nguyen Thai An"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00895v1",
+      "abstract": "For a smooth difference-of-convex (DC) objective, unit-first Fukushima--BFGS (UFB) takes an exact DC step and applies a BFGS correction at its endpoint, the DC anchor. This gives a sharp $O(\\varepsilon^{-2})$ worst-case stationarity bound. At a nondegenerate minimum, full-memory UFB converges locally Q-superlinearly under a square-Dini Hessian condition. On a degenerate quartic, UFB reaches gradient tolerance $\\varepsilon$ in $\\Theta(\\log(1/\\varepsilon))$ updates and the adaptive boosted DC algorithm (Adaptive BDCA) with fixed quadratic forcing takes $\\Theta(\\varepsilon^{-2/3})$, under the stated initialization. Another scalar example favors Adaptive BDCA. For a quadratic DC component, Screened UFB tests a predictor at the current iterate and skips the anchor evaluation when a curvature bound certifies at least the same objective decrease. The local full-memory result extends to this variant. We fix the numerical parameters of Adaptive BDCA using separate development cases. In a six-family benchmark, UFB used $19.1\\%$ less time than Adaptive BDCA on the 21 of 24 cases where both met the stationarity and objective-quality criteria. On 16 dense Cauchy regressions, Screened UFB skipped 133 of 137 anchor evaluations and was faster than Adaptive BDCA on all 16 cases (geometric mean time ratio $0.239$). In a separate comparison on the same regressions with identical column scaling, Screened UFB used $7.5\\%$ less time than SciPy L-BFGS and $4.0\\%$ more than Unit-first L-BFGS, which starts Armijo backtracking at one. The quasi-Newton experiments retained at most seven secant pairs.",
+      "summary": "光滑差分凸优化中，标准 DC 步先求解一个凸子问题；沿这一步做标量外推可能无法充分利用局部曲率。作者针对\n$$\\min_x f(x)=g(x)-h(x),$$\n在精确 DC 步的终点施加 BFGS 修正，并用修正前后的梯度形成割线信息。\n\n论文给出最坏情形平稳性复杂度，以及从非退化极小点附近出发时全记忆方法的超线性收敛。在某些结构下，筛选测试还可以省去一次 DC 锚点计算。解析例子既展示相较标量加速的大幅改善，也给出反向占优的情形，因此不是普遍优于其他 DC 加速法的结论；有限记忆实验与全记忆局部定理分别成立。",
+      "reason": "割线应围绕哪个中间点构造，是该方法最值得研究的设计。论文同时核算锚点成本，便于区分迭代次数减少与实际计算量减少。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.00819",
+      "version": 1,
+      "title": "Finite-Time Stabilization of Inertial Optimization Dynamics via Nonlinear Feedback",
+      "authors": [
+        "Xinli Shi"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00819v1",
+      "abstract": "Extending finite-time double-integrator control to optimization is challenging because the minimizer is unknown and powered gradients may be nonconservative. We develop a Lyapunov framework that addresses these geometric obstacles for continuous, autonomous inertial dynamics. For powered-gradient feedback, local finite-time stability holds throughout the exponent region $0<\\alpha<\\beta<1$ under explicit gradient expansions, with remainder requirements depending on the departure from homogeneity matching. For systems admitting an exact energy, a common energy-power construction relates finite-time convergence to potential growth and nonlinear damping. This analysis supports gradient-norm, nonlinear-momentum, and objective-gap designs, and accommodates degenerate minima under suitable growth conditions. Global attraction extends the local finite-time convergence result to arbitrary initial states. Under global growth conditions, a Lyapunov function built from two powers of the energy also yields an explicit settling-time bound. We quantify the settling-time advantage of the proposed inertial dynamics over the first-order gradient flows in a class of ill-conditioned problems. Numerical examples examine this advantage and its limitations under mixed spectral modes and application-dependent transients.",
+      "summary": "惯性优化动力系统通常以渐近速度描述收敛，而有限时间到达极小点还需要同时控制位置与速度。作者为\n$$\\min_x f(x)$$\n设计带非线性梯度反馈与阻尼的连续惯性系统，用能量幂次型 Lyapunov 函数处理恢复力未必是保守场、以及极小点可能退化的困难。\n\n论文分别给出局部有限时间稳定性，以及在额外全局增长或吸引条件下的全局结论，并区分不同设计需要梯度、Hessian 向量积还是最优值信息。对病态二次问题的受控比较说明可能的惯性优势；这些是连续时间结果，不能直接解释为离散算法在有限步内精确到达最优解。",
+      "reason": "能量整形将目标增长与非线性阻尼放进同一分析，可帮助理解哪些惯性设计能有限时间停在极小点，而不只是停止运动。",
+      "order": 13
+    },
+    {
+      "arxiv_id": "2604.09967",
+      "version": 3,
+      "title": "Muon$^2$: Boosting Muon via Adaptive Second-Moment Preconditioning",
+      "authors": [
+        "Ziyue Liu",
+        "Ruijie Zhang",
+        "Zhengyang Wang",
+        "Yequan Zhao",
+        "Yupeng Su",
+        "Zi Yang",
+        "Zheng Zhang"
+      ],
+      "submitted": "2026-04-11",
+      "updated": "2026-12-01",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2604.09967v3",
+      "abstract": "Muon has emerged as a promising optimizer for large-scale foundation model pre-training by exploiting the matrix structure of neural network updates through iterative orthogonalization. However, the orthogonalization quality of Muon hinges on the number of Newton--Schulz (NS) iterations performed, which poses efficiency challenges due to its non-trivial computation and communication cost. We propose Muon$^2$, an extension of Muon, to improve both quality and efficiency by applying Adam-style adaptive second-moment preconditioning before orthogonalization. Our key insight is that the core challenge of polar approximation in Muon lies in the ill-conditioned momentum matrix, of which the spectrum is substantially improved by Muon$^2$, leading to faster convergence toward a practically sufficient orthogonalization. We further characterize the practical orthogonalization quality via directional alignment, under which Muon$^2$ demonstrates dramatic improvement over Muon at each polar step. Across GPT, LLaMA, and Mixture-of-Experts pre-training experiments up to 13B parameters, Muon$^2$ (and its memory-efficient variant Muon$^2$-F that preserves most of its benefits) consistently outperforms Muon and its variants while reducing NS iterations by 40%, and saves up to 1/4 training time over Muon when achieving the same loss.",
+      "summary": "Muon 用历史梯度形成动量矩阵，再通过迭代近似极分解生成更新方向。动量矩阵的病态谱会使这一步昂贵。作者在正交化之前加入 Adam 式二阶矩缩放，使输入矩阵的谱在所测训练任务中更有利，并用更新方向与精确极因子的对齐程度分析近似质量。\n\n所得 Muon 平方方法及其节省内存的分解变体，在 GPT、LLaMA 和混合专家模型预训练中，用更少的 Newton—Schulz 步得到更好的损失与训练时间表现。谱改善和训练收益主要来自论文报告的实验与诊断，不是对所有目标函数的收敛加速定理。",
+      "reason": "它把历史二阶矩用于正交化子问题的预处理，提供了区分优化器更新质量与内部矩阵计算精度的具体实验思路。",
+      "order": 14
+    },
+    {
+      "arxiv_id": "2612.00236",
+      "version": 1,
+      "title": "Fine-Grained Analysis of Adam's Implicit Bias Near the Minimizer Manifold",
+      "authors": [
+        "Kaixin Zhang",
+        "Haodong Wen",
+        "Xinghan Li",
+        "Kaifeng Lyu"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00236v1",
+      "abstract": "The implicit bias of stochastic gradient descent (SGD) has been widely studied. But the implicit bias of Adam, one of the most widely used adaptive gradient methods (AGMs), remains less well understood. A key difficulty is that the model parameters and the adaptive preconditioner evolve on different timescales, depending on how $1-\\beta_2$ scales with the learning rate $\\eta$, where $\\beta_2$ is the second-moment decay coefficient. Under the scaling $1-\\beta_2=\\Theta(\\eta^2)$, termed the \"2-scheme\", Li et al. (2025) characterized Adam's dynamics near a manifold of loss minimizers and showed that Adam implicitly reduces a form of sharpness different from that associated with SGD. In practice, however, $1-\\beta_2$ can be much larger than $\\eta^2$, motivating the study of the scaling $1-\\beta_2=\\Theta(\\eta^\\alpha)$ with $\\alpha < 2$. In this work, we resolve the case where $1 \\leq \\alpha < 2$. We derive the limiting dynamics of AGMs, including Adam, over $O(\\eta^{-2})$ iterations and characterize the resulting implicit bias with $1 \\leq \\alpha < 2$, along with the convergence guarantees for approaching and remaining near the minimizer manifold. Under label noise, we recover the sharpness characterization of the 2-scheme for $1 < \\alpha < 2$, while an additional drift arising from third-order terms leads to a different implicit bias at $\\alpha=1$. To obtain these results, we develop a new framework for analyzing coupled stochastic dynamics with multiple timescales near a manifold. Technically, this framework generalizes the ideas of Katzenberger (1991) and sheds light on the limiting behavior characterization of a broader class of stochastic processes.",
+      "summary": "Adam 的历史二阶矩更新速度，会影响参数接近极小点流形后沿流形选择哪个解。作者研究二阶矩衰减与学习率的关系\n$$1-\\beta_2=\\Theta(\\eta^\\alpha),\\qquad 1\\le\\alpha<2,$$\n建立参数、动量及自适应预条件器耦合演化的多时间尺度分析。\n\n从流形附近出发并让学习率趋零时，论文给出长期运动的弱近似与保持邻近性的保证。在标签噪声设定下，介于一和二之间的指数保持已有的锐度降低机制；端点指数为一时，梯度三阶矩引入额外漂移，可能改变最终选择。结论描述特定缩放下的局部极限动力学，并非任意固定参数 Adam 的全局行为。",
+      "reason": "解释历史统计量更新快慢为何会改变隐式偏置，多时间尺度工具也揭示了只分析参数轨迹容易遗漏的耦合效应。",
+      "order": 15
+    },
+    {
+      "arxiv_id": "2612.01916",
+      "version": 1,
+      "title": "Full-Space Last-Iterate Convergence and Residual Taming for Decentralized Stochastic Subgradient Methods",
+      "authors": [
+        "Hao Wu",
+        "Chao Yin",
+        "Yuhong Dai"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.01916v1",
+      "abstract": "In many practical optimization problems on unbounded domains, stochastic subgradient norms need not be uniformly bounded and may grow with the distance from the minimizer, potentially destabilizing the iterates and making last-iterate convergence difficult to establish. In this paper, we study decentralized stochastic subgradient (DSG) methods on $\\mathbb{R}^p$ with strongly convex, possibly nonsmooth local objectives, and analyse the expected objective gap at every node's last iterate. Under linear oracle growth, we prove that DSG with a suitably shifted $1/(t+\\gamma)$ stepsize remains stable without projection and attains an $\\mathcal{O}(\\log T/T)$ expected objective gap at every node after $T$ updates. For polynomial growth, we construct a taming rule that controls large residual updates while preserving a known strongly monotone component of the stochastic direction. The resulting residual-tamed DSG method attains the same rate for samplewise monotone residuals under suitable moment bounds. Both theoretical guarantees include the centralized case. Numerical experiments illustrate the stability and last-iterate behavior of the methods in the two growth regimes, as well as the efficiency of residual-tamed DSG compared with existing gradient-taming and gradient-clipping methods.",
+      "summary": "去中心化随机次梯度法在无界空间上运行时，梯度可能随离最优点的距离增长，稳定性不能依赖投影到紧集。作者研究固定连通网络上的\n$$\\min_{x\\in\\mathbb R^p}\\frac1n\\sum_{i=1}^n f_i(x),$$\n其中各局部函数强凸但可不光滑，目标是控制每个节点最后一次迭代的期望目标误差。\n\n在线性预言机增长下，适当平移的递减步长即可得到稳定性与末次迭代误差界。对多项式增长，作者只抑制随机方向中的残余大更新，同时保留已知的强单调分量，在相应单调性和矩条件下恢复同阶保证。结论不需要投影，但也不覆盖任意噪声增长或任意时变网络。",
+      "reason": "残余驯化保留了原方向中的稳定结构，值得与直接裁剪整个梯度比较；逐节点末次迭代分析也更接近实际停止输出。",
+      "order": 16
+    },
+    {
+      "arxiv_id": "2612.02170",
+      "version": 1,
+      "title": "Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD",
+      "authors": [
+        "Hallison Paz",
+        "Arthur Danjou",
+        "El Mahdi El Mhamdi"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.02170v1",
+      "abstract": "Large-scale machine learning (ML) models are often trained in a distributed fashion, bringing in classic distributed computing problems such as network bandwidth and fault tolerance. Bridging compression and robustness in distributed learning remains underexplored. Binary compression is the extreme case where each worker sends 1 bit per coordinate. In ML, SignSGD implements this strategy: each worker sends the signs of its gradient, and the server returns a coordinate-wise aggregate of these signs, usually their majority vote. It is well known that SignSGD offers some form of fault tolerance, but the extent to which it is Byzantine fault tolerant has so far been only partially answered through additional assumptions. We prove that majority vote over sign vectors is (i) a robust aggregation rule against omniscient, colluding adversaries controlling $f$ of the $n$ workers for every $f < n/2$, with no assumption on the inputs, and (ii) an optimal aggregator when inputs and outputs are binary vectors. As a consequence, (iii) SignSGD with majority vote is Byzantine fault tolerant. Our analysis leverages the robustness coefficient $\\kappa^\\star(\\cdot)$ of Bareilles et al. (PODC 2026). With deterministic tie-breaking, majority vote has $\\kappa^\\star(\\mathrm{MV}) = \\frac{n-1}{n-2f+1}$ for odd $n$ and $\\frac{n}{n-2f}$ for even $n$, matching the universal lower bound $\\frac{f}{n-2f}$ at $f = \\frac{n-1}{2}$ for odd $n$. No deterministic rule with binary inputs and outputs does better. Hence an odd number of workers is preferable, and the cost of one-bit aggregation is largest when there are few adversaries. Finally, majority vote can be wrong in a coordinate only if at least a fraction $1/(\\kappa^\\star(\\mathrm{MV})+1)$ of the honest workers is wrong there; under the assumptions of Bernstein et al. (2018), this yields convergence with no assumption on the shape of the gradient noise.",
+      "summary": "分布式学习每个坐标只通信一位符号时，多数投票究竟能抵抗多少恶意节点，可以先作为一个独立的聚合问题研究。作者精确计算多数投票相对诚实符号均值的鲁棒系数，并证明在输入和输出都为二值向量的确定性规则中，它达到最优。奇偶节点数的差异来自平票时的固定裁决。\n\n该聚合结论对符号输入不加分布假设，并可容许少于一半的节点协同攻击。把它转为 SignSGD 的优化收敛保证时，仍需同质数据、相应光滑性与方差条件，以及随迭代预算增长的批量；不能把聚合器的无分布假设误写成整个训练过程无假设收敛。",
+      "reason": "将二值通信、恶意节点和优化噪声三种影响分开，精确系数及其下界有助于看清压缩究竟付出了什么鲁棒性代价。",
+      "order": 17
+    },
+    {
+      "arxiv_id": "2612.00091",
+      "version": 1,
+      "title": "Gradient-Aware Scheduling: Coupling Curriculum and Staleness for Async Reinforcement Learning",
+      "authors": [
+        "Xinyu Zhang"
+      ],
+      "submitted": "2026-11-30",
+      "updated": "2026-11-30",
+      "directions": [
+        "asynchronous-distributed",
+        "stochastic",
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.00091v1",
+      "abstract": "Asynchronous reinforcement learning trains a language-model policy on rollouts produced by older weights. Gradient-Aware Scheduling (GAS) proposed tightening allowed staleness exponentially with task difficulty, arguing that loss curvature grows exponentially. We test this proposal with exact per-sample lag control, held-out evaluation, at least four seeds per main comparison, direct measurements of divergence, gradient alignment and Fisher curvature, and 348 runs on eight H200 GPUs. Three results emerge. (1) Correction matters most: without the behaviour-policy ratio, training collapses to zero pass rate in 7 of 26 runs at lags of 2 to 16 updates; with the clipped ratio, lags up to 8 cost nothing, while lags of 16 to 32 cost 2.5 to 7.7 points of on-policy pass rate and nothing measurable on held-out problems. (2) The allocation intuition survives: at lag 32, making only hard curriculum levels stale costs 5.8 points on those levels, versus 0.6 for easy levels. The mechanism is not curvature: sequence-level divergence grows as $L^{0.98}\\tau^{1.30}$ with generated tokens $L$ and lag $\\tau$, while the Fisher spectrum is flat within a small factor where a 39-fold rise was claimed. Lag 4 is free on code but costs 17 points on GSM8K, where divergence is over ten times larger. (3) The remedy fails: in an emulated eight-actor system, every stale-sample rejection rule tested, including GAS, a version cap and a divergence threshold, lowers pass rate by 1.3 to 10.5 points by discarding long responses that drive learning. Keeping all samples matches synchronous training update for update while making updates 1.9 times faster. A 7B model shows the same pattern. The practical recipe is to record behaviour log-probabilities, clip, keep the data, and spend unavoidable lag on short responses.",
+      "summary": "异步策略梯度使用旧参数生成的样本，延迟带来的影响可能同时来自分布偏移和样本选择。作者在语言模型强化学习中精确控制每个样本的陈旧程度，比较忽略行为策略、使用重要性修正，以及剔除陈旧样本等做法。\n\n实验发现，修正行为策略概率比十分关键；在所测任务中，长回答比简单的难度标签更能解释陈旧样本的偏差，而按延迟阈值拒收样本可能丢掉最有学习价值的长回答。论文结合序列散度与梯度估计的分析，对原有曲率解释提出修正。结论来自这些任务、模型与模拟异步设置，不构成保留所有旧样本对任意优化问题都有效的保证。",
+      "reason": "直接测量陈旧数据、梯度偏差与拒收规则的作用，提醒异步算法设计同时检查延迟控制和样本筛选引入的偏差。",
+      "order": 18
+    }
+  ]
+}
