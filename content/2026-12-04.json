@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-04",
+  "status": "incomplete",
+  "frontiers_status": "incomplete",
+  "highlights": [
+    {
+      "arxiv_id": "2612.02735",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "Anderson 加速｜更多记忆仍可能导致发散",
+      "text": "基础迭代收敛，不代表加速后仍然稳定。作者给出单步记忆版本的锐收敛阈值，并证明两步及以上记忆的普通 Anderson 加速，在条件良好的强凸问题上也可能发散。"
+    },
+    {
+      "arxiv_id": "2609.11480",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "近端束方法｜把历史切平面与通用加速连接起来",
+      "text": "保留更多切平面为何有效？作者用同一束证书解释分段光滑问题上的线性收敛，并在新版加入 Nesterov 加速，使具有二次增长的凸问题适应不同光滑程度。"
+    },
+    {
+      "arxiv_id": "2612.03751",
+      "types": [
+        "field"
+      ],
+      "label": "半定规划｜用小规模凸二次规划实现低秩修正",
+      "text": "作者保留原始—对偶凸结构，用低维二次规划统一不同低秩算法。在解附近，更灵活的修正可等价于完整活跃子空间的半定修正，从而获得局部线性收敛。"
+    },
+    {
+      "arxiv_id": "2612.03301",
+      "types": [
+        "field"
+      ],
+      "label": "流形优化｜固定惩罚的单循环 ADMM 获得更快保证",
+      "text": "把欧氏近端步与一次流形梯度步结合，避免内层迭代和不断增大的惩罚参数。新复杂度保证依赖流形与正则项的相容性，适用于文中验证的部分组稀疏结构。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.02735",
+      "version": 1,
+      "title": "On the Global Convergence of Anderson Acceleration",
+      "authors": [
+        "Thanin Quartz",
+        "Jun Liu",
+        "Hans De Sterck"
+      ],
+      "submitted": "2026-12-01",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers",
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.02735v1",
+      "abstract": "Across fields like scientific computing and optimization, Anderson acceleration (AA) is regularly used to accelerate fixed-point iterations $x_{n+1} = g(x_n)$; however, it can fail to converge globally even when the underlying iteration is guaranteed to. In this paper, we investigate which global Lipschitz constants $q < 1$ guarantee convergence of ordinary, undamped AA($m$), with memory $m$, from every starting point on a real Hilbert space. We prove that AA(1) converges R-linearly to the unique fixed point $x_*$ from every starting point whenever $g$ is globally $q$-Lipschitz with $q < q_c = (3 + 2\\sqrt{5})/11$, and extend this convergence to the endpoint $q = q_c$ in the finite-dimensional setting provided that $g$ is differentiable everywhere. The threshold is sharp even in one dimension, where a $q_c$-Lipschitz map with a corner produces an AA(1) four-cycle that can also occur for a smooth $q$-Lipschitz map whenever $q_c < q < 1$. For every $m \\ge 2$ and $q \\in (0, 1)$, we construct smooth, separable $q$-Lipschitz maps on $\\mathbb{R}^m$ for which AA($m$) diverges at an arbitrarily fast exponential rate. Each map is a unit gradient step for a smooth strongly convex objective with condition number at most $(1 - q)^{-1}$, so AA($m$) can escape to infinity even on arbitrarily well-conditioned problems. We also prove a two-step local estimate for AA(1) that gives a root-linear convergence factor strictly below $\\Vert Dg(x_*) \\Vert$ under a degree-one polynomial condition on $Dg(x_*)$. Combined with our global theory, this accelerated rate holds from every starting point whenever $q < q_c$, and at $q = q_c$ for differentiable maps in finite dimension.",
+      "summary": "Anderson 加速利用最近几步的残差组合新的迭代点，但基础映射是压缩映射，并不足以保证加速后仍然收敛。作者给出单步记忆版本从任意初值收敛的锐阈值，并构造反例说明：记忆长度达到两步及以上时，即便基础迭代来自条件良好的光滑强凸目标，未经保护的 Anderson 加速仍可能发散。论文还给出单步记忆版本的局部加速条件，将全局稳定性与局部速度联系起来。",
+      "reason": "值得重点阅读记忆长度怎样改变全局稳定性的反例，以及基于两步残差窗口的分析。它提醒我们，增加历史信息需要相应的稳定化机制，不能仅凭原迭代的压缩性判断。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2609.11480",
+      "version": 2,
+      "title": "Proximal Bundle Methods: Global Linear Convergence under Piecewise Smoothness and Universal Acceleration",
+      "authors": [
+        "Zhenwei Lin",
+        "Zhe Zhang"
+      ],
+      "submitted": "2026-09-10",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers",
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2609.11480v2",
+      "abstract": "We study why proximal bundle methods (PBMs) can perform better in practice when they retain more cutting planes and how they can achieve universal acceleration. The central tool in both analyses is the regularized bundle certificate (RBCer). For convex objectives with quadratic growth and unknown piecewise smooth structure, we use the RBCer residual as a potential function to prove a global linear rate for sufficiently many cutting planes. Our key observation is that retaining sufficiently many cutting planes allows PBM to exploit the objective's piecewise-smooth structure and behave as if it were optimizing a smooth function. This gives a theoretical explanation for the observed benefit of more cutting planes on such objectives. We then combine a PBM with Nesterov acceleration, using the RBCer to correct for cutting-plane model. The resulting universal method attains optimal leading-order rates across Hölder smoothness classes.",
+      "summary": "近端束方法保存历史切平面来近似凸目标，切平面数量如何影响收敛速度，是理解这类方法的重要问题。作者用正则化束证书统一刻画下降步和模型改进：在二次增长与分段光滑结构下，保留足够切平面可获得全局线性收敛。新版进一步把束模型与 Nesterov 加速结合，在具有二次增长的凸问题上适应不同 Hölder 光滑程度，达到相应最优主阶复杂度；算法不必预先知道光滑常数或 Hölder 指数。",
+      "reason": "证书同时连接模型误差、可计算停止条件和外推加速，适合结合历史切平面的保留与聚合策略阅读。新增的通用加速部分提供了超出旧版线性收敛解释的独立内容。",
+      "order": 2,
+      "update_note": "相对已推荐的 v1，v2 新增结合 Nesterov 外推与正则化束证书的加速束方法，并给出二次增长条件下适应 Hölder 光滑程度的通用复杂度保证；保留原有分段光滑线性收敛分析。"
+    },
+    {
+      "arxiv_id": "2612.03751",
+      "version": 1,
+      "title": "A Unified Framework for Convex Low-Rank SDP",
+      "authors": [
+        "Huikang Liu",
+        "Yicheng Huang",
+        "Yiheng Xiao",
+        "Dongdong Ge",
+        "Yinyu Ye"
+      ],
+      "submitted": "2026-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.03751v1",
+      "abstract": "We develop a unified convex-optimization framework for low-rank semidefinite programming while avoiding the explicit nonconvex low-rank factor reformulation of the problem. Our framework provides a common perspective on conditional-gradient, spectral bundle, and low-rank projection methods. Building on this perspective, we develop two efficient low-dimensional convex quadratic-programming formulations within a common model-based primal--dual framework. A diagonal model provides lightweight spectral corrections with global finite-accuracy guarantees. Averaged primal--dual errors reach $\\epsilon$ within $O(\\epsilon^{-2})$ QP solves under general convexity. Under quadratic growth of the exact penalty, a current-center dual penalty gap of at most $\\epsilon$ is attained within $O(\\epsilon^{-1})$ QP solves. The other, diagonally dominant (DD) model, introduces off-diagonal flexibility while retaining a low-dimensional convex QP structure. Under standard regularity conditions, we prove that the DD-QP locally reproduces the optimal correction of the full active-space SDP, even when the working dimension exceeds the optimal rank. This exactness allows us to establish local linear convergence. We further extend the framework to heterogeneous multi-cone problems, combining exact treatment of inexpensive cone blocks with low-rank updates for large PSD blocks through a jointly coupled correction. The resulting hybrid algorithm uses diagonal corrections for inexpensive first-order progress and DD corrections for local linear acceleration. Our theoretical analyses and numerical experiments demonstrate the significant potential of this unified convex framework as a scalable alternative to the current nonconvex factor-based SDP approaches for large-scale semidefinite optimization.",
+      "summary": "低秩半定规划常通过矩阵因子分解减少变量，却也由此引入非凸性。本文保留凸问题的原始—对偶结构，用活跃谱子空间中的小规模凸二次规划计算修正，并统一解释条件梯度、谱束和低秩投影方法。较轻量的对角模型提供全局有限精度保证；允许非对角修正的对角占优模型在解附近可复现完整活跃子空间半定规划的最优修正，从而在相应正则条件下实现局部线性收敛。",
+      "reason": "值得看低维凸二次模型何时能精确替代半定子问题，以及这一等价性如何支撑局部加速。全局阶段与局部阶段的保证和切换条件需要分别理解。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.03301",
+      "version": 1,
+      "title": "A Single-Loop Riemannian ADMM with $O(\\varepsilon^{-2})$ Iteration Complexity",
+      "authors": [
+        "Wutao Si",
+        "Zhifeng Deng",
+        "Wen Huang"
+      ],
+      "submitted": "2026-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.03301v1",
+      "abstract": "We consider the minimization of $f(x)+g(x)$ over a compact embedded manifold $\\mathcal{M}$, where $f$ is smooth and $g$ is a convex Lipschitz regularizer that may be nonsmooth. The proposed Riemannian alternating direction method of multipliers (RADMM-F) finds an $\\varepsilon$-approximate KKT point of the splitting formulation in $O(\\varepsilon^{-2})$ iterations, using a single loop and a sufficiently large fixed penalty with a finite upper bound independent of $\\varepsilon$. To the best of our knowledge, this is the first manifold ADMM to recover the Euclidean iteration bound for this nonsmooth splitting without inner iterations. This rate follows from the proposed normal compatibility condition on the manifold--regularizer pair $(\\mathcal{M},g)$, which controls the projection of differences between subgradients of $g$ onto the normal space at each $x\\in\\mathcal{M}$. The fixed-penalty descent estimate yields a computable test for adjusting the penalty without prior knowledge of its theoretical threshold. The resulting adaptive variant, RADMM-AdaF, increases the penalty only finitely many times. Under their respective assumptions, both methods attain asymptotic feasibility of the split variables, and every primal accumulation point is stationary. We verify compatibility for selected sparsity regularizers on Stiefel, oblique, tensor Stiefel, and product manifolds, including the row-wise $\\ell_{2,1}$ penalty on the Stiefel manifold and its horizontal-slice analogue on the t-product tensor Stiefel manifold. In the tensor Principal Component Analysis (PCA) application, this penalty selects coordinate channels from hand and arm motion recordings used for gesture recognition. Numerical experiments demonstrate the effectiveness of the proposed methods, with RADMM-AdaF outperforming state-of-the-art methods in computational efficiency.",
+      "summary": "在流形上最小化光滑目标与非光滑正则项之和时，ADMM 往往需要内层迭代、不断增大的惩罚参数或额外平滑。作者提出单循环算法，将欧氏近端更新与一次流形梯度更新结合，用固定且有限的惩罚参数获得与欧氏情形同阶的近似 KKT 迭代复杂度，并给出只需有限次增大惩罚参数的自适应版本。这一结果要求流形与正则项之间具有特定相容性，适用于文中验证的部分组稀疏正则项，不涵盖任意非光滑正则化。",
+      "reason": "核心阅读价值在于如何控制流形切空间之外的乘子变化。这个分析把简单单步更新与完整 KKT 残差联系起来，也明确了复杂度改进所依赖的结构。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.04186",
+      "version": 1,
+      "title": "Non-Convex Optimization in Singular Loss Landscapes: Selection of Minimizers and Simulated Annealing",
+      "authors": [
+        "Yingli Wang",
+        "Lingjiong Zhu"
+      ],
+      "submitted": "2026-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.04186v1",
+      "abstract": "We study non-convex optimization in singular loss landscapes. We determine which components of a singular set of global minimizers are occupied by an overdamped Langevin diffusion under logarithmic cooling. For finitely many separated components and sufficiently slow cooling, we obtain an asymptotic equivalent for each occupation probability. The selected components have the smallest local learning coefficient and, among ties, the largest multiplicity. Components tied in both exponents share the limiting mass in proportion to their leading coefficients. We also give terminal loss bounds for the overdamped Langevin diffusion and a split-step backward Euler scheme, and a directional integral test for repeated crossings between two wells.",
+      "summary": "当非凸损失具有多个奇异的全局极小值集合时，模拟退火最终偏向哪些解，不能仅靠最优值相同来判断。本文分析对数降温下的过阻尼 Langevin 扩散，在有限个分离极小值分支与足够慢的降温条件下，给出各分支占据概率的渐近表达。选择规律先比较局部学习系数，再比较重数；两者均相同时，极限质量还取决于前导系数。论文同时研究隐式离散格式的终端损失和双阱间反复跨越。",
+      "reason": "论文把奇异极小值附近的局部几何转化为退火选解规律。阅读时应区分随时间变化的占据概率、依概率集中与样本路径是否反复跨阱，三者并不等价。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.03593",
+      "version": 1,
+      "title": "Contractibility of Pareto and Weak Pareto Solution Sets in Convex Polynomial Optimization",
+      "authors": [
+        "Tran Nam Trung",
+        "Truong Minh Tuyen"
+      ],
+      "submitted": "2026-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.03593v1",
+      "abstract": "Let $K$ be a nonempty subset of Euclidean space defined by finitely many convex polynomial inequalities. We prove that for convex polynomial objectives, each nonempty Pareto or weak Pareto solution set is a strong deformation retract of $K$. In particular, both sets are closed and each nonempty one is contractible. The result holds for unbounded $K$ and requires no constraint qualification. For convex quadratic problems on polyhedra, it resolves the Pareto part of Yen's Question~9.8 and both parts of Question~9.10. For weak Pareto solutions, it strengthens Hieu's connectedness theorem to contractibility. We also give two linear objectives on a closed convex semialgebraic set for which the efficient values form a compact arc while each solution set has two connected components.",
+      "summary": "凸多目标问题的 Pareto 解集是否连通，涉及决策空间中的解，而不只是目标值空间中的有效前沿。对由凸多项式目标和有限个凸多项式不等式构成的问题，作者证明每个非空 Pareto 或弱 Pareto 解集均可收缩，且是整个可行集的强形变收缩核。结论允许可行集无界，也不要求约束资格条件；文中的反例说明，换成一般闭凸半代数可行集后，类似结论可能失效。",
+      "reason": "从连通性推进到可收缩性，给出了更完整的解集结构。紧致情形的纤维论证与无界情形的衰退方向降维值得结合阅读，也应注意多项式约束这一边界。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2601.20443",
+      "version": 3,
+      "title": "Adaptive Conditional Gradient Sliding: Projection-Free and Line-Search-Free Acceleration",
+      "authors": [
+        "Shota Takahashi"
+      ],
+      "submitted": "2026-01-28",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers",
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2601.20443v3",
+      "abstract": "We study convex optimization problems over a compact convex set where projections are expensive but a linear minimization oracle (LMO) is available. We propose the adaptive conditional gradient sliding method (AdCGS), a projection-free and line-search-free method that retains Nesterov's acceleration with adaptive stepsizes based on local Lipschitz estimates. An optional initialization uses a line search only at the first iteration. AdCGS combines an accelerated outer scheme with an LMO-based inner routine. It reuses gradients across multiple LMO calls to reduce gradient evaluations, while controlling the subproblem inexactness via a prescribed accuracy level coupled with adaptive stepsizes. For convex objective functions, we prove an $\\mathcal{O}(\\hat L_k/k^2)$ bound, yielding accelerated $\\mathcal{O}(1/k^2)$ rates when the running local curvature bound $\\hat L_k$ is bounded, in particular under local smoothness. These rates match projection-based methods without relying on a projection oracle. For locally smooth and locally strongly convex objective functions, we further establish linear convergence without additional geometric assumptions on the constraint set, such as polytopes or strongly convex sets. Experiments on constrained $\\ell_p$ regression, logistic regression, and least-squares problems demonstrate that AdCGS improves over projection-free baselines and provides competitive performance when projections are inexpensive.",
+      "summary": "在投影代价高、但线性最小化容易的凸约束问题中，条件梯度滑动法把加速外层与多次线性最小化结合。本文用局部曲率估计自适应选择步长，并同步控制内层求解误差，使后续迭代无需反复线搜索。在局部曲率界有界时获得加速的目标误差收敛率，在局部光滑且局部强凸的情形进一步得到线性收敛；这些速度按外层迭代或梯度调用理解，每轮仍可能需要多次线性最小化。",
+      "reason": "适合关注加速外推、历史曲率估计与内层误差如何协调。论文分别计算梯度和线性最小化的工作量，有助于判断省去投影与线搜索后实际节省了什么。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2507.14051",
+      "version": 5,
+      "title": "cuPDLPx: A Further Enhanced GPU-Based First-Order Solver for Linear Programming",
+      "authors": [
+        "Haihao Lu",
+        "Zedong Peng",
+        "Jinwen Yang"
+      ],
+      "submitted": "2025-07-18",
+      "updated": "2026-12-01",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2507.14051v5",
+      "abstract": "We introduce cuPDLPx , a further enhanced GPU-based first-order solver for linear programming in C and CUDA. Building on the recently developed restarted Halpern PDHG for LP [28], cuPDLPx incorporates algorithmic techniques, including fixed-point-error-based restart criteria, a PID-controlled primal weight update, active-set stepsize boosting, and infeasibility detection. It also introduces a carefully engineered GPU C implementation that exploits modern CUDA features, including systematic kernel fusion, CUDA Graph execution, and an optimized sparse matrix-vector multiplication pipeline, together with integration of the PSLP presolver, all of which are major contributors to its practical performance. These improvements are carefully tailored for GPU architectures and deliver substantial computational gains. Compared with this http URL , cuPDLPx v0.4.0 achieves speedups of 7.1x-8.4x on MIPLIB 2017 LP relaxations and 9.9x-11.5x on Mittelmann's LP benchmark, and detects infeasibility or unboundedness on all 334 instances in the MIPLIB 2017 Infeas benchmark. The solver is publicly available at this https URL .",
+      "summary": "大规模线性规划的一阶求解速度，既取决于迭代方法，也取决于每轮在 GPU 上的实现成本。cuPDLPx 在重启 Halpern 原始—对偶混合梯度方法上加入固定点误差重启、原始—对偶权重反馈调整、活跃集步长增强和不可行性检测，并结合核融合、CUDA Graph 与预处理实现。论文在多组线性规划基准上报告明显加速，并通过分项比较展示算法策略与底层实现各自的作用；这些是具体测试配置下的计算结果。",
+      "reason": "值得结合算法消融与实现消融阅读，而不只看总体加速倍数。将固定点误差重启、动态权重调整与 GPU 实现放在同一求解器中比较，有助于判断算法设计与底层实现分别贡献了什么。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2412.01481",
+      "version": 5,
+      "title": "Differential estimates for fast first-order multilevel nonconvex optimisation",
+      "authors": [
+        "Neil Dizon",
+        "Tuomo Valkonen"
+      ],
+      "submitted": "2024-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2412.01481v5",
+      "abstract": "With a view on bilevel and PDE-constrained optimisation, we develop iterative estimates $\\widetilde{F'}(x^k)$ of $F'(x^k)$ for composite functions $F :=J \\circ S$, where $S$ is the solution mapping of the inner optimisation problem or PDE. The latter is seen in this work as a special case of the former. The idea is to form a single-loop method by interweaving updates of the iterate $x^k$ by an outer optimisation method, with updates of the estimate by single steps of standard optimisation methods and linear system solvers. When the inner methods satisfy simple tracking inequalities, the differential estimates can almost directly be employed in standard convergence proofs for general forward-backward type methods. As a side product of these efforts, we provide improved convergence results for nonconvex Primal-Dual Proximal Splitting (PDPS). We numerically evaluate our methods on Electrical Impedance Tomography (EIT) and minimal surface control.",
+      "summary": "双层优化与 PDE 约束优化中，外层每次准确计算导数，可能都要完整求解内层问题及其伴随系统。作者把内层状态、伴随变量与外层变量交错更新，用单步迭代持续跟踪所需导数，形成单循环算法。分析把跟踪误差转化为可嵌入前向—后向方法的误差估计，并在相应收敛条件下给出保证，同时改进非凸原始—对偶近端分裂的分析。",
+      "reason": "主要价值在于一套可复用的误差传递分析：内层和伴随求解器只需满足具体的跟踪不等式，便可接入外层收敛证明。应用背景不同的读者也可从这一分析接口入手。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2307.02943",
+      "version": 4,
+      "title": "Stochastic Approximation for Expectation Objective and Expectation Inequality-Constrained Nonconvex Optimization",
+      "authors": [
+        "Harsh Choudhary",
+        "Francisco Facchinei",
+        "Vyacheslav Kungurtsev",
+        "Lorenzo Lampariello",
+        "Gesualdo Scutari"
+      ],
+      "submitted": "2023-07-06",
+      "updated": "2026-12-02",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2307.02943v4",
+      "abstract": "We study nonconvex optimization with an expectation objective and expectation inequality constraints. Ghost stochastic approximation updates the iterate using an unbiased estimate of the solution of a relaxed, strongly convex quadratic subproblem. A nonsmooth penalty function is used only in the analysis. Under bounded iterates, an extended constraint qualification, Robbins--Monro stepsizes, and conditionally unbiased direction noise with uniformly bounded second moments, we prove almost-sure asymptotic feasibility and a vanishing lower limit of the population direction norm. Under the additional condition that the objective values at feasible stationary points contain no nondegenerate interval, we prove that the entire direction sequence converges to zero and every accumulation point satisfies the Karush--Kuhn--Tucker conditions. The proof controls signed martingale tails before taking the maximum over constraint violations. We also give a randomized multilevel direction estimator and precise sufficient conditions for unbiasedness, finite variance, and finite expected sampling cost. A scalar counterexample shows why these estimator properties do not follow from regularity of the outer quadratic subproblem alone. Numerical examples illustrate the method and distinguish practical sampled variants from the hypotheses of the convergence theory.",
+      "summary": "目标和不等式约束都含期望时，用有限样本直接构造可行下降方向并不容易。本文以松弛的强凸二次子问题定义总体方向，再用随机估计推动迭代，而把非光滑罚函数留在收敛分析中。作者给出渐近可行性与 KKT 聚点的条件，并研究随机多层方向估计器何时同时具有无偏性、有限方差和有限期望采样成本。一个标量反例表明，这些估计器性质不能仅由外层子问题的正则性推出。",
+      "reason": "推荐关注随机方向估计与约束收敛证明之间的接口。论文明确区分可实现的样本算法与理论所需假设，避免把无偏梯度误当成无偏子问题解。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2509.10439",
+      "version": 3,
+      "title": "Understanding Outer Optimizers in Local SGD: Learning Rates, Momentum, and Acceleration",
+      "authors": [
+        "Ahmed Khaled",
+        "Satyen Kale",
+        "Arthur Douillard",
+        "Chi Jin",
+        "Rob Fergus",
+        "Manzil Zaheer"
+      ],
+      "submitted": "2025-09-12",
+      "updated": "2026-12-02",
+      "directions": [
+        "distributed",
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2509.10439v3",
+      "abstract": "Modern machine learning often requires training with large batch size, distributed data, and massively parallel compute hardware (like mobile and other edge devices or distributed data centers). Communication becomes a major bottleneck in such settings but methods like Local Stochastic Gradient Descent (Local SGD) show great promise in reducing this additional communication overhead. Local SGD consists of three parts: a local optimization process, an aggregation mechanism, and an outer optimizer that uses the aggregated updates from the nodes to produce a new model. While there exists an extensive literature on understanding the impact of hyperparameters in the local optimization process, the choice of outer optimizer and its hyperparameters is less clear. We study the role of the outer optimizer in Local SGD, and prove new convergence guarantees for the algorithm. In particular, we show that tuning the outer learning rate allows us to (a) trade off between optimization error and stochastic gradient noise variance, and (b) make up for ill-tuning of the inner learning rate. Our theory suggests that the outer learning rate should sometimes be set to values greater than $1$. We extend our results to settings where we use momentum in the outer optimizer, and we show a similar role for the momentum-adjusted outer learning rate. We also study acceleration in the outer optimizer and show that it improves the convergence rate as a function of the number of communication rounds, improving upon the convergence rate of prior algorithms that apply acceleration locally. Finally, we also introduce a novel data-dependent analysis of Local SGD that yields further insights on outer learning rate tuning. We conduct comprehensive experiments with standard language models and various outer optimizers to validate our theory.",
+      "summary": "Local SGD 的每轮本地更新之后，还要由外层优化器处理聚合结果。本文在光滑凸、各节点同分布采样的设定下，分别分析外层学习率、动量和 Nesterov 加速的作用：外层步长可调节优化误差与噪声的权衡，也可部分补偿本地步长设置不佳；动量改变有效外层步长，而加速主要改善对通信轮数的依赖。结论不直接覆盖一般非凸或数据异质的训练。",
+      "reason": "内外层步长怎样共同影响通信与噪声，是这篇的具体阅读价值。把外层动量与真正的通信轮数加速分开分析，也有助于理解现有分布式训练策略。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.02940",
+      "version": 1,
+      "title": "A family of spectral restart conjugate gradient methods with iterative complexity, and their applications to image restoration",
+      "authors": [
+        "Hassan Mohammad",
+        "Muhammad Sulaiman Muhammad",
+        "Kabir Mohammed",
+        "Hayoung Choi"
+      ],
+      "submitted": "2026-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.02940v1",
+      "abstract": "In this paper, we propose a novel family of spectral restart conjugate gradient methods (HM-SCG) for solving large-scale unconstrained optimization problems. To address the numerical instability and lack of sufficient descent often observed in classical spectral methods, we introduce a dynamic positive-part spectral parameter $\\theta_k$ that structurally guarantees sufficient descent independent of the line search procedure or the specific choice of conjugate gradient parameter $\\beta_k$. Furthermore, we couple this spectral scaling with a dual-criteria restart mechanism that simultaneously monitors momentum boundedness and consecutive gradient alignment; when either condition is violated to avoid algorithmic jamming, the algorithm switches to a flexible restart direction constructed using an arbitrary auxiliary vector. We establish the global convergence of the proposed family under standard weak Wolfe line search conditions, alongside deriving an explicit $O(\\epsilon^{-2})$ iteration complexity bound under the Armijo rule. Numerical experiments on 139 benchmark problems (dimensions 2 to 50{,}000) show that the proposed method solves more problems and, on the problems solved by all compared methods, needs fewer iterations than the recent JPLJ, iFR and KD methods; ablation and sensitivity studies indicate which components matter. In salt-and-pepper image restoration it gives slightly higher PSNR than iFR and JPLJ, and a lower computing time at high noise levels, the differences in PSNR being small.",
+      "summary": "谱共轭梯度方法复用上一步搜索方向，但不恰当的谱缩放或方向累积可能破坏下降性。作者构造正部谱参数，并用方向幅度和相邻梯度的对齐程度触发重启，使搜索方向同时满足充分下降与有界性。在相应光滑性和有界水平集条件下，弱 Wolfe 线搜索版本的梯度趋于零，Armijo 版本具有标准的平稳点迭代复杂度，并给出基准问题与图像恢复实验。",
+      "reason": "适合阅读谱缩放与重启分别控制什么失稳机制。理论保证的是达到平稳性，数值比较则可帮助判断这些保护措施的实际收益。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.03706",
+      "version": 1,
+      "title": "MS-SR1: Self-Consistent Field Optimization with Second-Order Robustness at First-Order Cost",
+      "authors": [
+        "Jonas Greiner",
+        "Janus J. Eriksen"
+      ],
+      "submitted": "2026-12-02",
+      "updated": "2026-12-02",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.03706v1",
+      "abstract": "Self-consistent field (SCF) calculations in Hartree-Fock and Kohn-Sham density functional theory underpin practically all of quantum chemistry, yet the standard accelerator - direct inversion in the iterative subspace (DIIS) - can stagnate, oscillate, or even converge silently onto saddle points instead of stable minima. Second-order trust region methods avoid these failures but remain inherently expensive. The augmented Roothaan-Hall (ARH) method learns the electronic Hessian from the SCF history at first-order cost, but its asymmetric approximation voids the guarantees of trust region optimization. To overcome these difficulties, the present work introduces a multisecant symmetric rank-one quasi-Newton update for SCF theory - MS-SR1 - which takes the form of a Nyström approximation of the Coulomb and exchange kernels: exact along every sampled direction and never exceeding their true curvature elsewhere. Within a trust region framework, MS-SR1 delivers the robustness of second-order methods at first-order cost. When converged tightly, its history samples the negative curvature itself, thus rendering a subsequent stability analysis on the solution redundant. On difficult transition-metal and actinide systems, MS-SR1 is the most efficient method tested, about $10\\%$ cheaper than our implementation of the ARH method, itself an improvement of more than $40\\%$ over the original formulation. In applications to a selection of larger organic and inorganic molecules, MS-SR1 reaches a genuine minimum in every calculation, and never at a higher cost than DIIS, which, alongside four popular convergence aids, reaches saddle points or fails to converge in almost half of these. Given its reliability, favorable cost, and availability in our open-source OpenTrustRegion library, we recommend MS-SR1 as a new community default for SCF calculations.",
+      "summary": "电子结构自洽场优化会反复使用历史密度与响应信息，常用加速方法却可能振荡或收敛到鞍点。本文利用 Coulomb 与交换响应的特殊结构，构造对称且满足多割线条件的 SR1 曲率近似，并将其嵌入信赖域方法。作者还用历史曲率近似预条件稳定性检验，在分子计算中报告更可靠的极小值搜索。该结构依赖自洽场响应的性质，不是一般目标函数都成立的多割线结论；未充分采样的负曲率仍需稳定性检查。",
+      "reason": "值得看历史信息如何既参与优化，又被用于后续负曲率检测。保留对称性、满足已采样割线关系与避免伪负曲率之间的联系，比直接套用某个拟牛顿更新更有借鉴价值。",
+      "order": 13
+    },
+    {
+      "arxiv_id": "2601.12383",
+      "version": 2,
+      "title": "A safeguarded quasi-Newton penalty decomposition method for minimization over sparse symmetric sets",
+      "authors": [
+        "Ahmad Mousavi",
+        "Morteza Kimiaei",
+        "Saman Babaie-Kafaki",
+        "Vyacheslav Kungurtsev"
+      ],
+      "submitted": "2026-01-18",
+      "updated": "2026-11-30",
+      "directions": [
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2601.12383v2",
+      "abstract": "We study smooth, possibly nonconvex minimization over the intersection of a closed convex permutation-symmetric set and a cardinality constraint, where exact block minimization in a penalty-decomposition model need not satisfy outer consensus or true-objective descent. We safeguard finite-budget diagonal quasi-Newton trials with an exact feasible projected-gradient reference and two objective tests; when a trial fails, we take the reference step. If the gradient is Lipschitz on bounded balls and the initial feasible level set is compact, the method is well-defined regardless of trial failures; its reference and accepted displacements are square summable, and every accumulation point satisfies a common-stepsize projection condition, basic feasibility on every super-support, intrinsic Fréchet stationarity, and geometric asymptotic Mordukhovich stationarity. Joint regularity of the convex and sparse normal cones yields geometric Mordukhovich stationarity, including for polyhedral sets and convex sets containing an interior origin. A normal witness at the returned reference point gives a universal approximate basic-feasibility inequality and, under the same pointwise regularity, an upper bound on the geometric Mordukhovich residual; a positive target requires $O(\\epsilon^{-2})$ reference computations. An exploratory, author-reported study compares nine quasi-Newton configurations with three adapted methods on 192 synthetic instances using a weighted evaluation budget. The postprocessed quasi-Newton outputs reach the reference-witness target more often, although objective and geometric-stationarity rankings differ. The computational artifacts needed to verify these results were not supplied with this manuscript, and a reference-only control is absent.",
+      "summary": "在同时具有基数约束和凸对称集合约束的问题中，惩罚分解的内层试探即使求得很准，也未必保证原目标下降或外层一致性。作者用可行投影梯度步作为基准，为有限预算的对角拟牛顿试探设置目标与位移两项接受检查；试探失败时仍可回到基准步。分析给出可行性、聚点平稳性及基于参考残差的复杂度保证，但数值部分缺少可核验的计算产物，不能据此作确定的性能比较。",
+      "reason": "保护机制把历史曲率试探的失败与整体收敛分开，适合关注有限内层预算如何纳入算法保证的读者。阅读重点是接受条件和不同平稳性概念的关系。",
+      "order": 14
+    }
+  ]
+}
