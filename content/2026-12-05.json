@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-05",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2604.00278",
+      "types": [
+        "field"
+      ],
+      "label": "非光滑优化｜改善固定噪声下的精度保证",
+      "text": "数值误差无法消除时，优化算法能停在哪里？新版改进梯度采样的分析，将函数值误差影响的精度边界从立方根改善到平方根，并给出验证采样条件的具体办法。"
+    },
+    {
+      "arxiv_id": "2608.28899",
+      "types": [
+        "field"
+      ],
+      "label": "双层优化｜内层解不唯一时如何求导",
+      "text": "内层有多个最优解时，直接求逆的隐式微分公式会失效。作者为最小范数解建立广义微分方法，允许曲率矩阵秩亏，并指出简单换成伪逆何时仍会漏掉残差。"
+    },
+    {
+      "arxiv_id": "2611.11419",
+      "types": [
+        "field"
+      ],
+      "label": "线性优化｜迭代细化可能放大子问题尺度",
+      "text": "反复解低精度问题并不总能便宜地换来高精度。作者构造修正解大小指数增长的实例，说明依赖解范数的计算成本可能抵消精度细化的优势；结论针对明确的求解器条件。"
+    },
+    {
+      "arxiv_id": "2512.24291",
+      "types": [
+        "field"
+      ],
+      "label": "双层优化｜减少步长先验而保留复杂度阶",
+      "text": "作者将外层回溯与自适应内层梯度求解结合，无需预先知道步长所用的光滑和收敛常数。统一的内层结构条件下，一阶计算的精度复杂度阶与已有调参方法相同。"
+    },
+    {
+      "arxiv_id": "2612.06278",
+      "types": [
+        "field"
+      ],
+      "label": "非光滑凸优化｜解释下降法为何在近处变慢",
+      "text": "对光滑强凸函数的最大值，固定步长下降可能先快后慢。作者定位函数值差与梯度的尺度失配，并给出修正；理论线性收敛版需要最优值信息，免先验版的快速表现来自实验。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2604.00278",
+      "version": 4,
+      "title": "Gradient Sampling for Noisy Nonsmooth Nonconvex Optimization",
+      "authors": [
+        "Albert S. Berahas",
+        "Frank E. Curtis",
+        "Lara Zebiane"
+      ],
+      "submitted": "2026-03-31",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2604.00278v4",
+      "abstract": "An algorithm is proposed, analyzed, and tested for minimizing locally Lipschitz objective functions that may be nonconvex and/or nonsmooth. The algorithm is built upon the gradient-sampling methodology and designed specifically for cases when objective and generalized gradient values are subject to bounded errors that might not be controllable by the algorithm (say, due to a computational budget). A novel assumption pertaining to such errors is introduced that decouples the noise that is present due to typical derivative estimates from noise that is due to misidentification of segments of differentiability. It is proved that, with probability one, either the sequence of objective values will decrease without bound or the algorithm will terminate finitely at a point at which a measure of stationarity is below a threshold that is determined by, and vanishes with, the error bounds for the objective and generalized gradients. The results of several numerical experiments are presented, most notably for a fixed-order $H_\\infty$ controller design problem and a PDE-constrained optimal control problem, where in both cases errors arise due to computational noise. The results show that the algorithm optimizes reliably despite these errors.",
+      "summary": "非光滑优化中的数值噪声会同时影响函数值、导数估计和对光滑分段的识别。作者为这类有界、不可随意缩小的误差设计了容噪梯度采样法，通过调整下降检查和停止尺度，给出与噪声大小对应的近似平稳性保证。\n\n相较此前版本，新版改进了线搜索分析，使函数值误差对可达精度的影响从立方根降为平方根，并补充了在可核查的连续性与覆盖条件下验证采样成功条件的方法。目标有下界时算法几乎必然有限停止，但论文没有给出完整的停止迭代复杂度。",
+      "reason": "新版把“计算中存在固定误差时能得到多精确的证书”回答得更清楚。值得对照阅读线搜索下界与采样尺度的配合，以及如何把抽象的采样概率假设落实到近似梯度的性质上。",
+      "order": 1,
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "update_note": "相对已推荐的 v3，新版将线搜索容差进入终止半径与 Goldstein 平稳性残差的立方根依赖改善为平方根，并增加 Appendix A，在近似梯度于满测度开集连续且满足加强覆盖条件时验证采样条件；新增控制器设计与 PDE 约束实验。"
+    },
+    {
+      "arxiv_id": "2608.28899",
+      "version": 2,
+      "title": "Differentiating Minimal-Norm Solutions to Parametric Optimization Problems",
+      "authors": [
+        "Baptiste Plaquevent-Jourdain",
+        "Jalal Fadili",
+        "Antonio Silveti-Falls"
+      ],
+      "submitted": "2026-08-28",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2608.28899v2",
+      "abstract": "Differentiating through parametric optimization problems is central to bilevel programming and meta-learning, often accomplished using approximate implicit differentiation. The implicit function theorem requires inverting a partial Jacobian of the optimality condition, which fails when there are many solutions. Nonetheless, in such cases it is possible to relax invertibility to a strictly weaker uniform range condition, under which it is shown that the minimal-norm solution mapping admits generalized derivatives by using a limiting Tikhonov regularization argument and conservative set-valued field theory. With additional control on the eigenvalues of the generalized Hessians, a pseudoinverse formula is justified. This is established for a class of smooth convex objectives and extended to nonsmooth composite problems. These assumptions are verified for Least-Squares, Huber regression and LASSO. The resulting extension of nonsmooth implicit differentiation to ill-posed settings is examined experimentally on data poisoning and data hypercleaning problems.",
+      "summary": "双层优化需要对内层最优解求导，但内层解不唯一时，常用的可逆 Hessian 公式会失效。本文选择最小范数解作为确定的解映射，通过逐渐消失的 Tikhonov 正则化，建立其广义导数与隐式微分之间的联系。\n\n作者给出允许内层曲率矩阵秩亏的条件，并解释何时可以用伪逆计算可用的广义导数。伪逆并非无条件替代矩阵求逆：缺少额外的谱控制时，极限导数中还可能出现不能忽略的残差。最小二乘、Huber 回归与 LASSO 的分析展示了这一方法如何处理具体问题。",
+      "reason": "最值得读的是“解存在且可选取”与“所选解可以稳定求导”之间的区别。正则化极限、可达矩阵块和残差公式为检查隐式微分实现提供了明确依据。",
+      "order": 2,
+      "directions": [
+        "optimization-frontiers"
+      ]
+    },
+    {
+      "arxiv_id": "2611.11419",
+      "version": 2,
+      "title": "Solution Size Growth as an Obstacle to Iterative Refinement for Linear Optimization",
+      "authors": [
+        "Henry Graven",
+        "Giacomo Nannicini"
+      ],
+      "submitted": "2026-11-08",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2611.11419v2",
+      "abstract": "Iterative refinement is a technique used to exponentially boost the precision of the solution to certain problems by solving a sequence of related problem instances. We study the size of the solutions arising from the sequence of problems produced by the iterative refinement algorithm when applied to linear optimization problems (LPs). We introduce a class of problems for which the size of such solutions can grow exponentially with the number of refinement iterations, and we show evidence that to avoid this undesirable behavior, a black-box LP solver would have to be \\emph{lucky}---a concept introduced formally in this paper, by which we mean that the solver would have to return a solution of better quality than what is required by its termination tolerances. Furthermore, we show that the exponential scaling occurs if one uses a natural instantiation of the simplex algorithm using Bland's pivoting rule. We discuss the implications of our lower bound on the solution size for optimization algorithms whose running time depends polynomially on the solution size, such as quantum multiplicative weights update algorithms and quantum matrix games algorithms.",
+      "summary": "线性优化中的迭代细化通常通过反复解低精度修正问题，提高最终解的精度。本文指出，修正问题的解向量大小也可能随细化轮数指数增长，因而不能只计算所需的细化次数。\n\n作者构造了一族线性规划：在规定的基本解与退化处理条件下，求解器若没有超出其容差要求地“幸运”地返回更精确解，就会遇到这一增长；采用 Bland 规则的单纯形实例也出现该现象。它揭示了对解范数具有多项式成本依赖的求解器所面临的障碍，并不意味着所有线性规划算法都会发生同样退化。",
+      "reason": "这项反例提醒我们，把低精度求解器嵌入高精度外层方法时，需要同时追踪子问题的尺度。对量子线性优化和一阶鞍点算法，解范数的增长可能抵消表面上的精度优势。",
+      "order": 3,
+      "directions": [
+        "optimization-frontiers"
+      ]
+    },
+    {
+      "arxiv_id": "2512.24291",
+      "version": 2,
+      "title": "An Adaptive Algorithm for Nonconvex Bilevel Optimization under the Uniform Polyak--Łojasiewicz Condition",
+      "authors": [
+        "Xu Shi",
+        "Yinglin Du",
+        "Rufeng Xiao",
+        "Man-Chung Yue",
+        "Rujun Jiang"
+      ],
+      "submitted": "2025-12-30",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2512.24291v2",
+      "abstract": "Existing methods for nonconvex bilevel optimization (NBO) require prior knowledge of problem-specific parameters, such as Lipschitz moduli and the Polyak--Łojasiewicz (PŁ) constant, to configure stepsizes. This requirement severely limits the practical applicability as these parameters are often unknown or prohibitively expensive to estimate. To circumvent this limitation, we propose an adaptive first-order algorithm, named Adaptive Fully First-order Bilevel Approximation (AF${}^2$BA), for solving NBO problems under the uniform PŁ condition. The algorithm combines an outer backtracking mechanism based on inexact hyperobjective values with an adaptive auto-conditioned gradient method that converges linearly for the inner PŁ problems. We prove that AF${}^2$BA generates an $\\epsilon$-stationary point with a $\\widetilde{\\mathcal{O}}(\\ell\\kappa^4\\epsilon^{-2})$ first-order oracle complexity, which is near-optimal in its dependence on $\\epsilon$: up to logarithmic factors, it matches the first-order lower bounds for nonconvex smooth optimization and nonconvex--strongly-convex smooth bilevel optimization. Moreover, the condition-number dependence of this complexity also matches that of the well-tuned F${}^2$BA algorithm under the uniform PŁ condition, without requiring problem-specific constants in stepsize selection. Experiments demonstrate that AF${}^2$BA achieves comparable performance to existing well-tuned algorithms while exhibiting better robustness.",
+      "summary": "非凸双层优化的步长往往依赖难以估计的光滑性参数和内层收敛常数。作者把基于近似外层函数值的回溯与自适应内层梯度法结合，构造只使用函数值和一阶导数的双层算法，使步长选择无需预先知道这些常数。\n\n理论针对内层目标及其小幅惩罚扰动统一满足 Polyak–Łojasiewicz 条件的情形，保留了已有精心调参方法的精度复杂度阶。这个条件强于仅要求原内层目标满足同类条件；保证得到的是外层近似平稳点。",
+      "reason": "可重点阅读外层下降检查如何容纳内层求解误差。它把自适应步长与近最优的精度依赖接在同一分析中，也清楚展示了省去调参先验需要哪些结构支持。",
+      "order": 4,
+      "directions": [
+        "optimization-frontiers"
+      ]
+    },
+    {
+      "arxiv_id": "2612.06278",
+      "version": 1,
+      "title": "Hypodifferential Descent for Strongly Convex Max-Functions: Constant Stepsize, Two-Phase Rates, and Metric Scaling",
+      "authors": [
+        "Majid E. Abbasov"
+      ],
+      "submitted": "2026-12-03",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2612.06278v1",
+      "abstract": "Minimizing the pointwise maximum of a finite family of strongly convex and smooth functions is a central problem in nonsmooth optimization and worst-case machine learning. Existing first-order approaches face a fundamental dilemma: smoothing techniques, such as Nesterov smoothing, suffer from an approximation bias and a conditioning bottleneck that degrade iteration complexity to $\\mathcal{O}(\\varepsilon^{-1/2}\\ln(1/\\varepsilon))$, whereas existing analyses of classical hypodifferential descent provide sublinear rates for general nonsmooth convex objectives, with linear convergence requiring additional structural assumptions. In this paper, we address both limitations for finite maxima of strongly convex and smooth functions. First, we establish an explicit, line-search-free constant stepsize and derive a sharp two-phase convergence guarantee for classical hypodifferential descent: global linear convergence far from the optimum, followed by an $\\mathcal{O}(1/\\varepsilon)$ worst-case complexity bound near the solution. Second, we establish a global linear convergence guarantee for the gap-dependent scaled method, with an explicit problem-dependent contraction factor, under active-set regularity; consequently, the method achieves $\\mathcal{O}(\\ln(1/\\varepsilon))$ iteration complexity without smoothing bias. Finally, we propose an adaptive gradient-scaled algorithm that requires no knowledge of the optimal value and guarantees strict monotonicity, while exhibiting fast empirical linear convergence. Experiments on ill-conditioned minimax and regularized Chebyshev regression problems are consistent with our theoretical results and demonstrate substantial reductions in outer iteration counts compared with constant-step, line-search, and Nesterov smoothing methods.",
+      "summary": "有限个光滑强凸函数的最大值仍可能不可微，常规下降法在接近最优点时可能明显变慢。作者研究保留各分量函数值差与梯度的 hypodifferential 下降法，证明固定步长下存在“远处线性、近处次线性”的两阶段行为，并用一维例子说明后段变慢确实可能发生。\n\n通过重新缩放函数值差这一坐标，理论方法在活动集正则条件下恢复全局线性收敛，但缩放需要知道最优值差。无需最优值的实用自适应版本保证严格下降，快速线性收敛目前来自实验观察。",
+      "reason": "值得关注的认识是：慢收敛可能来自模型中函数值差与梯度采用了不合适的相对尺度。文中把这一机制与紧例、修正方法和实用版本的理论缺口分别说明。",
+      "order": 5,
+      "directions": [
+        "optimization-frontiers"
+      ]
+    },
+    {
+      "arxiv_id": "2602.10461",
+      "version": 2,
+      "title": "Unlocked Backpropagation using Wave Scattering",
+      "authors": [
+        "Christian Pehle",
+        "Jean-Jacques Slotine"
+      ],
+      "submitted": "2026-02-11",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2602.10461v2",
+      "abstract": "Both the backpropagation algorithm in machine learning and the maximum principle in optimal control theory are posed as a two-point boundary problem, resulting in a ``forward-backward'' lock. We derive a reformulation of the maximum principle in optimal control as a hyperbolic initial value problem by introducing an additional ``optimization time'' dimension. We introduce counter-propagating wave variables with finite propagation speed and recast the optimization problem in terms of scattering relationships between them. This relaxation of the original problem can be interpreted as a physical system that equilibrates and changes its physical properties in order to minimize reflections. We discretize this continuum theory to derive a family of fully unlocked algorithms suitable for training neural networks. Different parameter dynamics, including gradient descent, can be derived by demanding dissipation and minimization of reflections at parameter ports. Explicit physical sub-dynamics (i.e., analytical world-model elements) or constraints can be naturally incorporated, as they themselves correspond to known optimization problems. Our formulation automatically supports parallel, feedback, and hierarchical combinations of specialized subsystems, as well as communication delays between subsystems. It also suggests that backpropagation and more general distributed optimization problems can plausibly be implemented by biology.",
+      "summary": "反向传播依赖先完成前向计算再传回伴随信息，这种顺序限制了局部并行更新。作者把最优控制的一阶条件改写为沿网络深度有限速传播的双向波，并据此设计只交换相邻状态与伴随信息的局部优化更新。\n\n论文用能量平衡分析解释阻尼、反射和度量选择如何影响传播，并给出离散局部迭代与原最优性条件的固定点对应。其理论保证依赖具体结构；非线性网络训练的效果由实验展示，不能把线性二次控制中的结论推广为一般异步训练的全局收敛保证。",
+      "reason": "这提供了研究延迟与非同步信息的一条不同路线：直接把有限传播纳入优化动力学，再分析局部耦合如何耗散能量。值得对照常见的陈旧梯度分析，注意固定点正确性、传播稳定性与训练收敛是不同问题。",
+      "order": 6,
+      "directions": [
+        "optimization-frontiers",
+        "asynchronous-distributed",
+        "distributed"
+      ]
+    },
+    {
+      "arxiv_id": "2612.05823",
+      "version": 1,
+      "title": "A Derivative-Free Proximal Gradient Method with Adaptive Finite-Difference Control",
+      "authors": [
+        "Matteo Lapucci",
+        "Marco Sciandrone",
+        "Elisa Trasatti"
+      ],
+      "submitted": "2026-12-03",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2612.05823v1",
+      "abstract": "In this work, we consider the problem of minimizing an objective function given by the sum of a possibly nonconvex smooth function and a possibly nonsmooth convex function. We assume that the gradient of the smooth component is unavailable, while the proximal operator of the nonsmooth term can be evaluated. We focus on the framework of derivative-free proximal gradient methods. The proposed algorithm is based on a suitable combination of finite-difference gradient approximation techniques, with an adaptive discretization step, and line search strategies. In particular, it involves a joint management of the line search and the discretization stepsizes. We establish theoretical results concerning asymptotic convergence and complexity guarantees, matching those of recent related literature. We also present numerical results comparing the proposed algorithm with a general derivative-free method for nonsmooth optimization, showing that the proposed method could be beneficial in the considered setting.",
+      "summary": "当光滑损失只能计算函数值、而非光滑正则项的近端算子可以求出时，直接使用通用黑箱优化会浪费复合结构。作者用有限差分估计梯度，再联合调整差分精度与线搜索步长，形成无导数近端梯度法。\n\n该方法无需预先知道梯度的光滑常数。论文分别分析趋向平稳点与达到给定精度的策略，并证明与相关方法相同阶的迭代和函数评估复杂度；数值实验比较了利用近端结构与通用无导数求解的表现。",
+      "reason": "算法的阅读价值在于差分误差与下降检查之间的协调。两类收敛目标采用不同的精度管理方式，适合借鉴到“函数值昂贵、正则结构可用”的复合问题中。",
+      "order": 7,
+      "directions": [
+        "optimization-frontiers"
+      ]
+    },
+    {
+      "arxiv_id": "2606.10951",
+      "version": 2,
+      "title": "Dynamic inverse problems: Single-loop online algorithms",
+      "authors": [
+        "Jyrki Jauhiainen",
+        "Yassine Nabou",
+        "Tuomo Valkonen"
+      ],
+      "submitted": "2026-06-09",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2606.10951v2",
+      "abstract": "We study efficient online methods for dynamic inverse problems with infinite time horizon. We concentrate, in particular, on problems whose forward model arises from a PDE. Our motivating application is flow monitoring with Electrical Impedance Tomography (EIT). The idea of such online methods is to take single steps of of standard optimisation algorithms, on each time index; each data frame. A predictor, based on problem dynamics, is used to transfer iterates one from time index to the next one. If we monitor a fast flow with a correspondingly fast measurement modality, such as EIT, basic methods are unable to solve the PDE before new data arrives. Our idea, then, is to not solve it, and instead, on each iteration, each time index, take single or few steps of standard iterative solvers towards the solution of both the PDE and an adjoint PDE. This is what ``single loop'' refers to. To the overall problem, we apply standard online optimisation methods, at the outside developed for exact gradients $\\nabla E_k(x^k)$ of the iteration-dependent data fidelity $E_k$ that incorporates the PDE. We replace the gradient by a single-loop estimate $\\tilde\\nabla E_k(x^k)$ that satisfies standard smoothness properties with summable errors. This allows standard regret proofs to go through. Our numerical experiments on dynamic EIT validate the theoretical predictions and highlight the potential of the proposed approach for the real-time solution of PDE-constrained dynamic inverse problems.",
+      "summary": "动态逆问题的数据不断到达，若每一帧都完整求解状态方程和伴随方程，在线优化可能跟不上观测速度。本文让外层优化、状态迭代和伴随迭代共同前进，每帧只做少量内层求解步骤，并利用预测器衔接相邻时刻。\n\n作者分析由此产生的近似梯度如何满足在线原始—对偶方法所需的误差条件，使遗憾分析能够延续到单循环实现。保证依赖对跟踪误差、预测误差和局部模型变化的控制；电阻抗成像实验展示了这一设计的实际效果。",
+      "reason": "主要进展在于分析“不完整求解内层方程”所留下的误差怎样沿时间传播。它把实时计算预算与在线优化证书联系起来，适合与逐帧高精度内层求解作比较。",
+      "order": 8,
+      "directions": [
+        "optimization-frontiers"
+      ]
+    },
+    {
+      "arxiv_id": "2612.05770",
+      "version": 1,
+      "title": "Chance-Constrained Flow Optimization",
+      "authors": [
+        "Zifan Wang",
+        "Riccardo De Santi",
+        "Michael M. Zavlanos",
+        "Andreas Krause",
+        "Karl H. Johansson"
+      ],
+      "submitted": "2026-12-03",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2612.05770v1",
+      "abstract": "Adapting pre-trained diffusion and flow models to optimize downstream utilities is central to their real-world deployment. Existing steering methods typically optimize average rewards or impose constraints on average properties. However, downstream requirements often concern the probability of generating samples that meet particular criteria, which cannot be represented by average rewards or constraints. To address this gap, we propose Chance-Constrained Flow Optimization (CCFO), a distributional steering framework that maximizes expected reward while explicitly controlling the probability of constraint satisfaction. For such a constrained optimization problem, we theoretically derive a closed-form expression for the optimal dual variable, which allows to directly characterize the optimal distribution. This characterization decomposes CCFO into a scalable two-stage procedure: a lightweight dual variable estimation and a single entropy-regularized fine-tuning step via a specific pseudo-reward. By decoupling dual estimation from model fine-tuning, CCFO achieves a computational cost comparable to that of standard expected-reward fine-tuning methods. Experiments on 2D illustrative examples, high-dimensional text-to-image generation, and protein sequence design establish that CCFO achieves better reward feasibility tradeoffs than state-of-the-art baseline methods.",
+      "summary": "生成模型的高平均奖励不能保证大多数样本满足指定要求。本文在分布优化中直接加入“可行样本比例不低于目标值”的机会约束，并保留对预训练分布的 KL 正则。\n\n利用可行性指示函数的二值结构，作者把无限维问题化为一维凸对偶问题，得到最优乘子的闭式表达。先用预训练样本估计乘子，再按修改后的奖励进行一次微调，便可避免交替训练。精确可行性结论针对理想目标分布，有限采样、约束判断误差和近似微调仍会影响最终表现。",
+      "reason": "值得借鉴的是先利用分布层面的凸结构消去约束耦合，再把结果交给已有训练方法实现。文中对乘子误差和约束误判的敏感性分析，也帮助区分理想分布解与实际模型。",
+      "order": 9,
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility",
+        "stochastic"
+      ]
+    },
+    {
+      "arxiv_id": "2612.06059",
+      "version": 1,
+      "title": "Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization",
+      "authors": [
+        "Zifan Wang",
+        "Amir Mohammad Karimi Mamaghan",
+        "Riccardo De Santi",
+        "Ya-Ping Hsieh",
+        "Stefan Bauer",
+        "Michael M. Zavlanos",
+        "Andreas Krause",
+        "Karl H. Johansson"
+      ],
+      "submitted": "2026-12-03",
+      "updated": "2026-12-03",
+      "arxiv_url": "https://arxiv.org/abs/2612.06059v1",
+      "abstract": "Fine-tuning pretrained diffusion models to optimize downstream utilities is central to their real-world deployment. Existing fine-tuning methods typically optimize average performance under the training distribution but can be vulnerable to test-time distribution shifts. We study shifts in group proportions, such as changes in the relative frequencies of text-prompt categories or protein-backbone classes. To address these shifts, we propose Group Distributionally Robust Generative Optimization (GDRGO), which maximizes worst-case expected reward over a prescribed uncertainty set of group mixtures. Unlike prior approaches that alternate between group-weight estimation and model update, we derive an exact reformulation that decomposes GDRGO into a lightweight group-weight optimization followed by a single fine-tuning run with a specific reward. This decomposition allows to bypass repeated model evaluation to update adversarial group weights during fine-tuning, substantially improving computational efficiency. Experiments on 2D illustrative settings, text-to-image generation with continuous diffusion models, and protein inverse folding with discrete diffusion models demonstrate the practical effectiveness of GDRGO.",
+      "summary": "生成模型微调通常优化训练时各群组的平均奖励，部署时群组比例变化可能使效果变差。本文针对这类比例偏移构造分布鲁棒目标，在给定的不确定集合内优化最差群组混合下的表现。\n\n作者利用 KL 正则的变分结构，把分布与群组权重的耦合问题化为有限维凸权重优化，再用相应的加权奖励完成一次微调，并分析权重求解和估计误差。精确等价在理想分布优化层面成立，实际神经网络微调通过实验评估；鲁棒范围针对群组比例变化。",
+      "reason": "先求低维对手权重、再做一次训练的分解避免了反复更新模型与对手。它展示了正则项采用何种参考分布，会怎样改变鲁棒优化的可分解性。",
+      "order": 10,
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ]
+    }
+  ]
+}
