@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
-  "status": "complete",
-  "frontiers_status": "recommendations",
+  "status": "incomplete",
+  "frontiers_status": "incomplete",
   "highlights": [
     {
       "arxiv_id": "2612.02735",
