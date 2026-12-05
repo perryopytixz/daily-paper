@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-06",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "1806.09429",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "异步优化｜把延迟影响放进分析时间尺度",
+      "text": "各节点用不依赖延迟的步长更新，中心维护陈旧局部点的加权平均。作者按全体节点完成有效交互的轮次分析收敛：局部强凸时具有线性率；慢节点仍会拉长实际运行时间。"
+    },
+    {
+      "arxiv_id": "2106.04350",
+      "types": [
+        "field"
+      ],
+      "label": "非光滑优化｜为隐式反向求导建立可复合规则",
+      "text": "优化层含有不可微运算时，直接套用光滑求导公式缺少依据。作者建立与自动微分兼容的广义求导规则，并用反例说明：关键可逆性失效时，形式求导可能让训练走向极限环。"
+    },
+    {
+      "arxiv_id": "2212.14032",
+      "types": [
+        "field"
+      ],
+      "label": "双层优化｜冷启动与热启动会选择不同的解",
+      "text": "内层存在多个最优解时，初始化、求解历史和超梯度近似都会改变算法行为。二次模型分析与数据蒸馏实验揭示热启动的记忆效应，最终合成数据重新训练未必重现联合训练的效果。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "1806.09429",
+      "version": 3,
+      "title": "A Distributed Flexible Delay-tolerant Proximal Gradient Algorithm",
+      "authors": [
+        "Konstantin Mishchenko",
+        "Franck Iutzeler",
+        "Jérôme Malick"
+      ],
+      "submitted": "2018-06-25",
+      "updated": "2019-12-12",
+      "abstract": "We develop and analyze an asynchronous algorithm for distributed convex optimization when the objective writes a sum of smooth functions, local to each worker, and a non-smooth function. Unlike many existing methods, our distributed algorithm is adjustable to various levels of communication cost, delays, machines computational power, and functions smoothness. A unique feature is that the stepsizes do not depend on communication delays nor number of machines, which is highly desirable for scalability. We prove that the algorithm converges linearly in the strongly convex case, and provide guarantees of convergence for the non-strongly convex case. The obtained rates are the same as the vanilla proximal gradient algorithm over some introduced epoch sequence that subsumes the delays of the system. We provide numerical results on large-scale machine learning problems to demonstrate the merits of the proposed method.",
+      "directions": [
+        "optimization-frontiers",
+        "asynchronous-distributed",
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/1806.09429v3",
+      "summary": "分布式复合优化需要汇总各节点的局部损失，同时处理共同的非光滑正则项，例如\n$$\\min_x\\;\\frac{1}{M}\\sum_{i=1}^{M}f_i(x)+g(x).$$\n这里每个节点只掌握自己的函数。作者提出 DAve-RPG，在中心节点维护延迟局部迭代点的加权平均，允许各节点采用不同步长并在通信前多做本地更新；步长无需依赖延迟上界或节点数量。\n\n分析以所有节点完成一轮有效交互所形成的 epoch 衡量进展：各局部函数强凸时得到线性收敛。一般凸情形下，唯一最优解允许无统一延迟上界的迭代点收敛；有多个最优解时，文中的相应结论还要求 epoch 长度及本地更新次数有界。延迟仍会拉长 epoch，因而这些保证不等于墙钟时间免受慢节点影响。",
+      "reason": "把延迟影响放进时间尺度，而不直接压缩步长，是这篇最值得借鉴的分析思路。延迟基点与局部梯度配套汇总的设计，也解释了它为何不同于在当前点直接叠加陈旧梯度的方法。",
+      "order": 1,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2106.04350",
+      "version": 2,
+      "title": "Nonsmooth Implicit Differentiation for Machine Learning and Optimization",
+      "authors": [
+        "Jérôme Bolte",
+        "Tam Le",
+        "Edouard Pauwels",
+        "Antonio Silveti-Falls"
+      ],
+      "submitted": "2021-06-08",
+      "updated": "2022-04-05",
+      "abstract": "In view of training increasingly complex learning architectures, we establish a nonsmooth implicit function theorem with an operational calculus. Our result applies to most practical problems (i.e., definable problems) provided that a nonsmooth form of the classical invertibility condition is fulfilled. This approach allows for formal subdifferentiation: for instance, replacing derivatives by Clarke Jacobians in the usual differentiation formulas is fully justified for a wide class of nonsmooth problems. Moreover this calculus is entirely compatible with algorithmic differentiation (e.g., backpropagation). We provide several applications such as training deep equilibrium networks, training neural nets with conic optimization layers, or hyperparameter-tuning for nonsmooth Lasso-type models. To show the sharpness of our assumptions, we present numerical experiments showcasing the extremely pathological gradient dynamics one can encounter when applying implicit algorithmic differentiation without any hypothesis.",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2106.04350v2",
+      "summary": "通过优化层或固定点层反向求导时，非光滑运算会让通常的链式法则失去直接依据。作者以保守 Jacobian 建立非光滑隐式函数定理，使局部求逆和后续复合求导都能在同一套广义微分规则中得到解释，并用于平衡网络、锥规划层和 Lasso 超参数选择。\n\n这套理论仍需要隐式变量对应的广义 Jacobian 块可逆。作者还构造数值反例：缺少这一条件时，形式上的隐式反向求导可能产生非临界极限环，甚至出现类似混沌的轨迹。文中进一步给出的随机训练收敛结论也依赖有界迭代等条件，不能把“可自动微分”直接理解为“训练必然收敛”。",
+      "reason": "保守 Jacobian 为自动微分的实际输出提供了可复合的数学模型，而不要求每次输出都是 Clarke Jacobian 的元素。结合失败反例阅读，能更清楚地区分公式可计算、隐式解可微以及外层优化可靠这三个问题。",
+      "order": 2,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2212.14032",
+      "version": 1,
+      "title": "On Implicit Bias in Overparameterized Bilevel Optimization",
+      "authors": [
+        "Paul Vicol",
+        "Jonathan Lorraine",
+        "Fabian Pedregosa",
+        "David Duvenaud",
+        "Roger Grosse"
+      ],
+      "submitted": "2022-12-28",
+      "updated": "2022-12-28",
+      "abstract": "Many problems in machine learning involve bilevel optimization (BLO), including hyperparameter optimization, meta-learning, and dataset distillation. Bilevel problems consist of two nested sub-problems, called the outer and inner problems, respectively. In practice, often at least one of these sub-problems is overparameterized. In this case, there are many ways to choose among optima that achieve equivalent objective values. Inspired by recent studies of the implicit bias induced by optimization algorithms in single-level optimization, we investigate the implicit bias of gradient-based algorithms for bilevel optimization. We delineate two standard BLO methods -- cold-start and warm-start -- and show that the converged solution or long-run behavior depends to a large degree on these and other algorithmic choices, such as the hypergradient approximation. We also show that the inner solutions obtained by warm-start BLO can encode a surprising amount of information about the outer objective, even when the outer parameters are low-dimensional. We believe that implicit bias deserves as central a role in the study of bilevel optimization as it has attained in the study of single-level neural net optimization.",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2212.14032v1",
+      "summary": "双层优化的内层若有多个最优解，仅写出最优性约束还不能确定外层实际面对哪一个解。作者比较两种常见实现：每轮从固定初值重解内层的冷启动，以及沿用上一轮内层参数的热启动，并分析截断超梯度如何进一步改变解的选择。\n\n在所分析的凸二次模型中，精确超梯度的冷启动具有最小位移偏置；数据蒸馏实验则显示，热启动的内层参数能够保留合成数据运动轨迹中的信息，用最终合成数据重新训练未必重现联合训练的效果。论文由此把初始化、求解历史和超梯度近似纳入双层算法的行为解释，而非将其仅视为计算细节；二次模型的结论不直接推广到任意神经网络。",
+      "reason": "它补充了“内层解不唯一时怎样求导”之前的一个问题：算法究竟选择哪条解映射。尤其值得看热启动的记忆效应与重新训练对照实验，这能帮助识别算法在联合轨迹上有效、却未必形成可独立复用外层参数的情况。",
+      "order": 3,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2404.17190",
+      "version": 1,
+      "title": "Delay-tolerant distributed Bregman proximal algorithms",
+      "authors": [
+        "Sélim Chraibi",
+        "Franck Iutzeler",
+        "Jérôme Malick",
+        "Alexander Rogozin"
+      ],
+      "submitted": "2024-04-26",
+      "updated": "2024-04-26",
+      "abstract": "Many problems in machine learning write as the minimization of a sum of individual loss functions over the training examples. These functions are usually differentiable but, in some cases, their gradients are not Lipschitz continuous, which compromises the use of (proximal) gradient algorithms. Fortunately, changing the geometry and using Bregman divergences can alleviate this issue in several applications, such as for Poisson linear inverse this http URL , the Bregman operation makes the aggregation of several points and gradients more involved, hindering the distribution of computations for such problems. In this paper, we propose an asynchronous variant of the Bregman proximal-gradient method, able to adapt to any centralized computing system. In particular, we prove that the algorithm copes with arbitrarily long delays and we illustrate its behavior on distributed Poisson inverse problems.",
+      "directions": [
+        "optimization-frontiers",
+        "asynchronous-distributed",
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2404.17190v1",
+      "summary": "部分凸损失虽可微，梯度却没有全局 Lipschitz 界，通常的欧氏近端梯度分析因而不适用。作者将异步分布式近端梯度推广到适合目标结构的 Bregman 几何：各节点把局部梯度与同一陈旧基点的几何信息一起提交，中心节点更新聚合量后求解 Bregman 近端子问题。\n\n该方法使用不依赖通信延迟的固定步长。对于满足所用相对光滑性与几何条件、且具有唯一最优解的凸问题，只要每个节点持续返回结果，即使延迟没有统一上界，迭代仍收敛到该解。文中用分布式非负回归作数值说明；它没有给出任意非欧氏问题的统一收敛速度或墙钟加速保证。",
+      "reason": "关键不只是把欧氏距离替换为 Bregman 距离，而是重新安排陈旧梯度与几何项的聚合，并用非对称散度控制跨 epoch 误差。它为延迟鲁棒优化提供了超出全局光滑目标的具体扩展，也保留了清楚的解唯一性边界。",
+      "order": 4,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2403.11687",
+      "version": 3,
+      "title": "Nonsmooth Implicit Differentiation: Deterministic and Stochastic Convergence Rates",
+      "authors": [
+        "Riccardo Grazzi",
+        "Massimiliano Pontil",
+        "Saverio Salzo"
+      ],
+      "submitted": "2024-03-18",
+      "updated": "2024-06-04",
+      "abstract": "We study the problem of efficiently computing the derivative of the fixed-point of a parametric nondifferentiable contraction map. This problem has wide applications in machine learning, including hyperparameter optimization, meta-learning and data poisoning attacks. We analyze two popular approaches: iterative differentiation (ITD) and approximate implicit differentiation (AID). A key challenge behind the nonsmooth setting is that the chain rule does not hold anymore. We build upon the work by Bolte et al. (2022), who prove linear convergence of nonsmooth ITD under a piecewise Lipschitz smooth assumption. In the deterministic case, we provide a linear rate for AID and an improved linear rate for ITD which closely match the ones for the smooth setting. We further introduce NSID, a new stochastic method to compute the implicit derivative when the contraction map is defined as the composition of an outer map and an inner map which is accessible only through a stochastic unbiased estimator. We establish rates for the convergence of NSID, encompassing the best available rates in the smooth setting. We also present illustrative experiments confirming our analysis.",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2403.11687v3",
+      "summary": "非光滑隐式微分不仅需要合法的求导规则，还需要知道近似求导要付出多少计算。作者研究参数化收缩映射的固定点\n$$w(\\lambda)=\\Phi(w(\\lambda),\\lambda),$$\n在分片光滑框架下，为展开迭代求导和近似隐式求导建立非渐近线性误差界，改进已有的非光滑展开分析，并比较两者在不可微区域附近的误差。\n\n对于映射的一部分只能随机采样的情况，作者提出 NSID，通过小批量估计和随机线性求解近似广义 Jacobian 与向量的乘积，给出与内层求解精度协调的样本复杂度。这里控制的是导数近似误差；论文明确将一般非光滑双层外层优化的收敛留作后续问题，不能把这些误差界当成完整双层算法的收敛定理。",
+      "reason": "这篇将非光滑隐式求导从定性合法性推进到计算误差与采样成本的分析。阅读时可重点比较展开与隐式两条路径如何受不可微区域影响，以及固定点误差、随机估计误差和线性系统误差如何共同进入最终界。",
+      "order": 5,
+      "historical_reading": true
+    }
+  ]
+}
