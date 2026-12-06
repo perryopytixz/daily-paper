@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-07",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "1609.06955",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "不动点加速｜为历史割线方向加入全局收敛保护",
+      "text": "基础分裂迭代在病态问题上可能很慢。作者把历史差分构造的拟牛顿方向与投影保护结合：先保障全局收敛，局部方向足够好时退出保护并超线性收敛；解不必孤立。"
+    },
+    {
+      "arxiv_id": "2302.12022",
+      "types": [
+        "field"
+      ],
+      "label": "随机优化｜用迭代轨迹选步长并检查稳定性",
+      "text": "用已走过的距离和累积梯度决定步长，可以减少学习率搜索。作者也给出原始规则失稳的例子，再通过缩小步长的理论变体控制迭代移动，在随机凸优化中建立高概率保证。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "1609.06955",
+      "version": 3,
+      "title": "SuperMann: a superlinearly convergent algorithm for finding fixed points of nonexpansive operators",
+      "authors": [
+        "Andreas Themelis",
+        "Panagiotis Patrinos"
+      ],
+      "submitted": "2016-09-22",
+      "updated": "2018-03-14",
+      "arxiv_url": "https://arxiv.org/abs/1609.06955v3",
+      "abstract": "Operator splitting techniques have recently gained popularity in convex optimization problems arising in various control fields. Being fixed-point iterations of nonexpansive operators, such methods suffer many well known downsides, which include high sensitivity to ill conditioning and parameter selection, and consequent low accuracy and robustness. As universal solution we propose SuperMann, a Newton-type algorithm for finding fixed points of nonexpansive operators. It generalizes the classical Krasnosel'skii-Mann scheme, enjoys its favorable global convergence properties and requires exactly the same oracle. It is based on a novel separating hyperplane projection tailored for nonexpansive mappings which makes it possible to include steps along any direction. In particular, when the directions satisfy a Dennis-Moré condition we show that SuperMann converges superlinearly under mild assumptions, which, surprisingly, do not entail nonsingularity of the Jacobian at the solution but merely metric subregularity. As a result, SuperMann enhances and robustifies all operator splitting schemes for structured convex optimization, overcoming their well known sensitivity to ill conditioning.",
+      "summary": "近端分裂、Douglas–Rachford 和 ADMM 等方法可以转写为不动点问题 $x=T(x)$，但基础迭代在病态问题上往往很慢。SuperMann 用一个带保护步骤的框架接纳牛顿或拟牛顿方向：候选步取得足够进展时直接接受，否则通过分离超平面投影维持全局收敛。\n\n历史迭代与残差差分可用于构造 Broyden 方向，不必显式计算雅可比矩阵。方向足够准确、残差满足相应局部性质时，保护步骤最终退出，算法获得超线性收敛；这一结果可以容许非孤立解，但并不表示任意历史方向或任意重启方式都有超线性保证。",
+      "reason": "值得阅读的是保护机制如何与历史割线方向配合：全局收敛由投影框架保障，局部加速则另行检查方向质量。这为分析加速为何有效、何时需要回退提供了清楚的分工。",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "historical_reading": true,
+      "order": 1
+    },
+    {
+      "arxiv_id": "2301.07733",
+      "version": 5,
+      "title": "Learning-Rate-Free Learning by D-Adaptation",
+      "authors": [
+        "Aaron Defazio",
+        "Konstantin Mishchenko"
+      ],
+      "submitted": "2023-01-18",
+      "updated": "2023-07-07",
+      "arxiv_url": "https://arxiv.org/abs/2301.07733v5",
+      "abstract": "D-Adaptation is an approach to automatically setting the learning rate which asymptotically achieves the optimal rate of convergence for minimizing convex Lipschitz functions, with no back-tracking or line searches, and no additional function value or gradient evaluations per step. Our approach is the first hyper-parameter free method for this class without additional multiplicative log factors in the convergence rate. We present extensive experiments for SGD and Adam variants of our method, where the method automatically matches hand-tuned learning rates across more than a dozen diverse machine learning problems, including large-scale vision and language problems. An open-source implementation is available.",
+      "summary": "凸非光滑优化的合适步长通常依赖初始点到最优解的距离，而这个距离很难预先知道。D-Adaptation 从迭代中可计算的累积梯度等信息构造距离下界，再用它调整自适应步长，不需要回溯、线搜索或额外的目标函数评估。\n\n对凸 Lipschitz 目标，加权对偶平均版本在渐近意义下达到已知距离时的最优收敛阶，不再多出乘性的对数因子；有限步保证仍受初始距离估计影响。论文还给出 SGD、AdaGrad 和 Adam 的实用变体及训练实验，这些非凸训练结果不能直接套用上述凸优化定理。",
+      "reason": "它把“估计一个足够好的步长”转化为可验证的距离下界构造。结合有限步与渐近分析阅读，可以理解自动调节步长为何能够免去距离先验，以及这种结论的适用边界。",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "historical_reading": true,
+      "order": 2
+    },
+    {
+      "arxiv_id": "2302.12022",
+      "version": 3,
+      "title": "DoG is SGD's Best Friend: A Parameter-Free Dynamic Step Size Schedule",
+      "authors": [
+        "Maor Ivgi",
+        "Oliver Hinder",
+        "Yair Carmon"
+      ],
+      "submitted": "2023-02-08",
+      "updated": "2023-07-16",
+      "arxiv_url": "https://arxiv.org/abs/2302.12022v3",
+      "abstract": "We propose a tuning-free dynamic SGD step size formula, which we call Distance over Gradients (DoG). The DoG step sizes depend on simple empirical quantities (distance from the initial point and norms of gradients) and have no ``learning rate'' parameter. Theoretically, we show that a slight variation of the DoG formula enjoys strong parameter-free convergence guarantees for stochastic convex optimization assuming only \\emph{locally bounded} stochastic gradients. Empirically, we consider a broad range of vision and language transfer learning tasks, and show that DoG's performance is close to that of SGD with tuned learning rate. We also propose a per-layer variant of DoG that generally outperforms tuned SGD, approaching the performance of tuned Adam. A PyTorch implementation is available at this https URL",
+      "summary": "随机梯度法能否仅凭已经走过的轨迹决定步长？DoG 用迭代点离初始点的最大距离和累积梯度范数设置步长，从而去掉需要搜索的基础学习率。视觉与语言迁移学习实验中，它接近调好学习率的 SGD，逐层版本进一步缩小了与 Adam 的差距。\n\n理论分析同时揭示了这条简单规则的风险：未经修正的 DoG 在构造问题上可能越走越远。作者因此提出缩小步长的理论变体 T-DoG，先控制迭代点移动范围，再在随机凸优化中得到高概率收敛保证；其梯度假设允许只在局部有界。实用 DoG 的实验表现与 T-DoG 的理论保证需要分别理解。",
+      "reason": "这项工作把步长自适应与迭代稳定性放在一起分析，并明确给出简单经验规则可能失效的情形。加权遗憾界和局部噪声控制的结合，也提供了不依赖全局梯度界的分析路线。",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "historical_reading": true,
+      "order": 3
+    },
+    {
+      "arxiv_id": "2306.06101",
+      "version": 4,
+      "title": "Prodigy: An Expeditiously Adaptive Parameter-Free Learner",
+      "authors": [
+        "Konstantin Mishchenko",
+        "Aaron Defazio"
+      ],
+      "submitted": "2023-06-09",
+      "updated": "2024-03-19",
+      "arxiv_url": "https://arxiv.org/abs/2306.06101v4",
+      "abstract": "We consider the problem of estimating the learning rate in adaptive methods, such as AdaGrad and Adam. We propose Prodigy, an algorithm that provably estimates the distance to the solution $D$, which is needed to set the learning rate optimally. At its core, Prodigy is a modification of the D-Adaptation method for learning-rate-free learning. It improves upon the convergence rate of D-Adaptation by a factor of $O(\\sqrt{\\log(D/d_0)})$, where $d_0$ is the initial estimate of $D$. We test Prodigy on 12 common logistic-regression benchmark datasets, VGG11 and ResNet-50 training on CIFAR10, ViT training on Imagenet, LSTM training on IWSLT14, DLRM training on Criteo dataset, VarNet on Knee MRI dataset, as well as RoBERTa and GPT transformer training on BookWiki. Our experimental results show that our approach consistently outperforms D-Adaptation and reaches test accuracy values close to that of hand-tuned Adam.",
+      "summary": "自动估计到最优解的距离时，初始估计过小可能拖慢学习率增长。Prodigy 在 D-Adaptation 的距离估计思路上重新安排梯度权重和归一化，让算法更快调整步长尺度。对凸 Lipschitz 优化，其对偶平均版本改善了有限步误差界对初始估计的依赖：原来的对数因子降为平方根对数因子。\n\n论文还分析了一类限制迭代移动增长的算法下界，并给出 Adam 风格实现，在凸分类与多种神经网络训练任务上比较调整速度和最终效果。该下界针对受限算法类，神经网络训练结果则来自实验，不能据此推成一般非凸问题的最优性保证。",
+      "reason": "与 D-Adaptation 对照阅读，可以看出一次归一化设计如何改变有限步保证，而不只是改变实验中的学习率曲线。论文对实用变体与可证明版本的区分也有助于判断“免调参”方法究竟保证了什么。",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "historical_reading": true,
+      "order": 4
+    }
+  ]
+}
