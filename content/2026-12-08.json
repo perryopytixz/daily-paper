@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-08",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.06342",
+      "types": [
+        "field"
+      ],
+      "label": "非凸优化｜初始差距的代价取决于维数",
+      "text": "初始点离最优值很远时，计算代价一定线性增加吗？作者扩大了高维问题的匹配下界范围，即使随机化和并行查询也难以避开；固定维数时却可用函数值搜索，把对初始差距的依赖降为多对数。"
+    },
+    {
+      "arxiv_id": "2612.06647",
+      "types": [
+        "field"
+      ],
+      "label": "正交优化｜秩一扰动就能破坏易解性",
+      "text": "正交矩阵上的二次迹最小化可以排序特征值求解。作者证明，加入秩一线性项就足以使全局求解成为 NP-hard，揭示一些看似温和的附加条件已经越过精确求解的边界。"
+    },
+    {
+      "arxiv_id": "2612.06765",
+      "types": [
+        "field"
+      ],
+      "label": "凸优化｜利用两坐标耦合加快高精度求解",
+      "text": "每个分量只依赖两个坐标时，作者把内点法、谱稀疏化与动态线性代数结合，显著降低有限和优化的计算代价。结果依赖特定障碍函数访问模型，也给出更快的凸广义流算法。"
+    },
+    {
+      "arxiv_id": "2612.06845",
+      "types": [
+        "field"
+      ],
+      "label": "梯度下降｜随机舍入会改变收敛难度",
+      "text": "同一组 Hessian 特征值，在固定点网格上可能对应对数级或指数级的到达最优点时间，差别来自特征方向与网格的关系。论文也说明，目标误差很小与到达离散最优点是两件事。"
+    },
+    {
+      "arxiv_id": "2612.06907",
+      "types": [
+        "field"
+      ],
+      "label": "零阶优化｜用逐点曲率解释维数代价",
+      "text": "标准两点高斯差分能否适应不断旋转的曲率方向？作者用逐点的 Hessian 谱控制替代固定方向包络，建立平稳性和 PL 收敛界；有限差分与观测噪声仍会带来误差。"
+    },
+    {
+      "arxiv_id": "2602.17878",
+      "types": [
+        "group"
+      ],
+      "label": "加速优化｜用下模型统一内外层误差控制",
+      "text": "重启加速与增广拉格朗日方法都需要决定内层何时停止。作者把下模型转化为近端证书，统一分析总计算量；增广拉格朗日方法在按精度选好固定罚参数后，无需平均原始变量也能取得近最优保证。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.06342",
+      "version": 1,
+      "title": "Large Initial Gaps in Weakly Convex Optimization",
+      "authors": [
+        "Kang Liu",
+        "Quanen Wu"
+      ],
+      "submitted": "2026-11-13",
+      "updated": "2026-11-13",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.06342v1",
+      "abstract": "We study how the initial objective gap affects the query complexity of finding approximate stationary points of nonsmooth weakly convex functions. The gap is the difference between the initial function value and the global infimum, and stationarity is measured by the gradient of the Moreau envelope. Over an explicit range of initial gaps, we establish a high-dimensional round lower bound matching the standard subgradient upper bound. At fixed regularity parameters and target accuracy, this bound grows linearly with the gap, even for randomized algorithms making multiple simultaneous queries per round. In fixed dimensions, we construct a deterministic algorithm using only function values whose query complexity depends polylogarithmically on the gap. These results clarify the role of dimension in determining whether linear dependence on the initial objective gap is unavoidable.",
+      "summary": "弱凸非光滑优化中，初始目标值离最优值越远，寻找近似平稳点是否必然越慢？作者扩大了已知复杂度下界适用的初始差距范围：在足够高维的问题上，即使允许随机化和每轮多点并行查询，所需轮数仍可随初始差距线性增长。\n\n维数固定时，结论却发生变化。论文构造了只查询函数值的空间搜索方法，使复杂度对初始差距仅呈多对数依赖。两类结果使用 Moreau 包络的梯度衡量平稳性，展示了维数如何改变大初始差距的计算代价。",
+      "reason": "把“初始差距带来线性代价”的常见复杂度表述拆成高维下界与固定维数算法两种情形，值得结合阅读其困难实例和空间搜索证书。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.06647",
+      "version": 1,
+      "title": "A rank-one linear term makes orthogonal trace minimization NP-hard",
+      "authors": [
+        "Yilin Chen",
+        "Yong Xia"
+      ],
+      "submitted": "2026-12-03",
+      "updated": "2026-12-03",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.06647v1",
+      "abstract": "Minimizing \\(\\operatorname{tr}(AXBX^\\top)\\) over the orthogonal group admits a closed-form solution for symmetric \\(A\\) and \\(B\\). We prove that adding a rank-one linear term makes the problem NP-hard, even when \\(A\\) and \\(B\\) are rational diagonal matrices with simple spectra. It follows that orthogonal trace minimization with the single constraint \\(X_{11}=1\\) is NP-hard, as is the orthogonal relaxation of the quadratic assignment problem that retains the row-sum equations.",
+      "summary": "正交矩阵上的二次迹最小化原本可以通过特征值排序求解。论文证明，加入一个秩一线性项，就足以使全局求解变成 NP-hard；即便二次项的两个矩阵都是具有互异特征值的有理对角矩阵，这一结论仍成立。\n\n作者通过困难问题归约刻画这一变化，并将结果用于解释：保留行和约束的二次指派正交松弛，以及只固定一个矩阵元素的相关问题，也不再拥有原来的易解性质。",
+      "reason": "给出了隐含凸性失效的一个很小结构扰动。它有助于判断哪些正交松弛确实可以精确求解，哪些额外条件已经改变了问题的计算难度。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.06765",
+      "version": 1,
+      "title": "Two-Sparse Finite-Sum Optimization",
+      "authors": [
+        "Shunhua Jiang",
+        "Lawrence Li",
+        "Aaron Sidford",
+        "Chenyi Zhang"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.06765v1",
+      "abstract": "We consider $2$-sparse, convex finite sum optimization problems, $\\min_{y \\in \\mathbb{R}^d} \\sum_{i \\in [n]} f_i(y)$, where $f_i$ is convex and depends only on at most $2$ coordinates of $y$. Our main result is a randomized $\\widetilde{O}((d \\sqrt{n} + n) \\log(\\frac{1}{\\delta}))$ time algorithm that solves this problem to $\\delta$-accuracy given suitable access to the $f_i$. As an application, we obtain a randomized $\\widetilde{O}((|V| \\sqrt{|E|} + |E|) \\log(\\frac{W}{\\delta}))$ time algorithm for $\\delta$-approximate convex generalized flow, where $W$ is a problem complexity parameter. This improves upon the previous fastest $\\widetilde{O}(|E|^2 \\log(\\frac{W}{\\delta}))$ time algorithm. More broadly, our algorithm implies nearly linear time algorithms for a range of problems with dense graphical structure. To obtain these results we provide a robust interior point method which we implement using dynamic data structures leveraging the graphical structure of Schur complements of Hessians as well as a sparsification procedure for two-sparse matrices that we develop.",
+      "summary": "有限和凸优化中，如果每个分量最多只依赖两个坐标，能否利用这种局部耦合显著加快求解？作者把内点法与二稀疏矩阵的谱稀疏化、动态线性代数结构结合，给出比一般低秩有限和方法更快的高精度算法，在分量数足够多时达到近线性时间。\n\n这里的计算模型要求能直接访问分量函数有界上图的自协调障碍及其导数，并非任意函数值黑箱。论文还将结果转化为凸广义流算法，说明这一稀疏结构如何同时影响连续优化和网络流的求解代价。",
+      "reason": "值得关注的是把局部两坐标依赖转化为可维护的线性系统结构，而不只是减少每次梯度计算的成本。阅读时可重点看其障碍访问模型和结构化 Schur 补的实现。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.06845",
+      "version": 1,
+      "title": "On Gradient Descent with Stochastic Rounding on Fixed-Point Grids for Quadratic Objectives",
+      "authors": [
+        "Namjun Kim",
+        "Sejun Park"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.06845v1",
+      "abstract": "We study gradient descent on quadratic objectives whose iterates are constrained to a fixed-point grid with spacing $\\Delta$ via stochastic rounding, by analyzing the hitting time to reach a grid minimizer, i.e., a minimizer over the grid, and the optimization error. We first consider objectives whose minimizer lies on the grid and show that unlike gradient descent over the reals, the hitting time is not determined by the spectrum of the Hessian. Specifically, for a Hessian with a fixed spectrum and a random eigenbasis, the hitting time is $e^{\\Omega(d)}$ in the dimension $d$ with high probability, and the Hamming distance to the grid minimizer and the optimization error remain of order $d$ and $\\Delta^2d$, respectively, e.g., for Gaussian least squares with $n=\\Theta(d)$ samples. In contrast, a diagonal Hessian with the same spectrum gives an $O(\\log d)$ hitting time, which we generalize to a sufficient condition satisfied by diagonally dominant Hessians and by Gaussian least squares with $n=\\Omega(d^2/\\log\\log d)$. This logarithmic upper bound matches an $\\Omega(\\log d)$ lower bound that holds for all Hessians with a unique grid minimizer when the initial Hamming distance is $\\Omega(d)$. However, a large Hamming distance does not always imply a large optimization error: for a class of rank-deficient Hessians, e.g., Gaussian least squares with $n=o(d)$, the optimization error drops to $O(\\Delta^2n)$ within $O(\\log (d/n))$ iterations while the Hamming distance remains of order $d$ for a number of iterations polynomial in $d/n$. Finally, if the minimizer of the objective lies off the grid, the exponential lower bound can persist, whereas the location of the minimizer alone can change the hitting time from logarithmic to exponential.",
+      "summary": "随机舍入常被视作梯度下降中的小扰动，论文则直接分析固定点网格上的迭代需要多久才能到达网格最优点。即使二次目标的 Hessian 特征值完全相同，仅改变特征向量相对于网格的方向，到达时间也可能从对数级变成维数的指数级；最优点在网格上的位置同样会改变难度。\n\n作者进一步区分到达最优点、坐标不匹配数量与目标误差。在秩亏问题中，目标误差可能很快减小，迭代却仍长期远离某个指定解。主要理论针对固定点网格上的二次目标，浮点计算和其他损失的现象另由实验考察。",
+      "reason": "这些上下界说明，实数算法中由条件数概括的收敛认识不能直接搬到有限精度迭代；也提醒我们区分“目标值已经足够好”和“已经到达离散最优点”。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.06907",
+      "version": 1,
+      "title": "Revisiting the Dimension Dependence of Zeroth-Order Optimization under Hessian Trace-Norm Conditions",
+      "authors": [
+        "Shunta Akiyama"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.06907v1",
+      "abstract": "Zeroth-order (ZO) optimization is broadly applied to high-dimensional problems where gradients are unavailable or costly, yet classical theory predicts rates that scale with the ambient dimension. Recent work replaces the dimension with a spectral quantity of the Hessian but assumes a fixed Hessian or a curvature envelope on a neighborhood or on the whole space. We show that, for the standard two-point Gaussian estimator, a pointwise Hessian trace-norm condition suffices: the sum of the absolute Hessian eigenvalues is bounded by a constant $H$ at every point. Under this condition, we prove convergence to first-order stationary points at rate $\\mathcal{O}(H/T)$ for general non-convex objectives and, under the Polyak--Łojasiewicz (PL) condition with constant $\\mu$, linear convergence with contraction factor $1-\\Theta(\\mu/H)$. Both guarantees hold up to explicit error terms for finite-difference bias and oracle noise. A ``Twisted Valley'' function whose principal curvature direction tilts toward each of $d-2$ coordinate axes in turn satisfies the condition with constants independent of the dimension, whereas the envelope analyses of prior work pay a factor of the dimension on it, in the trace of the envelope or in the step size. On the Twisted Valley, the Gaussian estimator reduces the optimality gap at similar rates across dimensions. In forward-only adaptation of a CNN and a Vision Transformer, its training loss after $4000$ queries varies little with the trainable dimension.",
+      "summary": "零阶优化的经典分析常显式依赖参数维数，低秩曲率分析又往往要求一个能覆盖整条轨迹的统一曲率上界。本文重新分析标准两点高斯差分方法，只要求每一点 Hessian 特征值绝对值之和有统一上界，允许主要曲率方向随位置旋转。\n\n作者据此建立非凸平稳性保证，并在满足 PL 条件时得到目标误差的线性收缩界，同时显式保留有限差分偏差和函数值噪声带来的误差项。构造的旋转谷地例子说明，逐点曲率控制可以比固定方向包络更精确地反映问题难度。",
+      "reason": "算法本身仍是标准高斯两点估计，改进来自对随机方向与沿途曲率相关性的处理。它提供了检验“环境维数是否真是瓶颈”的分析工具，噪声误差则需要单独核算。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2602.17878",
+      "version": 2,
+      "title": "Improved Analysis of Restarted Accelerated Gradient and Augmented Lagrangian Methods via Inexact Proximal Point Frameworks",
+      "authors": [
+        "Matthew X. Burns",
+        "Jiaming Liang"
+      ],
+      "submitted": "2026-02-19",
+      "updated": "2026-12-04",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2602.17878v2",
+      "abstract": "This paper studies two classes of multi-loop algorithms for convex composite optimization. For unconstrained problems, we develop a restarted accelerated composite gradient method that attains the optimal first-order complexity in both the convex and strongly convex settings. For linearly constrained problems, we introduce inexact augmented Lagrangian methods, including a basic method and an outer-accelerated variant, and establish near-optimal first-order complexity for both methods. Our analysis follows a unified strategy through the (accelerated) hybrid proximal extragradient framework by connecting inner solver inexactness, expressed as lower model guarantees, to outer loop convergence.",
+      "summary": "重启加速法和非精确增广拉格朗日法都包含内外两层迭代，关键在于内层算到什么程度，才能保证外层继续有效推进。作者用内层算法产生的下模型建立非精确近端证书，将两类方法放入统一的近端外梯度分析框架。\n\n这一联系既支持更灵活的加速重启安排，也使传统双层增广拉格朗日法在一次运行中使用固定罚参数、无需平均原始变量输出，仍获得近最优的一阶总复杂度。这里的固定罚参数可以按目标精度选择，并不表示任意固定值都具有相同保证。",
+      "reason": "下模型把已积累的优化信息转化为内层停止证书，是理解重启、误差控制和外层加速如何配合的具体工具；其价值也在于统一核算全部内层工作量。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.07429",
+      "version": 1,
+      "title": "Hessian-Dependent Sample Complexity in Zeroth-Order Stochastic Optimization: Suboptimality of Convex-Support Sampling and Optimal Sample Complexity",
+      "authors": [
+        "Mengtian Hong",
+        "Jason D. Lee",
+        "Qian Yu"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.07429v1",
+      "abstract": "Zeroth-order stochastic optimization is a fundamental formulation that arises in real-world design problems where gradients are inaccessible. A central challenge in this pursuit is to design gradient estimators and optimization algorithms under noisy, function-only feedback that exploit local Hessian geometry to achieve optimal sample efficiency. We introduce the Spectrally Grouped Estimator (SGE), a novel gradient estimator that samples over a non-convex union of sphere sections, and utilize it to build an algorithm that achieves order-wise improved Hessian-dependent simple regrets over second-order smooth, strongly convex functions compared to conventional convex-sets sampling baseline methods. We complement these results with the first tight analyses of the baseline schemes, revealing a shared performance bottleneck and thus emphasizing the necessity of non-convex sampling for optimality. We further establish matching converse bounds that tightly characterize the optimal sample complexities within general subclasses of functions sharing the same Hessian at the global minimum, thereby proving the universal optimality of SGE with respect to the Hessian-dependent rates. This fully resolves an open conjecture from the preliminary version of this work.",
+      "summary": "带噪函数值反馈下，最优点附近的不同曲率方向应当怎样分配采样？论文针对光滑强凸目标，将 Hessian 的谱划分为若干组，在多个球面截面的并集上采样，避免单一凸采样体受最小曲率方向牵制。\n\n作者给出达到相应曲率依赖误差阶的算法，并为最优点处 Hessian 固定的一类函数建立匹配下界。该最优性是渐近的函数子类极小极大结论；算法不预先知道 Hessian，结论也没有否定所有混合或轮换多个凸采样体的策略。",
+      "reason": "通过“谱分组后分别估计”连接采样几何与优化误差，揭示单一椭球并不总能充分利用曲率信息。值得对照其估计器风险界与匹配下界阅读。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2612.07630",
+      "version": 1,
+      "title": "Minimal Sharpness of Linear Networks",
+      "authors": [
+        "Yinghao Fang",
+        "Vince D Calhoun",
+        "Yuda Bi"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.07630v1",
+      "abstract": "A minimum is linearly stable for gradient descent with step size $\\eta$ only if its sharpness, the largest Hessian eigenvalue, is at most $2/\\eta$. For linear networks with input covariance $\\Sigma_x\\succ0$, least-squares solution $M_\\star\\ne0$ and hidden widths at least its rank, we prove at every depth $L$ the conjecture of Mulayoff and Michaeli (2020) that the least sharpness $S_{\\min}$ over the global minima equals their lower bound: $S_{\\min}=2L\\max_{\\|x\\|=1}\\|\\Sigma_x^{1/2}x\\|^{2/L}\\|M_\\star\\Sigma_x^{1/2}x\\|^{2(L-1)/L}$, attained at an explicit global minimum. Moreover, $2/S_{\\min}$ is the supremum of the step sizes at which gradient descent converges to a global minimum from a positive-measure set of initializations. Every flattest minimum amplifies the input $\\Sigma_x^{1/2}x$ of a maximizing $x$ equally in each layer, and unequal layer gains make a global minimum strictly sharper than the flattest ones. Gradient flow preserves the balance of the layers, and the balanced minima share one sharpness $S_{\\mathrm{bal}}$, which we compute. Over input covariances of condition number $\\kappa$ and all targets, the largest ratio $S_{\\mathrm{bal}}/S_{\\min}$ is explicit: $\\sqrt\\kappa$ for two layers, increasing with depth to $(\\kappa-1)/\\ln\\kappa$. For step sizes between $2/S_{\\mathrm{bal}}$ and $2/S_{\\min}$, gradient descent almost never converges to a global minimum near the balanced ones. We also describe all flattest minima for two layers and for one output.",
+      "summary": "深线性网络的全局最小点并不具有相同的 Hessian 最大特征值，也就不具有相同的梯度下降稳定步长。论文确定任意深度下最小可能的尖锐度，构造达到该值的参数分解，并把它与能够吸引正测度初始化集合的步长上限联系起来。\n\n作者还区分“层间平衡”和“最平坦”：输入协方差各向异性时，两者一般并不等价，较大步长可能使迭代避开平衡解附近的全局最小点。这些结构和步长结论针对深线性最小二乘模型，不直接推广为非线性网络的训练保证。",
+      "reason": "给出了分析大步长选择偏好的可计算模型，尤其说明为什么不能把层间平衡直接当成平坦性的替代指标。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2604.19381",
+      "version": 2,
+      "title": "Sharp recovery and landscape guarantees for the nonconvex matrix LASSO",
+      "authors": [
+        "Andrew D. McRae",
+        "Richard Y. Zhang"
+      ],
+      "submitted": "2026-04-21",
+      "updated": "2026-12-03",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2604.19381v2",
+      "abstract": "Low-rank matrix recovery can be solved to statistical optimality by convex matrix optimization under the classical assumption of restricted isometry property (RIP). However, for large problems, the convex formulation is commonly replaced by a smooth rank-constrained factored nonconvex problem for which algorithmic theory typically only guarantees convergence to second-order critical points. In this paper, we develop a sharp and statistically optimal theory for second-order critical points of the factored nonconvex matrix LASSO (nuclear-norm--regularized least-squares estimator) under RIP with particular emphasis on the overparametrized regime where the search rank $r$ exceeds the ground-truth rank $r_*$. Our recovery error bounds reveal the precise role of nuclear norm regularization, interpolating between the classical convex rate and known rates for the unregularized nonconvex problem. Complementing this positive result, we give examples showing that, contrary to popular belief, rank overparametrization does not always improve the optimization landscape even under RIP. This negative result raises questions about the fundamental statistical recovery capability of rank-constrained nonconvex approaches in comparison to convex approaches which have worse computational scaling. All of our results generalize to arbitrary convex functions with nuclear-norm regularization under restricted strong convexity and smoothness. In particular, we give sharp conditions under which second-order critical points of the nonconvex problem either (1) approximately recover low-rank approximate minima of the convex problem or (2) exactly recover a low-rank global optimum if one exists.",
+      "summary": "低秩矩阵恢复常把核范数正则化的凸问题改写成矩阵因子的非凸问题，但算法找到二阶临界点后，恢复误差究竟能有多好？本文在低秩近等距等结构条件下，给出同时刻画正则化强度、搜索秩和真实秩的误差界，并说明何时可达到凸矩阵 LASSO 的统计误差水平。\n\n反例表明，增加因子秩并不总会改善优化景观。论文也区分近似恢复与精确全局最优：一般误差界不自动证明全局最优，而当对应凸问题确有合适的低秩解时，另有精确恢复结论。",
+      "reason": "把过参数化的好处、噪声敏感性和正则化作用放在同一框架内比较，既有正面保证也有尖锐反例，可用于检查低秩非凸替代的适用边界。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.07654",
+      "version": 1,
+      "title": "A Certified Lazy Dynamic Programming Method for Discrete Adapted Optimal Transport and Barycenters on Scenario Trees",
+      "authors": [
+        "Di Hou",
+        "Kim-Chuan Toh"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.07654v1",
+      "abstract": "The adapted Wasserstein distance between two scenario trees is a large linear program whose dynamic programming principle decomposes it into small optimal transport (OT) problems, one for each pair of nodes at the same stage. Since the sizes of scenario trees grow exponentially with the number of stages, so does the number of node pairs, and existing methods based on this principle solve OT problems at all of them. We propose Lazy-DPP, a certified lazy dynamic programming method that solves OT problems only at the node pairs used by the current optimal transition plans and uses lower bounds elsewhere. We prove that Lazy-DPP returns the optimal value and an optimal solution for any valid lower bounds. When the lower bounds are sufficiently accurate, it solves OT problems only at the node pairs with positive mass in an optimal solution, at most twice at each. We design an OT solver that combines closed-form solutions, Bregman ADMM and the transportation simplex method, and extend Lazy-DPP to adapted Wasserstein barycenters. In our experiments, Lazy-DPP is more than 9000 times faster than existing methods on some instances and up to 184 times faster than the full recursion with the same solver when the latter finishes and over 460 times when it exceeds the time limit. On trees built from 3x10^6 paths, it solves OT problems with at least two rows and two columns at about 5.9x10^3 distinct node pairs instead of 7.1x10^9, and computes barycenters with about 1.1x10^9 leaves of four trees within three minutes.",
+      "summary": "场景树上的适应性最优传输可以分解成许多小传输问题，但完整动态规划会遍历海量节点对。作者利用当前传输方案通常只有少量正质量位置这一结构：只递归计算真正被使用的子问题，其余位置保留有效下界，并用上下界相合来认证当前方案最优。\n\n所提惰性动态规划不改变原始线性规划的最优值。下界足够精确时，还能将计算限制在一个最优方案的正质量节点对上；在实验场景树中减少了大量子问题，并扩展到适应性 Wasserstein 重心计算。最好情况下的访问数量保证依赖下界精度，实际加速幅度来自具体实验。",
+      "reason": "展示了如何用便宜下界代替大部分精确子问题，再通过证书保留全局最优性。这种按需计算思路比直接给全部子问题换更快求解器更值得研究。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.06654",
+      "version": 1,
+      "title": "A line-search-free adaptive primal-dual algorithm with two decoupled multipliers for structured nonbilinear saddle-point problems",
+      "authors": [
+        "Xiaokai Chang",
+        "Jidong Deng",
+        "Junfeng Yang"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.06654v1",
+      "abstract": "This paper studies a class of non-bilinear saddle-point problems and presents a novel adaptive variant of the primal-dual method with two-multiplier decoupling scheme. The averaging step and the two-multiplier structure allow the algorithm to exploit the latest available primal and dual information and to obtain an explicit step-size rule with a safeguard upper bound, so that the step sizes are computed from quantities already available at the current iterate, without line search or a priori knowledge of the local Lipschitz constants. We establish global convergence of the iterates and an ergodic O(1/N) convergence rate, measured by the residual associated with the weighted average of objective function values and the norm of the weighted average of the constraint residual vectors. Moreover, we derive a corrected ergodic O(1/N) convergence rate measured by the absolute objective error and equality residual. For the linear case, we further develop a step-size rule that removes the safeguard upper bound of step sizes. Under metric subregularity of the KKT residual, non-ergodic linear convergence results are established. Numerical experiments on LASSO, random quadratically constrained quadratic programs, and kernel matrix learning instances demonstrate the practical effectiveness of the proposed methods.",
+      "summary": "非双线性原始—对偶方法中，使用最新变量信息与自动选步长往往相互牵制，导致额外线搜索。论文通过分离乘子的两个作用，构造利用已有迭代信息的显式步长规则，在所研究的凸结构下不需要预知局部光滑常数。\n\n作者证明迭代全局收敛，并给出遍历误差保证；修正后的平均输出还同时控制绝对目标误差和等式约束残差。非线性情形仍保留步长保护上限，线性特例可移除这一上限，额外误差界条件下另有线性收敛结果。",
+      "reason": "值得借鉴的是把步长计算与梯度使用的乘子解耦，使历史局部变化信息能够直接服务于自适应更新，并清楚区分平均残差和实际目标误差证书。",
+      "order": 11
+    }
+  ]
+}
