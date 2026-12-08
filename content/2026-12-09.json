@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-09",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.09460",
+      "label": "异步优化｜刻画固定延迟的最优轮次代价",
+      "text": "信息要延迟返回时，提前查询能否消除等待损失？论文允许广泛的自适应策略，证明固定延迟仍在线性尺度上进入最坏误差，并给出匹配算法。结果同时覆盖间隙与法锥残差。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.10227",
+      "label": "动量法｜在高阶光滑条件下证明重球加速",
+      "text": "重球法走出二次函数后仍可能加速。作者用保守系统的修正能量控制整段迭代，在额外高阶光滑条件下证明加速；参数还依赖导数界与初始误差上界。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.09654",
+      "label": "坐标下降｜闭合随机排列的复杂度缺口",
+      "text": "每轮随机排列坐标，理论上能否赶上有放回抽样？论文对光滑强凸目标给出匹配上下界，用 Moreau 包络分析整轮进展，去掉先前上界额外的维数因子。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.10111",
+      "label": "随机凸优化｜分离高曲率与采样代价",
+      "text": "仅知道到解的距离，初始目标误差仍可能很大。论文先离开大梯度区域，再切换到加速法；在次高斯噪声下给出没有多余对数因子的匹配复杂度。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.10225",
+      "label": "加速优化｜目标趋优仍可能逃向无穷",
+      "text": "作者构造二维凸函数，使低阻尼的 Nesterov 连续流目标值趋于最优，轨迹却逃向无穷，补齐点收敛问题的剩余区间。结论不直接推广到离散算法。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.08428",
+      "label": "信赖域法｜量化两类自适应机制的代价",
+      "text": "只根据下降比值调半径，或限制成功步后的半径变化，都会带来可量化的最坏代价。上下界区分了两类障碍，也指出应重新考虑哪些更新机制。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.08427",
+      "label": "束方法｜把双切面子问题化为一维求根",
+      "text": "保留过去切面后，子问题可能成为计算瓶颈。论文把结构投影与双切面近端子问题统一化为单变量求根，并给出可行性判断和初始区间的构造。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.10930",
+      "label": "惯性优化｜同时保证强收敛与最小范数选解",
+      "text": "加入逐渐消失的正则项后，惯性轨迹及相应近端梯度迭代可在所列参数范围内收敛到最小范数解，同时保留快速目标下降，并去掉此前的附加球条件。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.09460",
+      "version": 1,
+      "title": "Minimax Round Complexity of Delayed First-Order Methods for Monotone Variational Inequalities",
+      "authors": [
+        "Yair Censor",
+        "Yekini Shehu"
+      ],
+      "submitted": "2026-12-06",
+      "updated": "2026-12-06",
+      "directions": [
+        "asynchronous-distributed",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.09460v1",
+      "abstract": "We determine the optimal asymptotic minimax round rates of smooth monotone variational inequalities when every first-order response is delayed by a fixed number \\(\\tau\\) of rounds. The algorithm class allows arbitrary randomized adaptive transcript computation, at most one real query per round, idling, blind queries, and queries outside the feasible set. On a closed convex domain of Euclidean diameter \\(D\\), with an \\(L\\)-Lipschitz monotone operator, we prove that every \\(N\\)-round method satisfies \\[ \\mathbb E[\\operatorname{res}_C(\\widehat x)]\\ge \\frac{\\tau LD}{64(N+2\\tau)},\\qquad \\mathbb E[\\operatorname{gap}_C(\\widehat x)]\\ge \\frac{\\tau LD^2}{4096(N+2\\tau)} \\] on an algorithm-independent high-dimensional distribution of instances. Spaced extragradient and composite-FEG give order-matching upper bounds, with exact finite-horizon query accounting. Hence the optimal asymptotic rates are \\(\\Theta(\\tau LD^2/N)\\) for the Minty gap and \\(\\Theta(\\tau LD/N)\\) for the normal-cone residual as \\(N/\\tau\\to\\infty\\). A \\(\\tau\\)-lane round-robin method attains the same explicit bounds without idling. The lower bound combines exactly flat gated operators with a new response-time depth coupling: a depth cap is governed by earliest possible response arrivals rather than by the number of issued queries. The argument requires no span, coordinate, or zero-respecting restriction. As implementation verification, round-by-round simulations on affine skew and nonlinear gated instances check the causal schedule accounting and illustrate the predicted inverse-iteration scaling on the tested runs; they are not used as independent evidence for the minimax lower bound.",
+      "summary": "一阶信息必须等待固定轮数才能返回时，求解单调变分不等式究竟要多付出多少通信或等待轮次？作者在每轮至多一次查询的模型中，允许随机化、提前发起查询和任意利用已收到的信息，证明延迟会在线性尺度上进入最坏情形误差。间隔执行外梯度法，以及多条独立计算链轮流查询，都能达到同阶上界。\n\n下界同时覆盖间隙函数和法锥残差，但针对共同固定延迟和随预算增大的高维问题；它不直接等同于任意异步网络的性能定律。",
+      "reason": "下界按信息最早何时到达来控制可获知的深度，可用于区分异步算法自身的稳定性限制与信息等待造成的根本瓶颈。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.10227",
+      "version": 1,
+      "title": "Heavy-ball acceleration beyond quadratics via Verlet energies",
+      "authors": [
+        "Antonio Orvieto"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10227v1",
+      "abstract": "In 1964, Polyak showed that adding momentum to gradient descent can speed up convergence near the minimum of a strongly convex function with continuous second derivatives. On strongly convex quadratics, heavy-ball achieves this asymptotic rate from any initialization, with the same square-root dependence on the Hessian condition number $\\kappa$ as Nesterov's method. For decades, researchers asked whether heavy-ball could match Nesterov's iteration complexity beyond quadratics. In 2025, Goujaud, Taylor, and Dieuleveut ruled out an accelerated worst-case asymptotic rate on smooth strongly convex functions for any fixed momentum and learning rate tuned to the curvature bounds. What rates are possible if tuning also uses bounds on higher derivatives and the initial error in function value? Viewing momentum as a damped mechanical system, we write one heavy-ball iteration as a symplectic Störmer--Verlet step between two damping updates. To extend local energy estimates to the full trajectory, we revisit modified Hamiltonians for Störmer--Verlet. We quantify the radius of these estimates and control their constants uniformly over the iterates, independently of $\\kappa$. This gives a Lyapunov function and one fixed step size. When the Hessian is Lipschitz, heavy-ball started with zero momentum halves the initial error in function value within $O(\\kappa^{3/4})$ iterations. Uniform factorial bounds on higher derivatives improve the rate to $O(\\sqrt\\kappa(1+\\log\\kappa))$, with explicit parameters and constants. We hold the smoothness constant, derivative bounds, and initial error bound fixed as $\\kappa$ grows. To the best of our knowledge, these are the first accelerated iteration bounds for heavy-ball under the stated higher-order regularity that hold uniformly from every start in a ball of any prescribed, $\\kappa$-independent radius around the minimizer.",
+      "summary": "重球法在一般光滑强凸函数上没有统一的加速保证，但额外的高阶光滑性是否能改变这一结论？作者把一次动量更新拆成保守系统的 Verlet 步与阻尼步骤，构造沿整条离散轨迹有效的修正能量。Hessian 满足 Lipschitz 条件时得到优于普通梯度法的条件数依赖；导数满足统一解析性界时，进一步接近 Nesterov 加速的尺度。\n\n这些保证允许利用高阶导数界和初始目标误差上界调参，并从零初始动量出发；它们并未推翻仅按一阶光滑和强凸常数调参时的反例。",
+      "reason": "值得读修正能量怎样从二次函数推广到非二次函数，以及如何把局部能量估计控制到整段离散迭代。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.09654",
+      "version": 1,
+      "title": "Tight Complexity of Randomly Permuted Coordinate Descent",
+      "authors": [
+        "Xiao Li",
+        "Ruoyu Sun"
+      ],
+      "submitted": "2026-12-06",
+      "updated": "2026-12-06",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.09654v1",
+      "abstract": "Coordinate descent (CD) is a widely used method for large-scale optimization, which encompasses cyclic CD (CCD), with-replacement randomized CD (RCD), and randomly permuted CD (RPCD) as important variants. CCD can be at least $O\\!\\left(n^2\\right)$ times slower than RCD for minimizing smooth strongly convex functions [29], where $n$ is the problem dimension. Sun, Luo, and Ye [30] later derived an upper complexity bound for RPCD still containing an extra factor of $n$ relative to RCD and conjectured that RPCD may be as fast as RCD in terms of iteration complexity. In this paper, we close this gap by establishing that for general smooth strongly convex functions, the iteration complexity of RPCD is $\\Theta\\!\\left(\\kappa_{\\mathrm{CD}}\\log(1/\\varepsilon)\\right)$. Here, $\\kappa_{\\mathrm{CD}}$ represents a certain coordinate-descent condition number that was commonly used to describe the convergence speed of RCD, and $\\varepsilon$ is the target accuracy. This complexity matches that of RCD, therefore implying that using random permutation of RPCD closes the (at least) $O\\!\\left(n^2\\right)$-gap of CCD with RCD. Our key technical ingredient is a Moreau envelope analysis framework, which may be of independent interest.",
+      "summary": "坐标下降每轮重新随机排列坐标，是否能在最坏情形中赶上有放回的随机抽样？作者针对光滑强凸目标，证明随机排列更新在相同坐标尺度和整轮计数下具有匹配的复杂度上下界，消除了先前上界额外的维数因子。分析先用 Moreau 包络衡量一次随机扫描的平均进展，再转化为强凸情形的目标误差收缩。",
+      "reason": "把整轮无放回更新作为整体分析，解释了随机排列为何能避开固定循环顺序的最坏情况；包络工具也比逐坐标累加更值得借鉴。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.10111",
+      "version": 1,
+      "title": "Descending Everest, Part IV: Oracle Complexity of Convex Stochastic Optimization under $(L_0,L_1)$-Smoothness",
+      "authors": [
+        "Mikhail Rudomanov",
+        "Ivan Fomin",
+        "Alexander V. Gasnikov",
+        "Fedor S. Stonyakin"
+      ],
+      "submitted": "2026-12-06",
+      "updated": "2026-12-06",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10111v1",
+      "abstract": "We study the minimization of a convex $(L_0,L_1)$-smooth function on $\\mathbb{R}^d$ using unbiased stochastic gradients, each computed from a fresh independent sample. We assume only an upper bound $R$ on the distance from the starting point to a minimizer, so the initial optimality gap can be exponentially large in $L_1R$. The goal is to find a point with optimality gap at most $\\varepsilon$ with probability at least $1-\\delta$. We show that if the norm of the stochastic gradient error has a sub-Gaussian tail with parameter $\\sigma$, the optimal number of oracle calls, up to absolute constants, is $\\sqrt{\\frac{L_0R^2}{\\varepsilon}}+L_1R+\\frac{\\sigma^2R^2}{\\varepsilon^2}\\log\\frac1\\delta$ with no extra logarithmic factors. A two-stage method attains the upper bound. It takes constant-length steps along the normalized stochastic gradient and then switches to an accelerated stochastic similar triangles method. The lower bound holds for arbitrary randomized methods. The geometric terms carry over from Part I of the series, and a one-dimensional family of problems yields the statistical term. For noise with a finite central moment of order $p\\in(1,2]$, when the failure probability is not too small, the statistical term becomes $(\\sigma_pR/\\varepsilon)^{p/(p-1)}\\log(1/\\delta)$. For noise with a symmetric density whose expectation may be undefined, we obtain an upper bound of the same form by taking the coordinatewise median of several oracle responses.",
+      "summary": "凸目标的曲率随梯度增大时，仅知道初始点到解的距离，也可能面对极大的初始目标误差。作者先沿归一化随机梯度离开大梯度区域，再切换到加速方法，使穿越高曲率区域的代价与随机噪声带来的采样代价相加。对于独立无偏、误差尾部为次高斯的梯度预言机，论文给出匹配的高概率复杂度上下界，且没有多余的对数因子。重尾噪声的推广另有相应矩条件和置信范围。",
+      "reason": "结果区分了几何难度与统计难度，尤其说明大初始误差无需再乘到噪声项上；可结合文中两阶段构造和随机化下界阅读。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.10225",
+      "version": 1,
+      "title": "The Sharp Damping Threshold for Point Convergence of Nesterov Flow",
+      "authors": [
+        "Peyman Morteza"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10225v1",
+      "abstract": "Point convergence of the Nesterov flow for $\\alpha>3$ was previously established in \\cite{Attouch2018}. The critical case $\\alpha=3$ was recently settled in \\cite{JangRyu2026}. For every $0<\\alpha<3$, we construct a continuously differentiable, globally Lipschitz convex objective with a nonempty set of minimizers for which the Nesterov trajectory escapes to infinity while its objective value converges to the minimum. This resolves the remaining open regime $1\\leq\\alpha<3$ of this longstanding question.",
+      "summary": "Nesterov 连续流的目标值趋于最优，并不保证轨迹收敛到某个解。对阻尼系数低于临界值的情形，作者构造二维、连续可微且全局 Lipschitz 的凸函数，使轨迹沿无界最优解集的方向逃向无穷，同时目标值仍趋于最小值。该反例补齐了点收敛问题中尚未解决的阻尼区间。\n\n这里的 Lipschitz 性首先指函数本身；更强的光滑梯度性质只在文中覆盖的部分阻尼区间成立。结论讨论连续时间轨迹，不能直接当作离散加速法的发散定理。",
+      "reason": "反例把目标值收敛、轨迹有界和点收敛清楚分开，也提示能量分析中哪些信息仍不足以控制迭代位置。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.08428",
+      "version": 1,
+      "title": "The Price of Adaptivity for Trust Region Methods in Nonconvex Optimization",
+      "authors": [
+        "Yuntian Jiang",
+        "Naoki Marumo",
+        "Bo Jiang",
+        "Akiko Takeda"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.08428v1",
+      "abstract": "For finding stationary points of nonconvex functions with Lipschitz-continuous Hessians, a fixed-radius trust-region (TR) method attains the optimal worst-case complexity when its radius is chosen using the Hessian Lipschitz constant and the target tolerance. In contrast, conventional TR methods adjust their radii based on the ratio of actual to predicted reduction, without requiring these parameters. We investigate whether such conventional adaptive radius-update mechanisms can retain the optimal complexity. To identify which features may incur additional price of adaptivity, we consider two broad classes of TR methods that generalize conventional radius-update rules in complementary ways. The first retains the usual requirement on radius updates after highly successful steps, while the second restricts radius updates to depend only on the history of actual-to-predicted reduction ratios. We establish matching upper and lower bounds on the price of adaptivity for both classes. When the target tolerance is known, the first class incurs a square-root penalty in the uncertainty ratio for the Hessian Lipschitz constant, whereas the second incurs a logarithmic penalty in the uncertainty ratios. Not knowing the target tolerance can further increase these penalties. Our results identify two distinct obstacles to consistent adaptivity in conventional TR methods and demonstrate the theoretical significance of modifying their radius-update mechanisms.",
+      "summary": "信赖域方法按实际下降与模型预测下降的比值调节半径，便利的自适应是否必然付出复杂度代价？作者分别研究限制成功步后半径变化、以及只允许利用历次下降比值调节半径的两类方法，给出匹配上下界。两类机制的代价随未知参数范围以不同方式增长，即使模型始终准确预测下降，也可能无法消除。论文针对明确规定的更新类，并不否定修改半径机制后实现最优自适应。",
+      "reason": "把常被混在一起的“更新规则受限”和“可用信息受限”拆开，为判断应该改变何种信赖域机制提供了可检验的理论依据。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.08427",
+      "version": 1,
+      "title": "Efficient Projection onto the Intersection of Structured Polyhedra and a Hyperplane",
+      "authors": [
+        "Haotian Wu",
+        "Lijun Ding"
+      ],
+      "submitted": "2026-12-04",
+      "updated": "2026-12-04",
+      "directions": [
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.08427v1",
+      "abstract": "We study the problem of projecting a point onto the intersection of a polyhedron and a hyperplane, which has numerous applications in operations research and machine learning. By analyzing the Karush-Kuhn-Tucker (KKT) conditions, we show that the problem reduces to a scalar root-finding problem for the Lagrange multiplier associated with the hyperplane. We identify three oracles that enable numerous root-finding methods, including bisection: a projection oracle onto the polyhedron, a feasibility oracle checking the nonemptiness of the intersection, and a bound oracle that provides an initial interval for the Lagrange multiplier. We show that these oracles are available for many polyhedra with structured or unstructured hyperplanes, including the box-constrained monotone cone. Finally, we show how our framework enables an efficient implementation of a two-cut proximal bundle method both theoretically and numerically, and we provide box-hyperplane projection benchmarks.",
+      "summary": "束方法保留过去切面后，约束近端子问题往往成为每步计算的瓶颈。作者先研究多面体与单个超平面交集上的欧氏投影，将其化为一个拉格朗日乘子的单调求根问题，并明确所需的投影、可行性和初始区间三个计算接口。对多类结构多面体给出实现后，再把双切面近端束子问题也归约到这一框架。结果改善的是子问题求解组织与实现，未声称改变束方法本身的外层收敛阶。",
+      "reason": "与保留少量历史切面的束模型直接相关，尤其值得看端点判断如何为双切面子问题提供可行性证书和固定求根区间。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2612.10930",
+      "version": 1,
+      "title": "Strong Convergence without an Eventual Ball Condition: Inertial Tikhonov Dynamics and a Proximal-Gradient Algorithm",
+      "authors": [
+        "Hong-lu Li",
+        "Yi-bin Xiao"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10930v1",
+      "abstract": "In this paper, we study an inertial gradient dynamical system with damping $\\alpha/t^q$ ($q\\in[0,1]$) and Tikhonov regularization $c/t^p$ for minimizing a convex function $f$ in a real Hilbert space. Using a new energy function and the projection property of the minimum-norm solution $x^*$, we prove directly that every trajectory converges strongly to $x^*$ without an eventual ball condition and satisfies $f(x(t))-\\min f=o(t^{-p})$. For every $c>0$, these conclusions hold when $0\\le q < 1$, $0 < p\\le q+1$, and $\\alpha>0$, as well as when $q=1$, $0 < p < 2$, and $\\alpha\\ge3$. On the critical line $p=q+1$ with $0 < q < 1$, this result settles the question of trajectory convergence left open by László (J. Differential Equations, 2023) and sharpens his estimate for $f(x(t))-\\min f$ from $O(t^{-2q})$ to $o(t^{-(q+1)})$. At the endpoint $q=1$, $p=2$, we likewise obtain strong convergence for every $\\alpha>3$ and $c>0$. This answers, for $\\alpha>3$, the critical strong-convergence open question stated by Attouch, Balhag, Chbani, and Riahi (J. Differential Equations, 2022) and by Attouch and László (Math. Methods Oper. Res., 2024), without an eventual ball condition, even in infinite-dimensional Hilbert spaces. At this endpoint, $f(x(t))-\\min f=o(t^{-2})$ for $\\alpha>3$, with a logarithmic correction when $\\alpha=3$. We also derive a proximal-gradient algorithm for a composite objective $F=f+g$, where $g$ is proper, lower semicontinuous, and convex. For the same three ranges of $(q,p,\\alpha)$, a discrete energy estimate yields $\\|x_k-P_{\\operatorname{argmin} F}(0)\\|\\to 0$ without a ball condition and $F(x_k)-\\min F=o(k^{-p})$.",
+      "summary": "加速优化在无限维空间中通常只保证弱收敛；若希望迭代真正靠近一个指定解，还需额外机制。作者在惯性系统中加入逐渐消失的 Tikhonov 正则项，用新的能量函数证明轨迹收敛到最小范数解，并保留快速目标值下降。相应近端梯度离散算法也得到强收敛保证。论文在所列阻尼与正则衰减范围内去掉了此前要求轨迹最终处于某个球内或球外的附加条件。",
+      "reason": "把解的选择、范数收敛与加速目标值下降放在同一能量估计中，适合与今日的 Nesterov 流及 FISTA 反例对照阅读。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.10287",
+      "version": 1,
+      "title": "FISTA converges only weakly",
+      "authors": [
+        "Heinz H. Bauschke",
+        "Tran Thanh Tung"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10287v1",
+      "abstract": "Beck and Teboulle's FISTA is a celebrated algorithm for minimizing the sum of two convex functions, one of which is smooth. The convergence of its iterates remained elusive until October 2025, when Jang and Ryu as well as Boţ, Fadili, and Nguyen proved weak convergence. In this paper, we show that this convergence may fail to be strong. This failure also occurs for the Chambolle-Dossal parameters as well as for Nesterov's accelerated gradient method.",
+      "summary": "FISTA 迭代已知可以弱收敛，但在无限维 Hilbert 空间中，这仍不意味着到解的距离趋于零。作者用一个闭凸锥上的凸二次最小化问题构造显式反例：迭代弱收敛到唯一最优解，范数却保持正的极限。反例也覆盖 Chambolle–Dossal 参数和相应的 Nesterov 加速梯度形式。有限维空间中弱收敛与强收敛等价，因此不能据此推断通常有限维实现也有相同现象。",
+      "reason": "具体几何构造说明，即使解唯一、目标结构简单，惯性迭代的弱收敛结论也无法自动升级为范数收敛。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.08755",
+      "version": 1,
+      "title": "Preconditioning and Momentum Are All You Need for High-dimensional Linear Regression",
+      "authors": [
+        "Haiyuan Wan",
+        "Cong Fang"
+      ],
+      "submitted": "2026-12-05",
+      "updated": "2026-12-05",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.08755v1",
+      "abstract": "High-dimensional linear regression is a canonical model for studying streaming gradient-based algorithms and has attracted wide attention in recent years. Under the assumption that both the covariates and the target function admit standard power-law decays in the spectrum, it is known that Stochastic Gradient Descent (SGD) can achieve generalization under a wide range of settings even without an explicit regularizer. However, it remains largely open whether such gradient-based algorithms can achieve optimal generalization under all regimes. In this paper, we consider memory-constrained gradient-based algorithms. For an algorithm that requires storing $\\mathcal{O}(m+1)$ vectors, we show that preconditioned momentum SGD achieves a convergence rate of $\\widetilde{\\mathcal{O}}(N^{-(b-1)/b}+N^{-(2a-1)(b-1)/a^2}(m+1)^{-(a-1)^2(b-1)/a^2})$, and when $m+1 \\gtrsim N^{[(a^2/b-(2a-1))/(a-1)^2]_+}$, attains statistically optimal rates up to logarithmic factors, with $a>1$ and $b>1$ being the decay rates of the covariates and the target function, respectively. Our results provide a strong theoretical justification for the preconditioning technique commonly used in machine learning.",
+      "summary": "流式高维线性回归中，动量能减少优化偏差，但协变量谱衰减较快时，单靠动量仍可能达不到最优统计误差。作者在有限向量存储预算下，加入对主要谱方向的预条件近似，分析存储量、样本量和误差之间的关系。在协变量与目标满足规定幂律谱条件的模型中，存储量达到相应阈值后，带动量的方法可在对数因子内达到最优统计速率。",
+      "reason": "论文把历史更新带来的加速与有限存储的曲率学习联系起来，明确指出额外谱信息在何种统计区间才有必要。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2601.20345",
+      "version": 2,
+      "title": "Decentralized Stochastic Constrained Optimization via Prox-Linearization",
+      "authors": [
+        "Shivangi Dubey Sharma",
+        "Basil M. Idrees",
+        "Lavish Arora",
+        "Ketan Rajawat"
+      ],
+      "submitted": "2026-01-28",
+      "updated": "2026-12-07",
+      "directions": [
+        "distributed",
+        "stochastic",
+        "constrained-feasibility",
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2601.20345v2",
+      "abstract": "This paper studies consensus-based decentralized stochastic optimization for minimizing possibly non-convex expected objectives with convex non-smooth regularizers and nonlinear functional inequality constraints. We reformulate the constrained problem using the exact-penalty model and develop two algorithms that require only local stochastic gradients and first-order constraint information. The first method, \\textbf{D}ecentralized-\\textbf{S}tochastic \\textbf{M}omentum-based \\textbf{P}rox-\\textbf{L}inear Algorithm (D-SMPL) combines constraint linearization with a prox-linear step, resulting in a linearly constrained subproblem per iteration. Building on this approach, we propose a successive convex approximation (SCA) variant, \\textbf{D}ecentralized \\textbf{SCA} \\textbf{M}omentum-based \\textbf{P}rox-\\textbf{L}inear (D-SCAMPL), which handles additional objective structure through strongly convex surrogate subproblems while still allowing infeasible initialization. Both methods incorporate recursive momentum-based gradient estimators and a consensus mechanism requiring only two communication rounds per iteration. Under standard smoothness and regularity assumptions, both algorithms achieve an oracle complexity of $Ø(\\epsilon^{-3/2})$, matching the optimal rate known for unconstrained centralized stochastic non-convex optimization. Numerical experiments on synthetic and energy-optimal ocean trajectory planning corroborate the theory and demonstrate improved performance over existing decentralized baselines.",
+      "summary": "分布式随机优化同时具有非凸目标、非光滑正则项和非线性不等式约束时，直接投影到完整可行集可能很昂贵。作者用精确罚模型处理约束，再通过约束线性化构造局部子问题，结合递归动量梯度估计与邻居间一致性更新。两个算法允许不可行初始化，在相应正则性、采样和网络条件下给出近似 KKT 与一致性误差保证，每步使用两轮通信。其保证不要求每次迭代都可行。",
+      "reason": "可重点研究约束线性化、梯度跟踪和动量估计的误差怎样共同进入分布式复杂度分析。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.10517",
+      "version": 1,
+      "title": "An adaptive primal--dual algorithm with an application to distributed convex optimisation",
+      "authors": [
+        "Santanu Soe"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "distributed",
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10517v1",
+      "abstract": "In this paper, we propose a simple adaptive method for structured convex optimisation in which the gradient of the smooth term is locally Lipschitz continuous. By ``simple '', we mean that the method requires no explicit step-size cap and that the candidate approximating the inverse local Lipschitz constant does not depend on previous step-size updates. We prove convergence of the iterates and establish a sublinear ergodic rate. Furthermore, we derive a distributed algorithm for a multi-agent minimisation problem in which each agent has access only to its own smooth and nonsmooth objective terms. The implementation requires communication between neighbours and scalar aggregation, but no knowledge of the Lipschitz constants of the local gradients. Preliminary numerical experiments are presented to compare the proposed strategies with existing methods.",
+      "summary": "分布式复合凸优化常需要提前知道全局光滑常数，才能选定原始—对偶步长。作者利用相邻迭代的局部信息自适应选步，去掉显式步长上限，并证明迭代收敛和次线性遍历速率。在固定无向连通网络上的实现只交换邻居信息，但还需要标量聚合来协调步长；因此不能把它理解为完全没有全局协调的方案。",
+      "reason": "步长候选不再依赖此前步长的递推缩小，适合对照已有自适应分裂方法，检查局部曲率估计与通信协调如何分工。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.10213",
+      "version": 1,
+      "title": "Accelerated Second-Order Methods for Monotone Equations under Higher-Order Smoothness",
+      "authors": [
+        "Kimon Antonakopoulos",
+        "Stephen J. Wright"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10213v1",
+      "abstract": "We study the equation $A(x)=0$ for a monotone operator $A$ on Euclidean space with a globally Lipschitz continuous second derivative. We show that operator values and full Jacobians suffice to attain the accelerated residual rate of third-order methods. For a prescribed number $T$ of outer iterations, our method returns a point $u_{T-1}$ satisfying $\\|A(u_{T-1})\\|=O(T^{-4})$. The total number of operator evaluations is $O(T\\log(2+\\kappa T))$, where $\\kappa$ depends only on the initial problem data. The same bound holds separately for Jacobian evaluations and nonsymmetric linear-system solves, including all inner iterations and unsuccessful trials. The method combines an accelerated Halpern iteration with an inexact proximal solver that follows a path of anchored, regularized equations. At each local step, averaging operator values at two reflected points approximates the quadratic Taylor term to cubic accuracy and yields a model that supports local cubic convergence. We solve the model equation by Newton continuation using the full nonsymmetric Jacobian. A curvature estimate derived from monotonicity gives a logarithmic work bound for this inner solve. We give explicit constants, select the inner regularization parameters jointly, and provide a residual-based restart procedure for use when the initial distance to a solution is unknown.",
+      "summary": "单调方程的高阶加速通常需要高阶导数张量，形成和存储这些对象的成本很高。作者在算子二阶导数全局 Lipschitz 的条件下，仅用算子值和完整 Jacobian，通过对称位置的算子求值近似更高阶信息，再以 Newton 延拓求解内层模型。外层获得高阶残差下降速率，同时计入内层试探和线性系统求解的总成本。这里仍需完整 Jacobian 与非对称线性系统求解，并非只用一阶向量查询的轻量算法。",
+      "reason": "值得看反射求值如何替代张量，以及内层实现成本怎样与外层加速相容，避免只比较外层迭代次数。",
+      "order": 13
+    },
+    {
+      "arxiv_id": "2612.10233",
+      "version": 1,
+      "title": "A Parameter-Free Anytime Algorithm for Goldstein Stationarity",
+      "authors": [
+        "Swati Padmanabhan",
+        "Zitao Song",
+        "Zhe Zhang"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10233v1",
+      "abstract": "We study the problem of finding a $(\\delta, \\varepsilon)$-stationary point for a given nonsmooth nonconvex Lipschitz function. This problem has recently garnered significant attention, with several non-asymptotic convergence guarantees. However, existing methods for such guarantees require prior knowledge of problem parameters and lack anytime convergence. Our work addresses these issues by providing a first-order algorithm with two properties: Firstly, our algorithm is parameter-free (i.e., with update rules that neither require nor estimate the Lipschitz constant); secondly, it generates a sequence of $(\\varepsilon, \\varepsilon)$-stationary points with monotonically decreasing $\\varepsilon$. This algorithm matches, up to logarithmic factors, the best known dimension-free oracle complexity for finding an $(\\varepsilon,\\varepsilon)$-stationary point using exact first-order oracles. Central to our result is a novel conceptual connection to the classic Frank-Wolfe algorithm.",
+      "summary": "一般非光滑非凸函数很难在有限时间获得通常的平稳性保证，Goldstein 平稳性因此用邻域内次梯度的凸组合来构造较弱证书。作者借助与 Frank–Wolfe 方法的联系，给出无需知道或估计 Lipschitz 常数的一阶算法，并在运行中持续缩小证书容差。它可随时停止，在精确一阶信息模型下保持已知最佳无维数复杂度的阶，仅增加对数因子。证书控制的是 Goldstein 平稳性，并非一般 Clarke 平稳性或局部最优。",
+      "reason": "将未知参数适应与随时可用的精度证书同时实现，提供了比外层猜常数更直接的算法组织方式。",
+      "order": 14
+    },
+    {
+      "arxiv_id": "2612.11217",
+      "version": 1,
+      "title": "Gradient descent algorithm for lower-level constrained bilevel optimisation",
+      "authors": [
+        "Samuel J. Ward",
+        "Alain B. Zemkoho",
+        "Selin D. Ahipaşaoğlu"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.11217v1",
+      "abstract": "Finding a descent direction for a bilevel program is very difficult, because its feasible set depends on the optimality of the lower-level problem. A popular way to overcome this challenge is the Approximate Implicit Differentiation (AID) approach: the lower-level problem is first solved inexactly, and the hypergradient is then computed via the implicit function theorem. AID has good theoretical convergence rates and is well suited to parallelisation. However, it has typically been developed only for bilevel programs with unconstrained lower-level problems whose optimal solution mappings are differentiable. We drop both assumptions. Without differentiability, the hypergradient may not exist. We therefore introduce a mechanism for computing a generalised gradient within AID, together with a framework guaranteeing that it lies in the Clarke subdifferential of the implicit objective. We then derive a necessary and sufficient condition on the generalised Jacobians involved, along with an algorithmic procedure for selecting Jacobians that satisfy it. Together, these results extend AID to constrained lower-level problems with nonsmooth optimal solution mappings. Under a strong semismoothness assumption, we establish a gradient descent convergence rate to Clarke stationarity of the same order as in the unconstrained case. We also prove that our assumptions hold for four well-known machine learning applications. Numerical experiments compare our approach with the Karush--Kuhn--Tucker and value function reformulations, and other algorithms from the literature. Our method is competitive on small- and medium-scale problems, but significantly outperforms them once the lower-level problem is scaled up to tens of thousands of variables.",
+      "summary": "双层优化的下层带约束时，最优解映射即使唯一，也可能在活跃约束变化处不可微。作者扩展近似隐式微分方法，用经过选择的广义 Jacobian 计算上层广义梯度，并给出其确实属于隐式目标 Clarke 次微分的充要条件和选择程序。在强半光滑等假设下，算法得到通向 Clarke 平稳性的收敛速率。方法允许下层使用成熟求解器，不必把每一步内层迭代展开求导。",
+      "reason": "重点在于广义 Jacobian 的合法选择：形式上对最优性系统求导，并不自动得到正确的上层广义梯度。",
+      "order": 15
+    },
+    {
+      "arxiv_id": "2612.11644",
+      "version": 1,
+      "title": "Optimal Last-Iterate Learning Rates for Stochastic Subgradient and Proximal Point Methods with Constant Stepsizes",
+      "authors": [
+        "Tommaso Cesari",
+        "Roberto Colomboni"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.11644v1",
+      "abstract": "Consider a statistical learning problem $(\\mathcal{H},\\mathcal{Z},\\ell)$ with a nonempty closed convex hypothesis space $\\mathcal{H}\\subseteq\\mathbb{R}^d$ and convex $G$-Lipschitz sample losses $\\ell(\\cdot,z)$. Given $n$ i.i.d. observations $Z_1,\\dots,Z_n$ from an unknown law $\\mu$, the learner seeks to minimize the population risk $R_\\mu(h)=\\int_{\\mathcal{Z}}\\ell(h,z)d\\mu(z)$, assumed finite and attaining its minimum. Following Asi and Duchi (2019), we study one-pass methods that, starting from a deterministic $W_0\\in\\mathcal{H}$, compute $$W_t=\\arg\\min_{h\\in\\mathcal{H}}\\{M_t(h)+\\|h-W_{t-1}\\|^2/(2\\eta)\\}, \\quad t=1,\\dots,n,$$ with a constant stepsize $\\eta>0$. Each $M_t$ is lower semicontinuous, convex, depends only on the observations seen so far and possibly independent randomness, and satisfies almost surely $$\\ell(W_{t-1},Z_t)-G\\|h-W_{t-1}\\|\\le M_t(h)\\le\\ell(h,Z_t)$$ for all $h\\in\\mathcal{H}$. With suitably tuned constant stepsizes, the last iterate attains the minimax excess risk rates $DG/\\sqrt{n}$ in expectation and $DG\\min\\{1,\\sqrt{\\ln(e/\\delta)/n}\\}$ at any prescribed confidence level $1-\\delta$, with $\\delta\\in(0,1/8]$, up to constants depending only on $d$, where $D$ bounds the distance from $W_0$ to the set of population risk minimizers. We establish the same rates for the averaged iterate with dimension-independent constants. To the best of our knowledge, these are the first minimax-optimal last-iterate guarantees in every fixed dimension with constant stepsizes for both the projected stochastic subgradient and stochastic proximal point methods. This reveals a separation from stochastic optimization with convex $G$-Lipschitz objectives and unbiased stochastic subgradient oracles with noise norm almost surely bounded by $G$: even in dimension two, the optimal worst-case expected last-iterate rate is unattainable with any constant stepsize ( arXiv:2611.27922 , Theorem 1).",
+      "summary": "对独立同分布样本的凸 Lipschitz 损失只扫描一遍，常步长随机次梯度或近端法的最后一个迭代能否达到最优学习误差？作者在每个固定维数下给出肯定答案，并证明期望与指定置信度下的最优阶保证；常数依赖维数，平均迭代另有不依赖维数的界。关键是每个样本损失本身都凸，这比只要求总体目标凸、随机梯度无偏的预言机模型更强，因而与后者的反例并不矛盾。",
+      "reason": "它指出最后迭代分析中可用的样本结构：同一个样本损失在不同点的凸性关系，比单点的无偏性提供了更多信息。",
+      "order": 16
+    }
+  ]
+}
