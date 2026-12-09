@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-10",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.13685",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "一阶加速｜精确最优界确定历史系数",
+      "text": "作者针对最后一点到解的距离，构造与上界匹配的困难函数，并证明给定初始信息后，最优固定系数方法的全部系数都被确定。算法可随时停止，仍达到对应时刻的精确保证。"
+    },
+    {
+      "arxiv_id": "2612.12556",
+      "types": [
+        "field"
+      ],
+      "label": "非凸约束优化｜保持可行也能保留无约束方法的精度阶",
+      "text": "对 $\\min f(x)$、约束 $g_i(x)\\geq0$，其中 $x$ 是决策变量、$g_i$ 是约束函数。作者从严格可行点建立局部坐标，把约束处理转为局部无约束求解。计入坐标与线性求解成本后，梯度法及加速法仍保留原来的精度阶，并保持严格可行；约束需满足活跃梯度不退化等条件。"
+    },
+    {
+      "arxiv_id": "2612.12053",
+      "types": [
+        "field"
+      ],
+      "label": "随机优化｜划出随机重排优势的最优步长尺度",
+      "text": "在半正定二次有限和模型中，作者比较相同梯度次数下的期望更新矩阵。重排优势可保证到步长 $n^{-1/2}$ 的尺度，且同阶反例说明边界不能继续放大；这里比较的是期望算子范数。"
+    },
+    {
+      "arxiv_id": "2612.13389",
+      "types": [
+        "field"
+      ],
+      "label": "鲁棒优化｜刻画仿射事后决策何时普遍精确",
+      "text": "把事后决策限制为不确定量的仿射函数，何时不会损失最坏情形目标值？作者用不确定集与补救问题对偶集的单纯形结构给出充要条件；一般对偶集需看其闭透视锥。条件失败时二维方形就可能产生严格差距。"
+    },
+    {
+      "arxiv_id": "2612.13051",
+      "types": [
+        "field"
+      ],
+      "label": "双层优化｜罚方向消失仍可能停在错误平稳点",
+      "text": "下层最优解即使精确求出，罚方向也未必对应真正的上层次梯度。论文给出会停在非 Clarke 平稳点的反例，再用随机查询扰动恢复正确平稳性；后者仍要求下层全局求解足够准确。"
+    },
+    {
+      "arxiv_id": "2612.12891",
+      "types": [
+        "group"
+      ],
+      "label": "凸优化加速｜用历史提示适应最有利的几何",
+      "text": "作者把累积梯度与提示用于在线预测，再组合多个几何下的优化方向，接近其中最好的加速收敛界。关键工具只控制损失与提示的差异，代价含对数开销，并需要有效的初始距离上界。"
+    },
+    {
+      "arxiv_id": "2612.12008",
+      "types": [
+        "group"
+      ],
+      "label": "异步优化｜允许分块近似求解的可和输出误差",
+      "text": "原始—对偶投影分裂可以只激活部分块并使用陈旧信息。作者加入可和的加性预解输出误差，保留弱收敛到 Kuhn–Tucker 点的保证；延迟与激活间隔仍需有界，不是允许持久任意噪声。"
+    },
+    {
+      "arxiv_id": "2612.12396",
+      "types": [
+        "group"
+      ],
+      "label": "分布式随机优化｜按跟踪状态调整本地采样",
+      "text": "节点共同求解 $\\min_x n^{-1}\\sum_i\\mathbb E[F_i(x,\\xi_i)]$，$F_i$ 是各节点的随机损失。作者用梯度跟踪状态控制采样精度，并随机安排通信；在强凸模型下收紧误差可线性收敛，固定采样精度通常只能到解的邻域。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.13685",
+      "version": 1,
+      "title": "ITEM-x: Uniquely Optimal Acceleration via Sharp Zero-Chains",
+      "authors": [
+        "SangYeop Woo",
+        "Jisun Park"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13685v1",
+      "abstract": "We introduce ITEM-x, a family of anytime-optimal fixed-step first-order methods for the final squared distance to a minimizer. We construct sharp zero-chains and show that no fixed-step or adaptive gradient-span method improves on the guarantee of ITEM-x. This exact optimality result holds for $L$-smooth $\\mu$-strongly convex minimization problems with $0 < \\mu < L$, given a nonzero initial condition which is a nonnegative weighting of the initial squared distance, function-value gap, and squared gradient norm. We further prove that ITEM-x and Drori's ITEM-wf are uniquely optimal among fixed-step methods for the final squared distance and the final function-value gap, respectively. The uniqueness further extends to $\\mu=0$ for the final function-value gap whenever the weight on the initial squared distance is positive. The proofs of unique optimality share a common argument: fix a sharp zero-chain independent of the method. The resulting lower bound equals the minimax value for each criterion, so every optimal fixed-step method attains this bound with equality on this instance. Combining this equality with a dual certificate obtained from exact interpolation determines every coefficient of the method.",
+      "summary": "光滑强凸优化中，若衡量的是最后一点到最优解的距离，一阶方法究竟能做到多好？作者提出一族利用历史梯度的固定系数加速法，允许初始信息由距离、函数差和梯度范数的非负加权组合描述。通过构造恰好达到上界的困难函数，论文得到精确最坏情形保证，而且算法不必预先知道何时停止。\n\n进一步的唯一性结果表明，在指定初始信息和评价指标后，最优固定系数方法的全部系数都被确定。下界与唯一性结论要求维数足够大，唯一性针对固定系数方法；不能扩展成所有优化算法只能有这一种形式。",
+      "reason": "把“达到加速阶”推进到精确常数和算法唯一性，值得研究同一个困难实例怎样同时约束所有历史梯度系数。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.12556",
+      "version": 1,
+      "title": "LUR Framework: Solving Nonconvex Inequality-Constrained Problems with Unconstrained Algorithms at Their Optimal Rates",
+      "authors": [
+        "Xiaotian Jiang",
+        "Chang He",
+        "Jiaxiang Li",
+        "Mingyi Hong",
+        "Shuzhong Zhang"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12556v1",
+      "abstract": "We consider smooth problems whose objective and inequality constraints may both be nonconvex, and we seek an $\\varepsilon$-approximate Karush--Kuhn--Tucker (KKT) point. When the arithmetic operations spent on subproblems are counted, the known rates of first-order methods for such problems are worse than without constraints. We design a framework, termed LUR (locally unconstrained representation), that applies a broad class of unconstrained methods to these problems while keeping their rates intact and ensuring every iterate strictly feasible. In particular, LUR-GD and LUR-RAGD, which run gradient descent and restarted accelerated gradient descent in LUR, find a strictly feasible $\\varepsilon$-KKT point with $O(\\varepsilon^{-2})$ and $O(\\varepsilon^{-7/4})$ arithmetic operations, the latter under Lipschitz continuous Hessians. Both rates are the same as those of the two methods without constraints. Numerical experiments on semi-supervised classification with class proportion constraints confirm the efficiency of LUR.",
+      "summary": "非凸不等式约束往往使一阶方法多付出子问题求解成本。论文研究 $\\min_x f(x)\\ \\mathrm{s.t.}\\ g_i(x)\\geq0$，其中 $x$ 是决策变量，目标与约束都可非凸。作者从严格可行点出发，为当前点建立局部无约束坐标，再将普通梯度法或重启加速法放入这些坐标中运行，并在计算坐标近似时保留可行余量。\n\n在紧水平集、活跃约束线性独立等条件下，所有迭代保持严格可行，并达到近似 KKT 点。计入坐标计算和线性系统求解后，复杂度对精度的依赖仍与所用无约束方法一致；加速版本另需更高阶光滑性。这里保持的是精度阶，并非约束与维数完全没有额外代价，也不保证全局最优。",
+      "reason": "关键价值在于把可行坐标的实现成本也计入分析，避免用一个难以求解的精确变换掩盖约束处理代价。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.12053",
+      "version": 1,
+      "title": "Why and When Does Random Reshuffling Beat SGD?",
+      "authors": [
+        "Xingtu Liu"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12053v1",
+      "abstract": "Stochastic gradient descent (SGD) is one of the most fundamental algorithms in machine learning. In practice, its performance depends on how training samples are drawn. Sampling without replacement, also known as random reshuffling (RR), is observed to converge faster than sampling with replacement. However, the theory behind this phenomenon is still not well understood. In this paper, we study why and when RR outperforms SGD by comparing the norms of their expected update operators. A smaller norm implies faster convergence. Using tools from probability and combinatorics, we show that pairwise interactions among samples induce a contraction property behind RR. This property provides an insight into the advantage of RR over SGD. Building on this perspective, we further show that RR's operator norm is at most SGD's for all step sizes $\\alpha$ satisfying $0 \\leq \\alpha \\lesssim 1/\\sqrt{n}$, thereby settling the optimal step-size scale for the RS-GD inequality in the COLT 2021 open problem \\cite{yun2021open}.",
+      "summary": "随机重排为何有时优于有放回采样？论文从二次有限和特例 $\\min_x\\frac{1}{2n}\\sum_{i=1}^n x^\\top M_i x$ 出发，其中各 $M_i$ 半正定且经过统一尺度归一化。作者比较相同梯度次数下两种方法的期望更新矩阵，利用样本之间的成对作用解释重排带来的收缩。\n\n论文证明，步长在 $n^{-1/2}$ 的尺度内时，重排的期望更新矩阵范数不大于有放回采样，并给出超过同阶尺度便可能失效的反例。这解决了相应矩阵不等式的最优步长尺度；比较对象是期望更新算子的范数，不是任意非二次目标上的期望误差或训练效果。",
+      "reason": "上界与反例共同划出重排优势的适用边界，也显示仅用二阶展开中的方差项还不足以控制整轮更新。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.13389",
+      "version": 1,
+      "title": "When is affine recourse universally exact in two-stage robust linear programs?",
+      "authors": [
+        "Vincent Leclere"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13389v1",
+      "abstract": "Affine decision rules are a standard tractable approach for two-stage robust linear programs. We characterize when they are exact, that is, when they attain the fully adaptive worst-case value, for whole classes of instances with fixed recourse, compact convex uncertainty sets such as polytopes and ellipsoids, and a right-hand side that depends affinely on the uncertainty in every constraint, sign constraints included. The results extend to worst-case expected costs over distributions with a given compact convex support and mean. More precisely, let $D$ be the dual feasible set of the recourse problem. Affine rules are exact for every compact convex uncertainty set and every right-hand side if and only if the closed perspective cone of $D$ is simplicial, which for bounded $D$ means that $D$ is a simplex. When this condition fails, affine rules are not exact on the unit square for some right-hand side, whereas they are always exact on one-dimensional uncertainty sets. More generally, for a fixed uncertainty set, affine rules are exact for every right-hand side if and only if the set is a simplex or the closed perspective cone of $D$ is simplicial. When some right-hand sides are fixed, these conditions remain sufficient but need not be necessary, except that the first one remains necessary for sign constraints with nonnegative costs.",
+      "summary": "两阶段鲁棒优化常把观察不确定量后的决策限制为仿射函数，以换取可计算性。对固定补救矩阵，论文研究 $\\sup_{\\xi\\in C}\\min_y\\{q^\\top y:By\\geq r(\\xi)\\}$：$\\xi$ 是不确定量，$y$ 是事后决策，右端 $r$ 随 $\\xi$ 仿射变化。作者刻画了限制为仿射决策何时对所有右端都不损失最坏情形目标值。\n\n判据由不确定集与补救问题对偶可行集的几何结构共同决定：对偶集有界时，单纯形结构起关键作用；一般情形需要看其闭透视锥。条件失败时，二维方形上就能构造严格差距。结论要求右端在所有约束中均可变化，包括符号约束，部分右端固定时必要性不能原样照搬。",
+      "reason": "它给出仿射近似何时普遍精确的充要条件，而不只列举若干容易求解的充分情形。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.13051",
+      "version": 1,
+      "title": "Clarke Stationarity for Optimistic and Pessimistic Bilevel Optimization with Nonunique Lower Solutions",
+      "authors": [
+        "Zhichun Yang",
+        "Rujun Jiang",
+        "Man-Chung Yue"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13051v1",
+      "abstract": "We study optimistic and pessimistic bilevel optimization with fixed lower-level constraints and possibly nonunique lower solutions. Under a uniform local residual bound and suitable regularity, the limiting penalty directions generate a conservative field for the hyperobjective. Under compact containment and suitable iteration conditions, the penalty iteration has convergent objective values and accumulation points stationary with respect to this field. We show that, even with a smooth strongly convex hyperobjective and exact solves of strongly convex lower problems, this iteration can converge from an open set of initial points to a non-Clarke-stationary point. We then analyze a randomized penalty iteration. For a locally Lipschitz hyperobjective and sufficiently accurate global lower solves, suitable parameter schedules ensure almost-sure convergence of objective values and Clarke stationarity of every accumulation point. This analysis allows fixed nonconvex lower feasible sets and discontinuous, nonconvex lower solution mappings without a uniform lower residual bound. Furthermore, we exploit definability to control the averaged second moment of the penalty directions and derive outer-iteration complexity bounds for Goldstein stationarity and, under semialgebraic assumptions, expected distance to the Clarke stationary set.",
+      "summary": "下层最优解不唯一时，双层优化可按乐观或悲观方式选择上层损失。设 $S(x)=\\arg\\min_{y\\in Y}g(x,y)$，上层分别最小化 $\\min_{y\\in S(x)}f(x,y)$ 或 $\\max_{y\\in S(x)}f(x,y)$；其中 $x$ 是上层变量，$Y$ 是固定下层可行集。作者发现，罚方法产生的极限方向可以构成守恒场，却仍比真正的 Clarke 次微分更大。\n\n论文构造反例：即使隐式上层目标光滑强凸、下层子问题精确求解，罚迭代仍可能收敛到非 Clarke 平稳点。随后通过随机扰动查询点修正方向，在下层全局求解足够准确、迭代受控等条件下，恢复聚点的 Clarke 平稳性，并给出外层复杂度结果。这些保证不等于任意局部下层求解器都能处理一般双层问题。",
+      "reason": "反例揭示了“方向消失”与正确上层平稳性之间的差距，适合核查双层罚方法和隐式梯度构造的合法性。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.12891",
+      "version": 1,
+      "title": "The Radiant Dissent of Gradient Descent Methods",
+      "authors": [
+        "David Martínez-Rubio",
+        "Francesco Orabona"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12891v1",
+      "abstract": "Optimization algorithms are often tailored to the geometric regularity assumed for the objective. However, the most favorable geometry for a problem may be unknown a priori. In this work, we design an accelerated optimization method for convex smooth objectives that adapts to the best of $k$ candidate geometries, up to logarithmic factors, while using only one gradient per iteration. We first design a comparator-adaptive optimistic online linear optimization algorithm for each geometry, of independent interest, that only requires the difference between the loss and a hint to be bounded, as opposed to previous methods requiring both to be bounded. Then, we design an accelerated optimization algorithm that takes $k$ such methods and combines their predictions, along with an accelerated scheme, and matches the fastest accelerated convergence in each geometry, up to a small overhead, a phenomenon that we call \\emph{radiant dissent}. For $k=1$, our method is novel and solves an open question in (Orabona, 2023) about obtaining accelerated rates using comparator-adaptive online learning techniques. We further provide an algorithm that adapts to the best among $k$ convergence rates of unaccelerated steepest-descent methods.",
+      "summary": "凸优化中，最有利的范数几何通常事先未知，同一个目标在不同几何下的曲率与初始距离也可能相差很大。作者用累积历史损失与梯度提示构造自适应在线学习方法，再把多个几何下的预测组合进加速优化。所得保证接近候选几何中最好的加速收敛界，只付出对数等额外开销。\n\n基础在线工具只需控制损失与提示之间的差异，而不要求二者分别有界。加速构造需要为各几何提供合适的正则函数，并使用有效的初始距离上界；梯度调用还含自适应搜索开销，不能把它理解为没有代价地同时运行任意多个优化器。",
+      "reason": "值得借鉴的是历史信息如何用于选择几何与预测方向，以及比较器自适应在线学习怎样导出加速优化保证。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.12008",
+      "version": 1,
+      "title": "Inexact Asynchronous Block-Iterative Primal-Dual Decomposition Algorithm for Monotone Inclusions",
+      "authors": [
+        "Javier I. Madariaga"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "asynchronous-distributed",
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12008v1",
+      "abstract": "We propose an extension of the asynchronous block-iterative primal-dual projective splitting algorithm, introduced by P. L. Combettes and J. Eckstein in their 2018 Math. Program. paper, that tolerates errors in resolvent evaluations.",
+      "summary": "异步原始—对偶分裂需要反复求解不同块的预解算子，实际内层计算往往只能近似完成。论文处理的耦合单调包含具有 $0\\in A(x)+L^*B(Lx)$ 这样的代表形式，$A,B$ 是单调算子，$L$ 连接不同变量块；原文允许多块及额外偏移。作者在投影分裂中允许预解输出带加性误差，同时保留分块激活、陈旧信息和包含解集的子空间约束。\n\n在延迟与激活间隔有界、误差范数可和等条件下，原始—对偶序列弱收敛到 Kuhn–Tucker 点。原有方法已经允许某类相对误差，新意是改用可和加性输出误差，方便接入能逐步提高精度的内层求解器；并未放宽为任意持久噪声，也未给出新的有限步复杂度。",
+      "reason": "误差怎样进入分离半空间、又如何保留异步收敛，是连接近似内层求解与延迟鲁棒分裂的具体分析工具。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2612.12396",
+      "version": 1,
+      "title": "Adaptive Sampling Gradient Tracking Algorithms for Decentralized Stochastic Optimization",
+      "authors": [
+        "Albert S. Berahas",
+        "Raghu Bollapragada",
+        "Wei Wang"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "distributed",
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12396v1",
+      "abstract": "In decentralized stochastic optimization over networks, each node has access only to a local stochastic objective function, and the nodes collectively minimize the global objective through local computations and information exchange (communication) with their neighbors. Specifically, we consider problems in which the local objective functions are expectations of stochastic functions. Gradient tracking methods have emerged as a popular class of algorithms for solving decentralized optimization problems due to their strong theoretical guarantees and robust empirical performance. While their efficiency depends critically on balancing the costs of computation and communication, existing stochastic gradient tracking methods typically offer limited flexibility in managing this trade-off and either converge only to a neighborhood of the solution or converge to the solution at a slower rate than their deterministic counterparts. In this work, we propose a stochastic randomized gradient tracking framework that introduces flexibility through randomized communication and incorporates novel adaptive sampling conditions based on gradient tracking vectors to control the accuracy of local stochastic gradient estimates. For strongly convex objectives, we establish linear convergence in expectation to the solution. Furthermore, we show that the proposed framework achieves an optimal computational complexity of $O(1/\\varepsilon)$ in terms of stochastic gradient evaluations and an optimal expected communication complexity of $O(\\log(1/\\varepsilon))$ for obtaining an $\\varepsilon$-accurate solution. Finally, numerical experiments on quadratic and binary classification logistic regression problems demonstrate the efficiency and effectiveness of the proposed framework.",
+      "summary": "去中心化随机优化要在本地采样与邻居通信之间分配成本。论文求解 $\\min_x\\frac1n\\sum_i\\mathbb E[F_i(x,\\xi_i)]$，其中节点 $i$ 只能访问自己的随机损失。作者用梯度跟踪向量决定各节点需要的采样精度，并允许随机决定是否通信及每次通信的轮数。\n\n在固定连通网络和整体强凸等条件下，逐步收紧采样误差可得到到解的线性收敛；相应几何衰减精度安排下，采样与通信复杂度分别达到已知最优阶。固定采样精度通常只能收敛到解的邻域，不能把两种结论混为一谈。实现中的采样检验使用方差估计，理论复杂度仍以满足规定误差条件为前提。",
+      "reason": "把采样要求与跟踪状态联系起来，比全网统一预定批量增长更贴近分布式计算，也给出通信与采样成本的统一比较框架。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.13203",
+      "version": 1,
+      "title": "Distributed Control Barrier Functions with Feasibility-Preserving Adaptive Allocation",
+      "authors": [
+        "Ming Li",
+        "Nicola De Carli",
+        "Dimos V. Dimarogonas"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "distributed",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13203v1",
+      "abstract": "Distributed implementations of control barrier function (CBF)-based quadratic programs (QPs) for multi-agent systems allocate each coupling constraint among the agents involved. Every agent then enforces its own share through a local QP. Recent methods negotiate this allocation online to converge to the centralized optimum. However, they assume that every local QP is feasible for every allocation, which is not guaranteed even when the centralized QP is feasible. In this paper, we propose a feasibility-preserving distributed allocation approach to address this issue. Specifically, we quantify local feasibility through a feasibility margin computed by each agent via a local convex program, and incorporate these margins into the negotiation through a logarithmic barrier. We show that, for a frozen state, when initialized at a strictly feasible allocation, the resulting flow keeps every local QP strictly feasible and converges to within a tunable gap of the centralized optimum. Moreover, along closed-loop trajectories, the continuous-time flow preserves strict feasibility, and hence safety at all times, for every positive gain under uniform strict feasibility of the centralized QP. Finally, the effectiveness of the approach is demonstrated through a multi-robot reach-avoid task with pairwise and collective constraints.",
+      "summary": "耦合约束分配给不同节点后，即使集中式二次规划可行，某个节点的局部问题也可能无解。作者为各节点计算局部可行余量，将其对数屏障加入分配协商，使协商过程本身也保持局部可行。\n\n在状态固定时，从严格可行的分配出发，连续时间分配流保持所有局部问题严格可行，并收敛到集中式最优值附近，误差可由屏障参数控制。状态随控制系统演化时，论文在统一严格可行等条件下证明可行性保持；这一部分没有同时证明对时变最优解的跟踪最优性，也不直接保证离散通信实现始终可行。",
+      "reason": "阅读价值在于分布式分解中的可行性修复机制：它不再假设每一种资源分配都使局部问题可行。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.12654",
+      "version": 1,
+      "title": "An adaptive inertial proximal ADMM for nonconvex composite optimization",
+      "authors": [
+        "Jiachen Jin",
+        "Kangkang Deng",
+        "Hongxia Wang"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12654v1",
+      "abstract": "This paper considers nonconvex composite optimization problems, where the objective is the sum of two proper lower semicontinuous functions. While the inertial proximal alternating direction method of multipliers (ADMM) has been extensively studied in the convex setting, its nonconvex counterpart is less developed. Existing nonconvex inertial ADMM methods typically only apply extrapolation to the primal variables, and their convergence guarantees often rely on smoothness assumptions. We propose an adaptive inertial proximal ADMM (AIP-ADMM) that applies inertial extrapolation to both the primal and dual variables. This method updates the multiplier in a discounted manner and incorporates projections. The nonexpansiveness of the projections allows the dual difference to be bounded under minimal continuity assumptions. We introduce a trajectory-driven momentum mechanism into the dual update to amplify favorable momentum for acceleration and invert unfavorable momentum for alignment with the gradient. We prove that the AIP-ADMM algorithm converges to an $\\epsilon$-stationary solution in $\\mathcal{O}(\\epsilon^{-3})$ iterations. Numerical experiments on sparse quantile regression and phase retrieval demonstrate the effectiveness of our proposed method. To our knowledge, this is the first nonconvex ADMM-based method that explicitly attempts dual extrapolation with a theoretical guarantee.",
+      "summary": "非凸非光滑复合问题 $\\min_x f(x)+g(Ax)$ 中，$A$ 是线性映射，$f,g$ 可以非凸；ADMM 通常引入 $y=Ax$ 分开处理两项。作者在原始变量与乘子上同时加入惯性，并通过乘子投影、折扣更新和自适应动量控制双变量变化。\n\n在一项 Lipschitz 连续、目标下有界及所列参数条件下，论文给出近似平稳性与可行性残差的有限次保证，不要求两项都可微或以 KL 性质支撑这一复杂度分析。自适应动量的数值收益在稀疏分位数回归和相位恢复中检验；有限次残差结果不应表述为全部迭代都收敛到全局极小值。",
+      "reason": "可重点研究投影和折扣怎样替代常见的光滑性论证来控制乘子误差，以及双变量动量能否稳定利用历史方向。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.12932",
+      "version": 1,
+      "title": "VALLEY: Saddle-Free Quasi-Newton Search for Gravitational-Wave Detector Design",
+      "authors": [
+        "Sebastian Ament"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12932v1",
+      "abstract": "We present VALLEY, an efficient saddle-free quasi-Newton trust-region method for stiff, non-convex, differentiable objectives. VALLEY keeps a curvature model in eigendecomposed form, refines it with symmetric rank-one (SR1) updates, and discounts outdated curvature with a forgetting mechanism. It needs only one value-and-gradient query per step. Its damped step is Newton-like along stiff directions, gradient-like along soft ones, and descends along negative curvature. We applied VALLEY, with a parameterization adapted to the optics, to the Learn2Design-2026 competition on gravitational-wave detector design. On the GPU, 48 VALLEY lanes (independent runs) advance in lock-step from public designs that VALLEY itself refined offline, and successive halving concentrates the budget on the most promising local optima. The submission ranked first in the final evaluation, both on the ten official topologies ($-0.935\\pm0.015$) and on the extended 50-topology comparison of the top ten teams ($-0.940\\pm0.006$), where it found the best design of all teams on 33 topologies and the comparison's lowest loss, $-1.055$. Run longer on a single laptop, VALLEY has since reached losses of $-1.18$, $-1.24$ and $-1.32$ on UIFO grid sizes 3, 4 and 5, the best we know of.",
+      "summary": "曲率尺度差异很大且存在负曲率时，拟牛顿方向的稳定性与历史信息的保留方式都会影响搜索。作者维护特征分解形式的 SR1 曲率模型，逐步遗忘旧曲率，并将曲率绝对值、阻尼和信赖域结合，得到不同曲率方向上的不同缩放。实现还特别保护小特征值，避免极大曲率使有用的软方向在数值处理中被丢弃。\n\n在引力波探测器设计中，方法结合专门参数化、多起点和预算分配取得较好结果。论文主要提供算法构造、消融和任务实验，没有给出通用非凸问题的全局收敛或复杂度定理；竞赛表现也包含初始化与多起点策略的贡献。",
+      "reason": "历史曲率的谱更新与遗忘机制较具体，消融还能帮助区分拟牛顿步骤、参数化和搜索预算各自的作用。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2311.10053",
+      "version": 3,
+      "title": "Near-optimal Closed-loop Method via Lyapunov Damping for Convex Optimization",
+      "authors": [
+        "Severin Maier",
+        "Camille Castera",
+        "Peter Ochs"
+      ],
+      "submitted": "2023-11-16",
+      "updated": "2026-12-08",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2311.10053v3",
+      "abstract": "We introduce an autonomous system with closed-loop damping for first-order convex optimization. While, to this day, optimal rates of convergence are almost exclusively achieved by non-autonomous methods via open-loop damping (e.g., Nesterov's algorithm), we show that our system, featuring a closed-loop damping, exhibits a rate arbitrarily close to the optimal one. We do so by coupling the damping and the speed of convergence of the system via a well-chosen Lyapunov function. By discretizing our system we then derive an algorithm and present numerical experiments supporting our theoretical findings.",
+      "summary": "加速优化的阻尼能否由当前状态决定，而不显式依赖时间？论文研究 $\\ddot x+\\sqrt E\\,\\dot x+\\nabla f(x)=0$，其中 $E=f(x)-f^\\star+\\|\\dot x\\|^2/2$ 将目标误差与运动能量合在一起。对可微凸目标及有界轨迹，作者证明目标差可达到任意接近逆时间平方的渐近下降。\n\n由此导出的离散惯性算法具有能量下降和梯度趋零等保证，但论文没有把连续时间的近最优速率完整搬到离散迭代上。反馈计算涉及最优值，文中另用估计最优值的实验考察其实用性，不能因此认为未知最优值情形已有同样理论。",
+      "reason": "能量直接控制阻尼的思路，可与按时间预设动量的方法对照，尤其值得看轨迹有界与连续、离散结论之间的区别。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.12134",
+      "version": 1,
+      "title": "ClipVR-MGDA: Optimal Stochastic Algorithm for Generalized-Smooth Multi-Objective Optimization",
+      "authors": [
+        "Fangning Zhuo",
+        "Yufeng Yang",
+        "Yi Zhou"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-07",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.12134v1",
+      "abstract": "Multi-objective optimization (MOO) has become increasingly important in modern machine learning applications. While many stochastic gradient-based methods have been developed for MOO, they typically suffer from suboptimal sample complexity for finding a Pareto stationary point. This has motivated MOCO+, a variance-reduced algorithm for MOO. However, its convergence guarantee relies on restrictive assumptions and applies only to smooth objective functions that are uncommon in applications with complex models. We develop ClipVR-MGDA, an optimal stochastic algorithm for nonconvex MOO under a broad class of generalized-smooth objectives. ClipVR-MGDA integrates a matrix-valued SPIDER estimator with updates based on the multiple-gradient descent algorithm (MGDA) to construct variance-reduced multi-gradient estimates across all objectives. To enable effective multi-gradient variance reduction under generalized-smooth objectives, we further introduce carefully designed gradient-clipping schemes for both the parameter update and the preference vector update. Under standard assumptions, we prove that ClipVR-MGDA converges to an $\\epsilon$-Pareto stationary point with the optimal $\\mathcal{O}(\\epsilon^{-3})$ sample complexity. Experiments on multi-task learning benchmarks demonstrate improved performance over existing baselines.",
+      "summary": "多个目标彼此竞争时，优化的目标是找到无法同时下降的平稳点。论文研究 $\\min_x(f_1(x),\\ldots,f_K(x))$，其中各目标可非凸，曲率允许随梯度大小增长。作者用矩阵形式的递归方差缩减同时估计多个梯度，并分别裁剪变量更新和目标偏好权重的更新。\n\n在无偏有界方差和均方广义光滑等条件下，算法以最优阶的采样复杂度控制平均 Pareto 平稳性残差，并给出高概率保证。这里的最优性针对平稳性采样阶，不代表获得全局 Pareto 最优解；目标数与置信参数等在该精度阶比较中固定。",
+      "reason": "同时控制多梯度估计与偏好权重的变化，是把单目标方差缩减推广到广义光滑多目标问题的主要难点。",
+      "order": 13
+    },
+    {
+      "arxiv_id": "2612.13136",
+      "version": 1,
+      "title": "Ensemble Kalman Optimisation: Breaking the Subspace Property by Randomisation",
+      "authors": [
+        "Jonas Latz",
+        "Alix Leroy",
+        "Claudia Schillings",
+        "Simon Weissmann"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13136v1",
+      "abstract": "Ensemble Kalman Inversion is a derivative-free optimisation method, but its convergence is slow and limited to the subspace spanned by the initial ensemble. For strongly convex linear least-squares problems, we resolve this by designing an Ensemble Kalman Optimisation (EKO) method with linear convergence, obtained by projecting the particles onto a ball around an anchor particle in observation space, and adding noise to all particles but the anchor. To prove convergence, we show that the added noise provides a lower bound on the expected ensemble covariance, while the projection gives a pointwise upper bound on the covariance in observation space. Combining both bounds, we show that the expected squared residual of the anchor in observation space decays at a linear rate, which depends on the ensemble size, the parameter dimension, the conditioning of the problem and the method parameters (stepsize, noise level and projection radius). On a linear transport problem, EKO converges faster than the theoretical guarantee, and on a nonlinear Darcy flow problem it converges linearly with a decreasing noise schedule and an adaptive stepsize.",
+      "summary": "集合 Kalman 优化容易被限制在初始粒子张成的子空间。作者针对强凸线性最小二乘 $\\min_x\\frac12\\|Bx-y\\|^2$，只允许计算前向映射 $Bx$，不使用伴随梯度。方法保留一个不加噪的锚粒子，对其他粒子加噪扩展搜索方向，并在观测空间限制粒子与锚点的距离。\n\n噪声保证协方差在期望中不退化，投影则限制其上界，二者共同给出锚点到最优拟合的观测空间平方距离线性衰减。收缩因子依赖维数、粒子数和条件数等；非线性 Darcy 问题中的表现来自实验，不能直接套用线性最小二乘的定理。",
+      "reason": "它明确分开了打破子空间限制所需的探索与控制协方差所需的稳定机制，不只是向所有粒子持续注入噪声。",
+      "order": 14
+    },
+    {
+      "arxiv_id": "2612.13581",
+      "version": 1,
+      "title": "Label noise improves implicit regularization in linear networks for matrix sensing",
+      "authors": [
+        "Arthur Stéphanovitch",
+        "Austin Stromme"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13581v1",
+      "abstract": "We study how stochasticity affects implicit regularization in two-layer linear networks for matrix sensing. We compare full-batch gradient descent with stochastic gradient descent with additional label noise, using the same data and large initialization. For a low rank target, we prove that deterministic gradient descent does not recover the true matrix, while SGD with label noise achieves recovery to arbitrarily small error. The proof relies on the over-parameterization of two-layer linear networks, and we provide empirical results studying how the effect changes with depth.",
+      "summary": "随机性除了减少每步计算，还可能改变最终选择哪个解。作者研究矩阵感知的两层线性参数化 $M=UV^\\top$，训练损失为 $\\frac1{2n}\\sum_i(\\langle A_i,UV^\\top\\rangle-y_i)^2$，其中 $A_i$ 是高斯测量矩阵，$y_i$ 来自低秩真值。\n\n在相同数据、过参数化网络和足够大初始化下，全梯度法会拟合观测却保持非零恢复误差；对每次抽取的标签额外加入新噪声后，随机梯度法可以高概率恢复到任意指定精度。这依赖规定的采样、初始化和足够小步长、足够长训练，并非普通小批量随机性本身就有相同保证。更深线性网络的比较主要是实验结果。",
+      "reason": "严格对照把数据、模型和初始化固定下来，区分了样本索引噪声与额外标签噪声对隐式正则化的不同作用。",
+      "order": 15
+    },
+    {
+      "arxiv_id": "2612.13010",
+      "version": 1,
+      "title": "Improving the lower bound on the barrier parameter",
+      "authors": [
+        "Vitali Pirau",
+        "Roland Hildebrand"
+      ],
+      "submitted": "2026-12-08",
+      "updated": "2026-12-08",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.13010v1",
+      "abstract": "We compute lower bounds on the barrier parameter for arbitrary convex cones. These allow, in particular, to bound the parameters of the family of $p$-norm cones. For some of these cones our bound is strictly better than those actually available. For the 3-dimensional $p$-norm cones the lower bound matches a conjectured upper bound.",
+      "summary": "内点法的复杂度与自协调屏障参数有关，因而需要知道某个锥允许的参数究竟能有多小。作者从锥的二维截面宽度及其接近边界时的变化推导下界，再用于范数锥，严格改善若干已有显式下界。\n\n三维范数锥的新下界与一个猜想的上界一致，但相应上界仍是猜想，不能宣称已经完全确定最优参数。结果针对对数齐次自协调屏障，不是任意障碍函数或所有内点算法的统一复杂度下界。",
+      "reason": "截面的边界几何提供了检验屏障参数的工具，也清楚区分了下界改进与完整最优性结论。",
+      "order": 16
+    }
+  ]
+}

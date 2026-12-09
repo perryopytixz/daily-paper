@@ -374,8 +374,8 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2609.18678v1",
       "abstract": "We consider the problem of noisy gradient-free minimization of the $k$-th order partial derivative of a $\\beta$-Hölder function supported on a $d$-dimensional cube. We show that $T^{(\\beta+d+k)/(2\\beta+d)}\\log(T)^{(\\beta-k)/(2\\beta+d)}$ is a non-asymptotic minimax rate of the $T$-step cumulative regret for all $\\beta>0$. In the special case $k=0$, our results cover noisy gradient-free minimization of $\\beta$-Hölder functions, closing the existing gap between known upper and lower bounds. We show that a minimizer of a suitably chosen local polynomial estimator is rate-optimal. The minimax optimal upper bound is achieved under passive design, that is, when the query points are i.i.d.; thus there is no advantage in considering sequential designs when it is only known that $f$ is $\\beta$-Hölder with no additional property. We propose a polynomial-time algorithm that constructs a proxy of the minimizer of the local polynomial estimator using auxiliary random points, and the resulting method matches the lower bound.",
-      "summary": "在仅假设 $\\beta$-Hölder 光滑、观测带噪且无梯度时，顺序选点能否改善最坏遗憾此前没有精确答案。该文对最小化函数及其 $k$ 阶偏导给出非渐近 minimax 累积遗憾率 $T^{(\\beta+d+k)/(2\\beta+d)}\\log(T)^{(\\beta-k)/(2\\beta+d)}$；$k=0$ 时闭合已有上下界缺口。上界由局部多项式估计器实现，i.i.d. 被动查询已达最优；作者还用辅助随机点构造多项式时间近似算法。",
-      "reason": "最醒目的结论是：没有凸性、PL 或最优点局部结构时，自适应顺序设计在 minimax 意义下没有额外收益。这给出零阶随机优化的精确基线，也提醒算法改进必须明确利用何种附加结构；推荐结合下界与可计算代理构造阅读。",
+      "summary": "在仅假设 $\\beta$-Hölder 光滑、观测带噪且无梯度时，顺序选点能否改善最坏遗憾此前没有精确答案。该文对最小化函数及其 $k$ 阶偏导给出非渐近 minimax 累积遗憾率 $T^{(\\beta+d+k)/(2\\beta+d)}\\log(T)^{(\\beta-k)/(2\\beta+d)}$；$k=0$ 时闭合已有上下界缺口。上界由局部多项式估计器实现，i.i.d. 被动查询已达最优；作者还用辅助随机点构造多项式时间近似算法。\n\n后续更正（2026-12-10 核实）：作者已在 v2 撤回论文，说明下界证明有误，对数因子需要重新处理。上文保留 v1 推荐时的原始主张，不应再将其视为已经成立的最优率结论。",
+      "reason": "此条保留为推荐历史记录。作者后续已撤回论文，阅读时应先查看 v2 的撤稿说明，再判断其中仍可使用的方法与结果。",
       "order": 15
     },
     {
