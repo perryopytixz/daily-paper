@@ -6,7 +6,7 @@
     {
       "arxiv_id": "2612.09460",
       "label": "异步优化｜刻画固定延迟的最优轮次代价",
-      "text": "信息要延迟返回时，提前查询能否消除等待损失？论文允许广泛的自适应策略，证明固定延迟仍在线性尺度上进入最坏误差，并给出匹配算法。结果同时覆盖间隙与法锥残差。",
+      "text": "单调变分不等式寻找 $x^\\star\\in C$，满足\n$$\\langle F(x^\\star),y-x^\\star\\rangle\\ge0\\quad(\\forall y\\in C).$$\n这里 $C$ 是可行集、$F$ 是单调算子。信息延迟返回时，论文给出匹配上下界，说明固定延迟会在线性尺度上进入最坏误差。",
       "types": [
         "field",
         "group"
@@ -55,7 +55,7 @@
     {
       "arxiv_id": "2612.08427",
       "label": "束方法｜把双切面子问题化为一维求根",
-      "text": "保留过去切面后，子问题可能成为计算瓶颈。论文把结构投影与双切面近端子问题统一化为单变量求根，并给出可行性判断和初始区间的构造。",
+      "text": "双切面束方法的内层问题为\n$$\\min_{x\\in P}\\left\\{\\max\\{\\ell_1(x),\\ell_2(x)\\}+\\frac{\\|x-x_k\\|^2}{2\\rho}\\right\\}.$$\n两条切面保留最新与聚合的历史信息，$x_k$ 是近端中心。论文将这一带多面体约束的子问题化为单变量求根，并给出可行性判断和初始区间。",
       "types": [
         "group"
       ]
@@ -86,7 +86,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.09460v1",
       "abstract": "We determine the optimal asymptotic minimax round rates of smooth monotone variational inequalities when every first-order response is delayed by a fixed number \\(\\tau\\) of rounds. The algorithm class allows arbitrary randomized adaptive transcript computation, at most one real query per round, idling, blind queries, and queries outside the feasible set. On a closed convex domain of Euclidean diameter \\(D\\), with an \\(L\\)-Lipschitz monotone operator, we prove that every \\(N\\)-round method satisfies \\[ \\mathbb E[\\operatorname{res}_C(\\widehat x)]\\ge \\frac{\\tau LD}{64(N+2\\tau)},\\qquad \\mathbb E[\\operatorname{gap}_C(\\widehat x)]\\ge \\frac{\\tau LD^2}{4096(N+2\\tau)} \\] on an algorithm-independent high-dimensional distribution of instances. Spaced extragradient and composite-FEG give order-matching upper bounds, with exact finite-horizon query accounting. Hence the optimal asymptotic rates are \\(\\Theta(\\tau LD^2/N)\\) for the Minty gap and \\(\\Theta(\\tau LD/N)\\) for the normal-cone residual as \\(N/\\tau\\to\\infty\\). A \\(\\tau\\)-lane round-robin method attains the same explicit bounds without idling. The lower bound combines exactly flat gated operators with a new response-time depth coupling: a depth cap is governed by earliest possible response arrivals rather than by the number of issued queries. The argument requires no span, coordinate, or zero-respecting restriction. As implementation verification, round-by-round simulations on affine skew and nonlinear gated instances check the causal schedule accounting and illustrate the predicted inverse-iteration scaling on the tested runs; they are not used as independent evidence for the minimax lower bound.",
-      "summary": "一阶信息必须等待固定轮数才能返回时，求解单调变分不等式究竟要多付出多少通信或等待轮次？作者在每轮至多一次查询的模型中，允许随机化、提前发起查询和任意利用已收到的信息，证明延迟会在线性尺度上进入最坏情形误差。间隔执行外梯度法，以及多条独立计算链轮流查询，都能达到同阶上界。\n\n下界同时覆盖间隙函数和法锥残差，但针对共同固定延迟和随预算增大的高维问题；它不直接等同于任意异步网络的性能定律。",
+      "summary": "一阶信息必须等待固定轮数才能返回时，求解单调变分不等式究竟要多付出多少通信或等待轮次？这里要寻找可行集 $C$ 中的点 $x^\\star$，使\n$$\\langle F(x^\\star),y-x^\\star\\rangle\\ge 0\\quad\\text{对所有 }y\\in C,$$\n其中 $F$ 是单调算子，每次查询的算子值都需等待固定轮数才能收到。作者在每轮至多一次查询的模型中，允许随机化、提前发起查询和任意利用已收到的信息，证明延迟会在线性尺度上进入最坏情形误差。间隔执行外梯度法，以及多条独立计算链轮流查询，都能达到同阶上界。\n\n下界同时覆盖间隙函数和法锥残差，但针对共同固定延迟和随预算增大的高维问题；它不直接等同于任意异步网络的性能定律。",
       "reason": "下界按信息最早何时到达来控制可获知的深度，可用于区分异步算法自身的稳定性限制与信息等待造成的根本瓶颈。",
       "order": 1
     },
@@ -166,7 +166,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.10225v1",
       "abstract": "Point convergence of the Nesterov flow for $\\alpha>3$ was previously established in \\cite{Attouch2018}. The critical case $\\alpha=3$ was recently settled in \\cite{JangRyu2026}. For every $0<\\alpha<3$, we construct a continuously differentiable, globally Lipschitz convex objective with a nonempty set of minimizers for which the Nesterov trajectory escapes to infinity while its objective value converges to the minimum. This resolves the remaining open regime $1\\leq\\alpha<3$ of this longstanding question.",
-      "summary": "Nesterov 连续流的目标值趋于最优，并不保证轨迹收敛到某个解。对阻尼系数低于临界值的情形，作者构造二维、连续可微且全局 Lipschitz 的凸函数，使轨迹沿无界最优解集的方向逃向无穷，同时目标值仍趋于最小值。该反例补齐了点收敛问题中尚未解决的阻尼区间。\n\n这里的 Lipschitz 性首先指函数本身；更强的光滑梯度性质只在文中覆盖的部分阻尼区间成立。结论讨论连续时间轨迹，不能直接当作离散加速法的发散定理。",
+      "summary": "Nesterov 连续流的目标值趋于最优，并不保证轨迹收敛到某个解。论文研究的连续时间动力系统为\n$$\\ddot x(t)+\\frac{\\alpha}{t}\\dot x(t)+\\nabla f(x(t))=0,$$\n其中 $x(t)$ 是轨迹，$f$ 是待最小化的凸目标，$\\alpha$ 控制阻尼强度。对阻尼参数低于临界值的情形，作者构造二维、连续可微且全局 Lipschitz 的凸函数，使轨迹沿无界最优解集的方向逃向无穷，同时目标值仍趋于最小值。该反例补齐了点收敛问题中尚未解决的阻尼区间。\n\n这里的 Lipschitz 性首先指函数本身；更强的光滑梯度性质只在文中覆盖的部分阻尼区间成立。结论讨论连续时间轨迹，不能直接当作离散加速法的发散定理。",
       "reason": "反例把目标值收敛、轨迹有界和点收敛清楚分开，也提示能量分析中哪些信息仍不足以控制迭代位置。",
       "order": 5
     },
@@ -207,7 +207,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.08427v1",
       "abstract": "We study the problem of projecting a point onto the intersection of a polyhedron and a hyperplane, which has numerous applications in operations research and machine learning. By analyzing the Karush-Kuhn-Tucker (KKT) conditions, we show that the problem reduces to a scalar root-finding problem for the Lagrange multiplier associated with the hyperplane. We identify three oracles that enable numerous root-finding methods, including bisection: a projection oracle onto the polyhedron, a feasibility oracle checking the nonemptiness of the intersection, and a bound oracle that provides an initial interval for the Lagrange multiplier. We show that these oracles are available for many polyhedra with structured or unstructured hyperplanes, including the box-constrained monotone cone. Finally, we show how our framework enables an efficient implementation of a two-cut proximal bundle method both theoretically and numerically, and we provide box-hyperplane projection benchmarks.",
-      "summary": "束方法保留过去切面后，约束近端子问题往往成为每步计算的瓶颈。作者先研究多面体与单个超平面交集上的欧氏投影，将其化为一个拉格朗日乘子的单调求根问题，并明确所需的投影、可行性和初始区间三个计算接口。对多类结构多面体给出实现后，再把双切面近端束子问题也归约到这一框架。结果改善的是子问题求解组织与实现，未声称改变束方法本身的外层收敛阶。",
+      "summary": "束方法保留过去切面后，约束近端子问题往往成为每步计算的瓶颈。例如，文中的双切面束方法需要求解\n$$\\min_{x\\in P}\\left\\{\\max\\{\\ell_1(x),\\ell_2(x)\\}+\\frac{\\|x-x_k\\|^2}{2\\rho}\\right\\},$$\n其中 $P$ 是多面体约束集，$x_k$ 是当前近端中心，$\\rho$ 是近端参数；两条仿射切面分别保留最新信息与此前模型的聚合信息。\n\n作者先研究多面体与单个超平面交集上的欧氏投影，将其化为一个拉格朗日乘子的单调求根问题，并明确所需的投影、可行性和初始区间三个计算接口。对多类结构多面体给出实现后，再把上述双切面子问题归约到这一框架。结果改善的是子问题求解组织与实现，未声称改变束方法本身的外层收敛阶。",
       "reason": "与保留少量历史切面的束模型直接相关，尤其值得看端点判断如何为双切面子问题提供可行性证书和固定求根区间。",
       "order": 7
     },
@@ -245,7 +245,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.10287v1",
       "abstract": "Beck and Teboulle's FISTA is a celebrated algorithm for minimizing the sum of two convex functions, one of which is smooth. The convergence of its iterates remained elusive until October 2025, when Jang and Ryu as well as Boţ, Fadili, and Nguyen proved weak convergence. In this paper, we show that this convergence may fail to be strong. This failure also occurs for the Chambolle-Dossal parameters as well as for Nesterov's accelerated gradient method.",
-      "summary": "FISTA 迭代已知可以弱收敛，但在无限维 Hilbert 空间中，这仍不意味着到解的距离趋于零。作者用一个闭凸锥上的凸二次最小化问题构造显式反例：迭代弱收敛到唯一最优解，范数却保持正的极限。反例也覆盖 Chambolle–Dossal 参数和相应的 Nesterov 加速梯度形式。有限维空间中弱收敛与强收敛等价，因此不能据此推断通常有限维实现也有相同现象。",
+      "summary": "FISTA 迭代已知可以弱收敛，但在无限维 Hilbert 空间中，这仍不意味着到解的距离趋于零。作者构造的反例是\n$$\\min_{x\\in K}\\frac12\\operatorname{dist}(x,H)^2,$$\n其中 $H$ 是超平面，$K$ 是专门构造的闭凸锥。这个凸二次目标在约束集上有唯一最优解，但 FISTA 迭代弱收敛到该解时，范数却保持正的极限。\n\n反例也覆盖 Chambolle–Dossal 参数和相应的 Nesterov 加速梯度形式。有限维空间中弱收敛与强收敛等价，因此不能据此推断通常有限维实现也有相同现象。",
       "reason": "具体几何构造说明，即使解唯一、目标结构简单，惯性迭代的弱收敛结论也无法自动升级为范数收敛。",
       "order": 9
     },
@@ -289,7 +289,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2601.20345v2",
       "abstract": "This paper studies consensus-based decentralized stochastic optimization for minimizing possibly non-convex expected objectives with convex non-smooth regularizers and nonlinear functional inequality constraints. We reformulate the constrained problem using the exact-penalty model and develop two algorithms that require only local stochastic gradients and first-order constraint information. The first method, \\textbf{D}ecentralized-\\textbf{S}tochastic \\textbf{M}omentum-based \\textbf{P}rox-\\textbf{L}inear Algorithm (D-SMPL) combines constraint linearization with a prox-linear step, resulting in a linearly constrained subproblem per iteration. Building on this approach, we propose a successive convex approximation (SCA) variant, \\textbf{D}ecentralized \\textbf{SCA} \\textbf{M}omentum-based \\textbf{P}rox-\\textbf{L}inear (D-SCAMPL), which handles additional objective structure through strongly convex surrogate subproblems while still allowing infeasible initialization. Both methods incorporate recursive momentum-based gradient estimators and a consensus mechanism requiring only two communication rounds per iteration. Under standard smoothness and regularity assumptions, both algorithms achieve an oracle complexity of $Ø(\\epsilon^{-3/2})$, matching the optimal rate known for unconstrained centralized stochastic non-convex optimization. Numerical experiments on synthetic and energy-optimal ocean trajectory planning corroborate the theory and demonstrate improved performance over existing decentralized baselines.",
-      "summary": "分布式随机优化同时具有非凸目标、非光滑正则项和非线性不等式约束时，直接投影到完整可行集可能很昂贵。作者用精确罚模型处理约束，再通过约束线性化构造局部子问题，结合递归动量梯度估计与邻居间一致性更新。两个算法允许不可行初始化，在相应正则性、采样和网络条件下给出近似 KKT 与一致性误差保证，每步使用两轮通信。其保证不要求每次迭代都可行。",
+      "summary": "分布式随机优化同时具有非凸目标、非光滑正则项和非线性不等式约束时，直接投影到完整可行集可能很昂贵。论文研究的模型为\n$$\\begin{aligned}\\min_{x\\in\\mathbb R^d}\\quad&\\frac1n\\sum_{i=1}^{n}f_i(x)+h(x)\\\\\\text{s.t.}\\quad&g_k(x)\\le0\\quad(k=1,\\ldots,m),\\end{aligned}$$\n其中 $f_i$ 是节点 $i$ 的期望损失，节点只能访问自己的随机目标信息；$h$ 是凸正则项，$g_k$ 描述光滑凸约束。\n\n作者用精确罚模型处理约束，再通过约束线性化构造局部子问题，结合递归动量梯度估计与邻居间一致性更新。两个算法允许不可行初始化，在相应正则性、采样和网络条件下给出近似 KKT 与一致性误差保证，每步使用两轮通信。其保证不要求每次迭代都可行。",
       "reason": "可重点研究约束线性化、梯度跟踪和动量估计的误差怎样共同进入分布式复杂度分析。",
       "order": 11
     },
@@ -308,7 +308,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.10517v1",
       "abstract": "In this paper, we propose a simple adaptive method for structured convex optimisation in which the gradient of the smooth term is locally Lipschitz continuous. By ``simple '', we mean that the method requires no explicit step-size cap and that the candidate approximating the inverse local Lipschitz constant does not depend on previous step-size updates. We prove convergence of the iterates and establish a sublinear ergodic rate. Furthermore, we derive a distributed algorithm for a multi-agent minimisation problem in which each agent has access only to its own smooth and nonsmooth objective terms. The implementation requires communication between neighbours and scalar aggregation, but no knowledge of the Lipschitz constants of the local gradients. Preliminary numerical experiments are presented to compare the proposed strategies with existing methods.",
-      "summary": "分布式复合凸优化常需要提前知道全局光滑常数，才能选定原始—对偶步长。作者利用相邻迭代的局部信息自适应选步，去掉显式步长上限，并证明迭代收敛和次线性遍历速率。在固定无向连通网络上的实现只交换邻居信息，但还需要标量聚合来协调步长；因此不能把它理解为完全没有全局协调的方案。",
+      "summary": "分布式复合凸优化常需要提前知道全局光滑常数，才能选定原始—对偶步长。论文的一般模型是光滑项与非光滑项的复合凸最小化；在网络应用中，各节点协作求解\n$$\\min_{x\\in\\mathbb R^d}\\sum_{i=1}^{m}\\bigl(f_i(x)+h_i(x)\\bigr),$$\n其中每个节点 $i$ 只掌握自己的非光滑项 $f_i$ 和光滑项 $h_i$，共同决定变量 $x$。\n\n作者利用相邻迭代的局部信息自适应选步，去掉显式步长上限，并证明迭代收敛和次线性遍历速率。在固定无向连通网络上的实现交换邻居信息，但还需要标量聚合来协调步长；因此不能把它理解为完全没有全局协调的方案。",
       "reason": "步长候选不再依赖此前步长的递推缩小，适合对照已有自适应分裂方法，检查局部曲率估计与通信协调如何分工。",
       "order": 12
     },
@@ -368,7 +368,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.11217v1",
       "abstract": "Finding a descent direction for a bilevel program is very difficult, because its feasible set depends on the optimality of the lower-level problem. A popular way to overcome this challenge is the Approximate Implicit Differentiation (AID) approach: the lower-level problem is first solved inexactly, and the hypergradient is then computed via the implicit function theorem. AID has good theoretical convergence rates and is well suited to parallelisation. However, it has typically been developed only for bilevel programs with unconstrained lower-level problems whose optimal solution mappings are differentiable. We drop both assumptions. Without differentiability, the hypergradient may not exist. We therefore introduce a mechanism for computing a generalised gradient within AID, together with a framework guaranteeing that it lies in the Clarke subdifferential of the implicit objective. We then derive a necessary and sufficient condition on the generalised Jacobians involved, along with an algorithmic procedure for selecting Jacobians that satisfy it. Together, these results extend AID to constrained lower-level problems with nonsmooth optimal solution mappings. Under a strong semismoothness assumption, we establish a gradient descent convergence rate to Clarke stationarity of the same order as in the unconstrained case. We also prove that our assumptions hold for four well-known machine learning applications. Numerical experiments compare our approach with the Karush--Kuhn--Tucker and value function reformulations, and other algorithms from the literature. Our method is competitive on small- and medium-scale problems, but significantly outperforms them once the lower-level problem is scaled up to tens of thousands of variables.",
-      "summary": "双层优化的下层带约束时，最优解映射即使唯一，也可能在活跃约束变化处不可微。作者扩展近似隐式微分方法，用经过选择的广义 Jacobian 计算上层广义梯度，并给出其确实属于隐式目标 Clarke 次微分的充要条件和选择程序。在强半光滑等假设下，算法得到通向 Clarke 平稳性的收敛速率。方法允许下层使用成熟求解器，不必把每一步内层迭代展开求导。",
+      "summary": "双层优化的下层带约束时，最优解映射即使唯一，也可能在活跃约束变化处不可微。论文把这类问题写成\n$$\\begin{aligned}\\min_{x\\in X}\\quad&f(x,y(x)),\\\\ y(x)={}&\\operatorname*{arg\\,min}_{y\\in Y(x)}g(x,y),\\end{aligned}$$\n其中 $x$ 是上层决策，$y(x)$ 是给定 $x$ 后下层的唯一最优解，$Y(x)$ 描述下层约束。上层需要了解自己的决策会怎样改变这个下层解。\n\n作者扩展近似隐式微分方法，用经过选择的广义 Jacobian 计算上层广义梯度，并给出其确实属于隐式目标 Clarke 次微分的充要条件和选择程序。在强半光滑等假设下，算法得到通向 Clarke 平稳性的收敛速率。方法允许下层使用成熟求解器，不必把每一步内层迭代展开求导。",
       "reason": "重点在于广义 Jacobian 的合法选择：形式上对最优性系统求导，并不自动得到正确的上层广义梯度。",
       "order": 15
     },
@@ -388,7 +388,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.11644v1",
       "abstract": "Consider a statistical learning problem $(\\mathcal{H},\\mathcal{Z},\\ell)$ with a nonempty closed convex hypothesis space $\\mathcal{H}\\subseteq\\mathbb{R}^d$ and convex $G$-Lipschitz sample losses $\\ell(\\cdot,z)$. Given $n$ i.i.d. observations $Z_1,\\dots,Z_n$ from an unknown law $\\mu$, the learner seeks to minimize the population risk $R_\\mu(h)=\\int_{\\mathcal{Z}}\\ell(h,z)d\\mu(z)$, assumed finite and attaining its minimum. Following Asi and Duchi (2019), we study one-pass methods that, starting from a deterministic $W_0\\in\\mathcal{H}$, compute $$W_t=\\arg\\min_{h\\in\\mathcal{H}}\\{M_t(h)+\\|h-W_{t-1}\\|^2/(2\\eta)\\}, \\quad t=1,\\dots,n,$$ with a constant stepsize $\\eta>0$. Each $M_t$ is lower semicontinuous, convex, depends only on the observations seen so far and possibly independent randomness, and satisfies almost surely $$\\ell(W_{t-1},Z_t)-G\\|h-W_{t-1}\\|\\le M_t(h)\\le\\ell(h,Z_t)$$ for all $h\\in\\mathcal{H}$. With suitably tuned constant stepsizes, the last iterate attains the minimax excess risk rates $DG/\\sqrt{n}$ in expectation and $DG\\min\\{1,\\sqrt{\\ln(e/\\delta)/n}\\}$ at any prescribed confidence level $1-\\delta$, with $\\delta\\in(0,1/8]$, up to constants depending only on $d$, where $D$ bounds the distance from $W_0$ to the set of population risk minimizers. We establish the same rates for the averaged iterate with dimension-independent constants. To the best of our knowledge, these are the first minimax-optimal last-iterate guarantees in every fixed dimension with constant stepsizes for both the projected stochastic subgradient and stochastic proximal point methods. This reveals a separation from stochastic optimization with convex $G$-Lipschitz objectives and unbiased stochastic subgradient oracles with noise norm almost surely bounded by $G$: even in dimension two, the optimal worst-case expected last-iterate rate is unattainable with any constant stepsize ( arXiv:2611.27922 , Theorem 1).",
-      "summary": "对独立同分布样本的凸 Lipschitz 损失只扫描一遍，常步长随机次梯度或近端法的最后一个迭代能否达到最优学习误差？作者在每个固定维数下给出肯定答案，并证明期望与指定置信度下的最优阶保证；常数依赖维数，平均迭代另有不依赖维数的界。关键是每个样本损失本身都凸，这比只要求总体目标凸、随机梯度无偏的预言机模型更强，因而与后者的反例并不矛盾。",
+      "summary": "对独立同分布样本的凸 Lipschitz 损失只扫描一遍，常步长随机次梯度或近端法的最后一个迭代能否达到最优学习误差？这里的学习目标是\n$$\\min_{h\\in\\mathcal H}R_\\mu(h),\\qquad R_\\mu(h)=\\mathbb E_{Z\\sim\\mu}[\\ell(h,Z)],$$\n其中 $h$ 是待学习的参数，$\\mathcal H$ 是闭凸参数集，$\\mu$ 是未知的数据分布；学习者只能观察来自该分布的样本。\n\n作者在每个固定维数下给出肯定答案，并证明期望与指定置信度下的最优阶保证；常数依赖维数，平均迭代另有不依赖维数的界。关键是每个样本损失本身都凸，这比只要求总体目标凸、随机梯度无偏的预言机模型更强，因而与后者的反例并不矛盾。",
       "reason": "它指出最后迭代分析中可用的样本结构：同一个样本损失在不同点的凸性关系，比单点的无偏性提供了更多信息。",
       "order": 16
     }
