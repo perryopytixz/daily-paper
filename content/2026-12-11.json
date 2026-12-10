@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-11",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.15340",
+      "types": [
+        "field"
+      ],
+      "label": "算子分裂｜更小吸引周期划出矩阵缩放的收敛边界",
+      "text": "Bregman 分裂用于矩阵缩放时，$4\\times3$ 和 $3\\times4$ 就能产生吸引周期，失败还可延伸到一片开放数据集。至多两行或两列则总会收敛；$3\\times3$ 情形仍未解决。"
+    },
+    {
+      "arxiv_id": "2612.15463",
+      "types": [
+        "field"
+      ],
+      "label": "约束优化｜识别边界变量后求解大规模最优传输",
+      "text": "对费用 $\\langle C,P\\rangle$ 最小、边际固定且 $0\\leq P\\leq U$ 的运输矩阵，$C$ 是费用、$U$ 是容量。作者用有界熵近端步识别应固定的变量，只在缩减问题上继续求解。算法可释放误固定变量，并用原问题 KKT 残差认证；线性或超线性理论仍以精确近端步等条件为前提。"
+    },
+    {
+      "arxiv_id": "2607.08753",
+      "types": [
+        "field"
+      ],
+      "label": "一阶算法分析｜把复杂性能证书变成简洁证明",
+      "text": "作者在性能估计证书上再做稀疏化，并搜索中间引理与势函数。除了简化已有精确界证明，还得到加速近端点法的一个鞍点差界。数值搜索负责发现结构，最终仍须验证精确证明恒等式。"
+    },
+    {
+      "arxiv_id": "2503.14981",
+      "types": [
+        "field"
+      ],
+      "label": "非光滑优化｜统一计算谱函数的近端解集",
+      "text": "函数 $\\Phi(X)=\\varphi(\\gamma(X))$ 只依赖对象 $X$ 的谱 $\\gamma(X)$。作者先在谱空间求解，再用嵌入算子提升回原空间，统一共轭、次梯度和 Bregman 近端计算；对框架内的非凸谱函数还能描述整个多值近端解集。"
+    },
+    {
+      "arxiv_id": "2612.14507",
+      "types": [
+        "group"
+      ],
+      "label": "历史信息加速｜为投影外推同时保护输入与输出",
+      "text": "线性互补问题要求 $z\\geq0$、$Az+q\\geq0$ 且二者内积为零，$z$ 是待求变量。作者用连续扫描的信息估计外推系数，分别检查试探点与加速输出；在收缩或对称正定等相应条件下保留全局线性收敛，并分析何时优于两次普通扫描。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.15340",
+      "version": 1,
+      "title": "When does BDRS converge? Counterexamples and convergence theorems for matrix scaling and optimal transport",
+      "authors": [
+        "Harrison Lemley"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15340v1",
+      "abstract": "This paper builds on a recent line of research regarding the Bregman Douglas-Rachford splitting method (BDRS) introduced by Ma, Xiao, and Zhao for optimal transport by studying the question of its convergence as a matrix scaling algorithm. On the side of failure to converge, positive real matrices of shape $4\\times3$ and $3\\times4$ for which BDRS has an attracting cycle are presented, having much smaller shapes than Ma's original $36\\times6$ counterexample which is proved here to have a cycle which is a saddle. A lemma lifts these counterexamples to any shape $m\\times n$ with $m,n\\ge3$ and at least one greater than $3$, so that every such shape admits an explicit counterexample and a positive-measure set of inputs for which BDRS fails to converge. A $33\\times6$ counterexample with largest cross-ratio less than $2^{48}$, much smaller than that of Ma's counterexample, is also presented. On the side of convergence, the paper also proves convergence for all positive matrices with at most $2$ rows or at most $2$ columns, and for any positive matrix with any shape as long as its largest cross-ratio is at most $43$, improving on Ma's $7+4\\sqrt3\\approx13.93$. These results were produced by a team of four AI agents with distinct roles led by the author, followed by additional follow-up sessions to extend and finish verifying the original results, and the AI-assisted methodology is explained here in detail.",
+      "summary": "矩阵缩放要寻找正对角因子，使 $X=\\operatorname{diag}(a)M\\operatorname{diag}(b)$ 具有指定行和与列和，其中 $M$ 是给定正矩阵。Bregman Douglas–Rachford 分裂被用于这类计算，但并非总会收敛。作者构造出更小的 $4\\times3$ 与 $3\\times4$ 吸引周期，并将反例推广到除 $3\\times3$ 外、行列数都至少为三的所有形状。失败可发生在一片开放的数据集合中，并非只在精确设置的孤立输入上出现。\n\n另一方面，论文证明至多两行或两列时总会收敛，并把任意形状下基于最大交叉比的充分阈值提高到 43。$3\\times3$ 的普遍收敛性仍未解决；这些结论针对论文研究的矩阵缩放迭代，不能推广到所有 Bregman 分裂方法。",
+      "reason": "吸引周期、维数边界与收敛充分条件放在同一框架中，能帮助区分算法失效是脆弱特例还是稳定现象。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.15463",
+      "version": 1,
+      "title": "A Bregman Proximal Point Method with Bound Identification for Linearly Constrained Optimal Transport",
+      "authors": [
+        "Di Hou",
+        "Tianyun Tang",
+        "Kim-Chuan Toh"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15463v1",
+      "abstract": "We propose a Bregman proximal point method with bound identification, called BIPPA, for discrete linearly constrained optimal transport. Its tailored bounded entropy kernel keeps the entries of the transport matrix within their bounds and the slack variables of the inequality side constraints positive through its domain without introducing additional dual variables. BIPPA first applies inexpensive block coordinate updates to all entries and uses the resulting reduced costs to fix entries at zero or at their upper bounds. On the remaining entries, it then solves the proximal subproblems by a Newton conjugate gradient method, releases incorrectly fixed entries by pricing, and stops based on the KKT residual of the original problem. Under the Slater condition and exact proximal steps, we prove eventual identification of reduced-cost signs and of the inequality constraints active at all optimal solutions, and $R$-linear or $R$-superlinear convergence of the KKT residual. If the reduced problems also satisfy the Slater condition, BIPPA terminates after finitely many steps with the required accuracy. In our experiments on eleven test problems from four classes, BIPPA achieves substantial computational savings over state-of-the-art solvers on CPU and GPU platforms and solves instances with approximately 268 million variables to a relative KKT residual of $10^{-8}$ in less than two minutes on a single NVIDIA GeForce RTX 3090 GPU.",
+      "summary": "带容量和线性侧约束的最优传输，需要在巨大运输矩阵中求高精度解。其基本目标是 $\\min_P\\langle C,P\\rangle$，要求 $P\\mathbf1=a$、$P^\\top\\mathbf1=b$、$0\\leq P\\leq U$，再加入侧约束；$C$ 是费用，$a,b$ 是边际质量，$U$ 是容量。作者设计有界熵核的 Bregman 近端点法，先用廉价更新判断哪些变量应固定在边界，再在剩余变量上用 Newton–共轭梯度求解，并允许释放误固定变量。\n\n理论在严格可行和精确近端步等条件下，给出边界识别及原问题 KKT 残差的线性或超线性收敛；有限精度终止还要求缩减问题严格可行。实际内层采用近似求解，数值结果展示了大规模高精度求解能力，不能将精确步定理直接视作任意内层误差下的保证。",
+      "reason": "将变量识别、纠错释放和原问题残差认证连起来，既利用最优解的边界结构，也避免只验证缩减子问题。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2607.08753",
+      "version": 2,
+      "title": "Finding Simple Proofs for First-Order Optimization",
+      "authors": [
+        "Daniel Berg Thomsen",
+        "Manu Upadhyaya",
+        "Baptiste Goujaud",
+        "Aymeric Dieuleveut",
+        "Adrien Taylor"
+      ],
+      "submitted": "2026-07-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2607.08753v2",
+      "abstract": "Mathematical progress relies on understanding proofs and adapting their ideas to new problems. Computer-generated arguments, whether from language models or numerical tools, can be unnecessarily complicated, obscuring which hypotheses are actually needed and how they combine to establish the result. Recent work on performance estimation problems has shown that performance bounds and complexity analyses of first-order optimization methods can be discovered by searching over a structured space of Lagrangian dual certificates. We cast the search for simpler proof structures as a second-stage optimization problem over these certificates. The objective is to minimize either the number of active hypotheses or the number of active residual terms, subject to certifying the desired bound. Our post-processing procedures use exhaustive sparsification, concave surrogates for set cardinality, and structured semidefinite programming (SDP) formulations to discover simple proofs and intermediate lemmas. These procedures yield a simpler proof of the classical worst-case function value guarantee for one-step gradient descent and autonomously prune hypotheses unnecessary for certifying the target bound to expose structured proof patterns for the fast gradient method. For the proximal point method and its accelerated variant, simpler proofs follow from potential functions recovered as intermediate lemmas. By distilling dense machine-generated certificates into compact proof structures, this workflow acts as a pre-processing step for the final proof, reducing the complexity that must be managed during human interpretation, reuse, and formalization.",
+      "summary": "性能估计问题可以自动找到一阶算法的收敛证书，但证书往往包含大量插值不等式和残差项，难以读懂或复用。作者在已有证书之上再做优化，寻找使用更少假设、更少残差项的证明，并通过半定规划发现能单独验证的中间引理和势函数。\n\n这些程序简化了梯度下降与近端点法的已知精确界证明，还为加速近端点法给出一个此前猜想的鞍点差界。所谓“简单”依赖选定的证书表示；稀疏化启发式不保证找到最简证明，数值搜索后仍须提取并核验精确恒等式。",
+      "reason": "值得借鉴的是把自动分析的输出转化为可理解的证明模块，而不仅获得一个性能数值；这些模块更便于迁移到新算法。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2503.14981",
+      "version": 3,
+      "title": "Convex Analysis in Spectral Decomposition Systems",
+      "authors": [
+        "Hòa T. Bùi",
+        "Minh N. Bùi",
+        "Christian Clason"
+      ],
+      "submitted": "2025-03-19",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2503.14981v3",
+      "abstract": "This work is concerned with the convex analysis of functions defined on (not necessarily finite-dimensional) Hilbert spaces whose values depend solely on a certain ``spectrum'' of the arguments, a class we term ``spectral functions.'' We propose a notion of a spectral decomposition system which brings together a wide array of settings underlying important applications such as Fourier-phase-invariant functions, mixed-norm regularization, functions of eigenvalues or (signed) singular values of matrices, and functions of singular values of Hilbert--Schmidt operators. We are particularly motivated by algorithmic requirements for evaluating convex analytical objects. Thus, a central contribution is a novel reduced minimization principle that enables the constructive reduction of minimization problems involving spectral functions to those of the simpler associated invariant functions. This result is then leveraged to explicitly evaluate the conjugates, subgradients, and set-valued Bregman proximity operators of spectral functions.",
+      "summary": "矩阵与算子优化经常涉及只依赖谱的函数，可写为 $\\Phi(X)=\\varphi(\\gamma(X))$，其中 $\\gamma$ 提取特征值、奇异值或其他谱信息。作者建立谱分解系统，将原空间中的极小化问题降到谱空间，再通过明确的嵌入算子把解提升回来。\n\n这一机制统一了共轭、次梯度及 Bregman 近端算子的计算，覆盖矩阵、Jordan 代数和若干无限维例子。对于满足框架条件的非凸谱函数，结果描述整个可能多值的近端解集，而不只是选出其中一个解；它不意味着任意非凸函数都有易算的近端映射。",
+      "reason": "降维与解集提升给出了能直接构造算法组件的规则，尤其有助于检查谱近端公式是否遗漏多值情形。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.14507",
+      "version": 1,
+      "title": "Safeguarded Spectral Acceleration of Projected Splitting Methods for Linear Complementarity Problems",
+      "authors": [
+        "Abhishek Kumar Singh Sengar",
+        "Bharat Kumar",
+        "Deepmala"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.14507v1",
+      "abstract": "A safeguarded spectral acceleration framework is developed for the classical projected Gauss-Seidel (PGS) and projected successive overrelaxation (PSOR) methods for large-scale sparse linear complementarity problems. A scalar secant estimate is used to extrapolate the input to a second projected sweep. The trial input is checked using a safeguarding functional, and its projected image is checked using the natural residual. The first projected image is retained if either check fails. Iterate-wise equivalences with two auxiliary-variable formulations are established for specific parameter choices. Global \\(R\\)-linear convergence is proved under weighted contractivity with fixed-point residual safeguarding and, over the full classical relaxation interval, for symmetric positive definite problems with quadratic-objective safeguarding. A computable relaxation bound is obtained for \\(H_+\\)-matrices, and a contractive PGS sweep is exhibited for a \\(P\\)-matrix outside this class. Under strict complementarity, conditions for eliminating an error component and improving on two ordinary sweeps are derived. Numerical experiments on structured test problems, a porous-dam free-boundary problem, and an American put-option pricing problem demonstrate substantial improvements over the corresponding classical projected iterations and competitive performance relative to recent modulus-based and projection-based methods.",
+      "summary": "线性互补问题要求 $z\\geq0$、$Az+q\\geq0$ 且 $z^\\top(Az+q)=0$，其中 $z$ 是待求变量。作者在投影 Gauss–Seidel 和投影超松弛迭代上，用连续两步的信息估计标量谱参数，对第二次扫描的输入作外推；只有试探点和输出分别通过保护检查时，才接受加速候选。\n\n对于加权收缩的基础扫描，以及采用适当目标保护的对称正定问题，论文证明全局线性收敛。严格互补时还分析了外推何时消除某个误差分量、优于两次普通扫描。实际加速幅度由实验支持，不能把它理解为任意互补矩阵上都能保证加速。",
+      "reason": "连续迭代信息怎样变成稳定的外推，以及为什么需要分别检查输入与输出，是研究受保护历史加速的具体切入点。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.14387",
+      "version": 1,
+      "title": "The Implicit Bias of Normalized Momentum Mirror Descent for Separable Linear Classification",
+      "authors": [
+        "Yixuan Yang",
+        "Gao Huang",
+        "Xiangkun Wu",
+        "Song Li"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.14387v1",
+      "abstract": "Understanding the implicit bias of optimization algorithms is central to explaining which interpolating solutions are selected by overparameterized models. In this paper, we characterize the implicit bias of normalized momentum mirror flow (NMMF) and normalized momentum mirror descent (NMMD) for separable linear classification with exponentially tailed losses and absolutely homogeneous mirror potentials. Within a unified framework for the continuous and discrete dynamics, we prove that the NMMF trajectory and the iterates generated by NMMD converge in direction to the maximum-margin classifier induced by the mirror geometry. We further establish convergence rates for both the Bregman directional error and the maximum-margin gap. Our results distinguish the roles of geometry and momentum: the mirror potential determines the selected maximum-margin solution, while momentum affects the optimization dynamics without altering the implicit bias. This perspective also connects with existing implicit bias results for optimizers such as Adam and Muon, suggesting more broadly that differences in solution selection may reflect the geometry induced by the optimizer. Experiments on linear models and neural networks corroborate these theoretical predictions.",
+      "summary": "动量会改变训练轨迹，是否也会改变最终选中的分类方向？论文研究可分线性分类下的归一化动量镜像下降。对应的最大间隔问题是 $\\max_{\\|w\\|_\\psi\\leq1}\\min_i y_i\\langle x_i,w\\rangle$，其中 $(x_i,y_i)$ 是样本与标签，$\\|\\cdot\\|_\\psi$ 由镜像几何决定。\n\n对指数尾损失、规定的齐次平滑镜像势和衰减步长，作者证明连续动力系统及离散算法都趋向该几何决定的最大间隔方向，并给出方向误差和间隔差的速率。动量影响轨迹与常数，但不改变这里的方向选择；神经网络中的类似现象来自实验，尚不是同样的普遍定理。",
+      "reason": "把几何决定的解选择与动量改变的优化过程分开，有助于比较不同历史机制时识别真正变化的对象。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.14955",
+      "version": 1,
+      "title": "Fast balanced augmented Lagrangian method for a linearly constrained convex optimization problem",
+      "authors": [
+        "Zhuo Li",
+        "Cuijie Zhang"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.14955v1",
+      "abstract": "In this paper, we propose a fast balanced augmented Lagrangian method (Fast-BALM) for solving a linearly constrained convex optimization problem. This method combines Nesterov acceleration technique and the balanced augmented Lagrangian method proposed by He and Yuan. Under some conditions, we establish convergence rates of $o(k^{s-2})$ measured by the function value residual and $o(k^{-1/2})$ by the feasibility violation, where $k$ is the iteration number and $s\\in(3/2,2)$ is a fixed constant. Finally, numerical experiments on the quadratic programming and the $\\ell_1$-$\\ell_2$ minimization problem are presented to demonstrate the performance of Fast-BALM.",
+      "summary": "线性等式约束凸优化 $\\min_x f(x)\\ \\mathrm{s.t.}\\ Ax=b$ 中，目标 $f$ 可以非光滑。作者在平衡增广拉格朗日法中引入原始变量的惯性外推，并重新协调对偶更新，通过固定正定度量处理约束矩阵。\n\n论文不要求目标强凸，在所列参数序列及误差控制条件下，证明目标值残差和约束违反量的渐近速率，并分析迭代收敛。方法仍需计算目标的近端映射和求解固定矩阵的线性系统；“加速”不代表本文已经证明对所有既有方法都有更好的复杂度。",
+      "reason": "原始与对偶两侧外推如何共同进入能量估计，以及怎样容纳近端误差，适合与等式约束下的历史加速方法对照。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2612.15291",
+      "version": 1,
+      "title": "Symmetric Term Sparsity",
+      "authors": [
+        "Daniel Brosch",
+        "Johannes Schmucker"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15291v1",
+      "abstract": "We study polynomial optimization problems that exhibit both symmetry and term sparsity and propose a framework for exploiting these two structures simultaneously in moment-SOS relaxations. The main idea is to modify the term-sparsity approach such that all chordal extensions preserve a prescribed symmetry group. This allows us to apply symmetry reduction to the resulting sparse semidefinite blocks. To this end, we investigate the structure of chordal graphs equipped with a group action. Building on these results, we develop an algorithm for constructing symmetry-preserving chordal extensions, and show how the symmetries of the resulting maximal cliques can be exploited individually. We specialize the framework to the natural action of the symmetric group $S_n$ on the variables and show that the graphs stabilize with respect to chordality once the number of variables is sufficiently large. We further compare our approach with an approach that constructs term-sparsity graphs in a symmetry-adapted basis and illustrate the potential benefits of combining symmetry and term sparsity on several benchmark instances.",
+      "summary": "多项式优化 $\\min_x f(x)\\ \\mathrm{s.t.}\\ g_j(x)\\geq0$ 的矩与平方和松弛可以同时具有置换对称性和项稀疏性，其中 $f,g_j$ 都是多项式。直接进行弦图扩展却可能破坏对称性，使两种结构难以共同利用。作者构造保持给定对称群的弦扩展，再对稀疏半定块分别作对称约简。\n\n对于完全对称多项式，论文还证明在限定每个单项式所涉变量数时，弦性结构在变量数足够大后稳定，并提供实现与基准比较。节省的是相应松弛的建模和求解成本，不代表有限阶松弛总能精确求出原非凸问题。",
+      "reason": "它解释了两种常用结构约简何时会互相干扰，并给出避免这种干扰的构造。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.15004",
+      "version": 1,
+      "title": "Bias-aware Bayesian Optimization for Bilevel Learning in Inverse Problems",
+      "authors": [
+        "Mike Baumann",
+        "Simone Göttlich",
+        "Simon Weissmann"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15004v1",
+      "abstract": "Hyperparameter selection for variational inverse problems can be formulated as a bilevel optimization problem in which each evaluation of the outer objective requires solving one or several lower-level reconstruction problems. In large-scale inverse problems, solving these problems to high accuracy can be computationally expensive, while derivatives of the upper-level objective may be unavailable. We propose a bias-aware Bayesian optimization framework that explicitly accounts for the error introduced by inexact lower-level solves. The outer objective is modeled by a Gaussian process, while computable error bounds for the approximate inner solutions yield bounds on the resulting observation bias. We incorporate these bias bounds into Gaussian process confidence intervals and derive a corresponding bias-aware acquisition rule. We establish high-probability regret bounds and characterize accuracy schedules that preserve sublinear cumulative regret. We further adapt a confidence-gap optimality certificate to biased evaluations and establish sufficient conditions for finite termination with a prescribed accuracy guarantee. Numerical experiments on signal denoising and computed tomography demonstrate that adapting the accuracy of the inner solves can substantially reduce computational effort compared to fixed high-accuracy evaluations, while retaining accurate hyperparameter selection and informative optimality certificates.",
+      "summary": "双层参数学习中，每次评估上层损失都要近似求解下层重建问题 $x_\\lambda(y)\\in\\arg\\min_x\\{D(Ax,y)+S_\\lambda(x)\\}$；$D$ 衡量数据误差，$S_\\lambda$ 是由参数 $\\lambda$ 控制的正则项。内层未求准会给上层观察带来系统偏差，不能简单当作零均值噪声。作者把可计算的偏差界加入高斯过程置信区间，据此选择下一次参数和停止时机。\n\n在有限参数候选集、下层解唯一及规定的高斯过程观察模型下，论文给出高概率累积遗憾界，并刻画内层精度怎样下降才能保持次线性遗憾和有限精度终止。认证针对该候选集，不是任意连续参数空间上的全局保证。",
+      "reason": "把数值求解误差直接纳入置信区间与停止证书，可以用来判断哪些内层计算值得继续提高精度。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.10410",
+      "version": 2,
+      "title": "The Missing Certificate: Sparse Sinkhorn for Semi-Relaxed Optimal Transport",
+      "authors": [
+        "XiaXue Ouyang",
+        "Xuan Jiang",
+        "Jiadi Lv",
+        "Jingyi Zhang",
+        "Cheng Meng"
+      ],
+      "submitted": "2026-12-07",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.10410v2",
+      "abstract": "Semi-relaxed optimal transport (SROT) enforces one marginal exactly while relaxing the other, making it suitable for comparing measures with unequal reliability. Although Sinkhorn iterations efficiently solve entropic SROT, each iteration requires dense Gibbs kernel actions with quadratic time complexity. Existing importance sparsification rules for OT do not directly extend to SROT: at the one-hard-marginal boundary, their sampling certificates degenerate to a trivial hard-marginal bound and lose the entrywise information required for effective kernel sampling. We introduce SparSROT, an importance-sparsified Sinkhorn method based on a new computable upper bound for the unknown optimal SROT plan. The resulting SROT-specific certificate combines both the distribution prior and local Gibbs geometry. By constructing a sparse kernel with $s=\\widetilde O(N)$ entries, SparSROT reduces the per-iteration cost from $O(N^2)$ to the near-linear complexity $\\widetilde O(N)$ with sample size $N$. Theoretically, we establish a high-probability guarantee showing that the sparse SROT value consistently approximates its dense counterpart. Experiments on synthetic benchmarks, generative modeling, and computer vision applications show that SparSROT achieves accurate approximation and favorable runtime scaling while preserving the task-level gains of dense SROT.",
+      "summary": "半松弛最优传输精确保持一侧边际、惩罚另一侧偏差。论文求解 $\\min_{T\\geq0,\\,T\\mathbf1=a}\\varepsilon\\mathrm{KL}(T\\|K)+\\lambda\\mathrm{KL}(T^\\top\\mathbf1\\|b)$，其中 $T$ 是运输矩阵，$K$ 是费用对应的 Gibbs 核，$a,b$ 是边际先验。作者发现直接沿用双边松弛的采样证书会在这一边界退化，因此推导保留局部核信息的新上界，用它对核作重要性稀疏采样。\n\n在核值有统一正下界、边际不过度集中等条件下，稀疏核的标量最优值高概率逼近稠密版本，每轮 Sinkhorn 计算可降到近线性开销。前处理仍包含二次成本，保证也不等于任意条件下都能准确恢复整个运输计划。",
+      "reason": "从退化的证书入手重新设计采样分布，比直接套用其他传输模型的稀疏化规则更有依据。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.14350",
+      "version": 1,
+      "title": "A proximal gradient algorithm for entropy-regularized stochastic control: a convergence rate analysis",
+      "authors": [
+        "Winston Yu",
+        "Qiang Du",
+        "Wenpin Tang"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.14350v1",
+      "abstract": "We propose a proximal gradient method for solving entropy-regularized stochastic control problems, in which the state space has arbitrary dimension and the control may enter the diffusion coefficient nonlinearly. Under a smallness condition on the effect of the control on the diffusion coefficient, on the terminal reward in the finite-horizon case, and for a sufficiently large discount factor, we show that the iterates of the proximal method converge at a superpolynomial rate to the optimal policy. In the finite-horizon case, under a mild assumption on the regularity of the density of the initial condition, we show that the rate of convergence is exponential. Our assumptions concern only the model data, the initial policy, and the step sizes. Finally, we present a numerical experiment that suggests that our assumptions may be stronger than necessary.",
+      "summary": "熵正则随机控制中，策略会同时改变漂移和扩散，已有策略优化分析常限制扩散的控制形式，或只保证到达最优值附近。作者利用 Gibbs 测度的几何构造近端梯度策略更新，允许多维状态和控制对扩散系数的非线性影响。\n\n在控制对扩散影响较小、折扣足够大等条件下，论文证明策略收敛到正则化问题的最优策略，并给出超多项式速率；有限时域还需终端奖励较小，初始分布满足额外条件时可得指数速率。模型无关实现的效果由数值实验展示，不能将理想策略更新的定理直接移作采样实现的保证。",
+      "reason": "其优化贡献在于直接控制策略间的几何关系，并把条件放在模型与初始化上，避免预先假定所有后续迭代都满足某种界。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.14838",
+      "version": 1,
+      "title": "Adaptive Hyper-parameter Transfer for Adaptive Step Sizes",
+      "authors": [
+        "Davide Pucci",
+        "Leonardo Galli",
+        "Matteo Lapucci",
+        "Holger Rauhut"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.14838v1",
+      "abstract": "To cope with the costs of tuning hyper-parameters to train increasingly large neural networks, \\textit{hyper-parameter transfer} suggests to perform the exhaustive search on a smaller, surrogate network and applying the best-performing hyper-parameters to train the large, target model. While the existing literature has been focusing on achieving zero-shot hyper-parameter transfer for a learning rate that is constant throughout training, in this paper we focus on the ambitious goal of transferring a whole sequence of adaptive step sizes from the training of the small network to that of the target one. We tackle this challenge by first studying the behavior of the step sizes yielded by monotone and nonmonotone line searches when training neural networks with different widths/depths. In general, we find out that there does not exist a fixed transfer parameter that allows to re-align their dynamics, least of all the value 1 (i.e., the zero-shot transfer parameter). We thus develop an adaptive transfer method that performs a line search on the small network, scales the resulting step size by an adaptive transfer parameter, and employs this value directly as an adaptive learning rate on the target network. By introducing an adaptive transfer parameter defined as the ratio of the gradient norms of the two loss functions, we establish the same convergence guarantees as classical gradient descent on smooth nonconvex functions without performing a line search on the target model. We test the proposed adaptive transfer algorithm against state-of-the-art stochastic line searches applied directly on the target model and show that the former is very competitive with the latter, especially in terms of per-epoch runtime.",
+      "summary": "训练大模型时，线搜索反复评估损失会增加成本。作者让一个较小的模型执行线搜索，再按两个模型当前梯度范数之比调整已接受的步长，将其用于目标模型，同时设置安全的步长下限。这样目标模型仍计算梯度，但不再执行自己的线搜索。\n\n对下有界的光滑非凸损失，确定性版本具有梯度趋零及与普通梯度下降同阶的平稳性迭代界；安全下限仍依赖目标光滑尺度。随机训练和非单调线搜索的效率提升由实验支持，不能据此认为完整随机理论或完全免调参已经成立。",
+      "reason": "分析展示了小模型上的下降怎样控制传给大模型的更新长度，也明确区分了迁移步长与迁移梯度。",
+      "order": 12
+    }
+  ]
+}
