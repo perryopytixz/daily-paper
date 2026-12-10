@@ -8,7 +8,7 @@
       "types": [
         "field"
       ],
-      "label": "算子分裂｜更小吸引周期划出矩阵缩放的收敛边界",
+      "label": "算子分裂｜吸引周期揭示矩阵缩放的失效边界",
       "text": "Bregman 分裂用于矩阵缩放时，$4\\times3$ 和 $3\\times4$ 就能产生吸引周期，失败还可延伸到一片开放数据集。至多两行或两列则总会收敛；$3\\times3$ 情形仍未解决。"
     },
     {
@@ -59,7 +59,7 @@
       ],
       "arxiv_url": "https://arxiv.org/abs/2612.15340v1",
       "abstract": "This paper builds on a recent line of research regarding the Bregman Douglas-Rachford splitting method (BDRS) introduced by Ma, Xiao, and Zhao for optimal transport by studying the question of its convergence as a matrix scaling algorithm. On the side of failure to converge, positive real matrices of shape $4\\times3$ and $3\\times4$ for which BDRS has an attracting cycle are presented, having much smaller shapes than Ma's original $36\\times6$ counterexample which is proved here to have a cycle which is a saddle. A lemma lifts these counterexamples to any shape $m\\times n$ with $m,n\\ge3$ and at least one greater than $3$, so that every such shape admits an explicit counterexample and a positive-measure set of inputs for which BDRS fails to converge. A $33\\times6$ counterexample with largest cross-ratio less than $2^{48}$, much smaller than that of Ma's counterexample, is also presented. On the side of convergence, the paper also proves convergence for all positive matrices with at most $2$ rows or at most $2$ columns, and for any positive matrix with any shape as long as its largest cross-ratio is at most $43$, improving on Ma's $7+4\\sqrt3\\approx13.93$. These results were produced by a team of four AI agents with distinct roles led by the author, followed by additional follow-up sessions to extend and finish verifying the original results, and the AI-assisted methodology is explained here in detail.",
-      "summary": "矩阵缩放要寻找正对角因子，使 $X=\\operatorname{diag}(a)M\\operatorname{diag}(b)$ 具有指定行和与列和，其中 $M$ 是给定正矩阵。Bregman Douglas–Rachford 分裂被用于这类计算，但并非总会收敛。作者构造出更小的 $4\\times3$ 与 $3\\times4$ 吸引周期，并将反例推广到除 $3\\times3$ 外、行列数都至少为三的所有形状。失败可发生在一片开放的数据集合中，并非只在精确设置的孤立输入上出现。\n\n另一方面，论文证明至多两行或两列时总会收敛，并把任意形状下基于最大交叉比的充分阈值提高到 43。$3\\times3$ 的普遍收敛性仍未解决；这些结论针对论文研究的矩阵缩放迭代，不能推广到所有 Bregman 分裂方法。",
+      "summary": "矩阵缩放要寻找正对角因子，使 $X=\\operatorname{diag}(a)M\\operatorname{diag}(b)$ 具有指定行和与列和，其中 $M$ 是给定正矩阵。Bregman Douglas–Rachford 分裂被用于这类计算，但并非总会收敛。作者在更小的 $4\\times3$ 与 $3\\times4$ 正矩阵上构造吸引周期，并将反例推广到除 $3\\times3$ 外、行列数都至少为三的所有形状。失败可发生在一片开放的数据集合中，并非只在精确设置的孤立输入上出现。\n\n另一方面，论文证明至多两行或两列时总会收敛，并把任意形状下基于最大交叉比的充分阈值提高到 43。$3\\times3$ 的普遍收敛性仍未解决；这些结论针对论文研究的矩阵缩放迭代，不能推广到所有 Bregman 分裂方法。",
       "reason": "吸引周期、维数边界与收敛充分条件放在同一框架中，能帮助区分算法失效是脆弱特例还是稳定现象。",
       "order": 1
     },
