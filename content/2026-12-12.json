@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-12",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.16902",
+      "types": [
+        "field"
+      ],
+      "label": "条件梯度方法｜固定几何下的四次最优速率",
+      "text": "对 $\\min_{x\\in S}f(x)$，目标与集合均强凸。作者在投影对偶上调用线性最小化预言机并恢复可行解，得到按总调用次数计的 $O(T^{-4})$ 目标误差界，以及固定几何参数的匹配最坏情形下界。困难实例可随时长变化，普通 Frank–Wolfe 不自动获得此速率。"
+    },
+    {
+      "arxiv_id": "2612.15822",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "历史信息加速｜把下降余量留给后续步长",
+      "text": "凸复合问题 $\\min_x\\{f(x)+\\psi(x)\\}$ 中，$f$ 光滑、$\\psi$ 可作近端计算。TRAP 累积历史下降不等式的未用余量，允许后续步长增大，无需线搜索或拒绝步，并保证迭代收敛。更大平均步长不等于更高目标收敛阶。"
+    },
+    {
+      "arxiv_id": "2612.16645",
+      "types": [
+        "field"
+      ],
+      "label": "无梯度优化｜同时处理单点探索的发散与方差",
+      "text": "每轮只观测一次目标 $\\Gamma(\\theta)$ 时，固定探索尺度即使面对二次目标也可能发散。随参数调整探索尺度可稳定轨迹，跟踪观测均值的滤波器进一步改善方差与偏差。理论假定函数观测无噪，且固定探索下的收敛点仍有探索偏差。"
+    },
+    {
+      "arxiv_id": "2612.16731",
+      "types": [
+        "field"
+      ],
+      "label": "非凸二次规划｜一个负方向也能造成精确求解困难",
+      "text": "对单纯形上的 $\\min x^\\top Qx$，即使矩阵及其切空间限制都只有一个负特征值，精确阈值判定仍 NP 困难。证明控制二进制编码与判定间隙，并区分不同可行域；这不排除相对精度近似算法。"
+    },
+    {
+      "arxiv_id": "2612.15538",
+      "types": [
+        "field"
+      ],
+      "label": "随机固定点｜先学混合权重，再迭代求解",
+      "text": "求解 $\\|x-Tx\\|\\leq\\varepsilon$，其中 $T$ 是有限马尔可夫状态对应映射的平稳混合。先估计权重、重建经验算子，再正则化迭代，取得匹配的 $\\widetilde O(\\varepsilon^{-2})$ 转移复杂度。关键前提是状态可观察，给定状态的分量映射可精确计算。"
+    },
+    {
+      "arxiv_id": "2612.15790",
+      "types": [
+        "group"
+      ],
+      "label": "分布式约束优化｜保持可行输出并追踪时变目标",
+      "text": "各节点协同最小化 $\\sum_i f_i(x_i;p_i(t))$，同时满足仿射耦合约束。辅助变量分配约束，本地求解给出始终可行的连续输出；在强凸性等前提下指数趋近可调误差范围，持续参数变化仍带来跟踪误差。"
+    },
+    {
+      "arxiv_id": "2612.16122",
+      "types": [
+        "group"
+      ],
+      "label": "分布式在线优化｜在损失函数空间做加速通信",
+      "text": "Hadamard 流形上的测地凸在线优化，通过隐式近端与 Fréchet 均值去掉遗憾界中的曲率因子。进一步在累计损失函数上执行加速通信，改善网络依赖；理论使用精确子问题求解，函数消息的表示成本需单独考虑。"
+    },
+    {
+      "arxiv_id": "2506.18075",
+      "types": [
+        "group"
+      ],
+      "label": "分布式随机优化｜证明有向图上的线性加速",
+      "text": "对 $\\min_x n^{-1}\\sum_i f_i(x)$，Push–Pull 用不同权重交换参数和梯度。多步分析控制最优性、共识及跟踪误差，证明超过网络相关过渡时长后获得节点数意义的线性迭代加速；目标可非凸，不保证实际耗时同比例缩短。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.16902",
+      "version": 1,
+      "title": "The Optimal $T^{-4}$ Rate for Linear-Oracle Optimization over Strongly Convex Sets",
+      "authors": [
+        "Sebastian Pokutta"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16902v1",
+      "abstract": "Frank-Wolfe with exact line search or short steps can exhibit an objective error of $\\Omega(T^{-2})$ after $T$ iterations, even for a quadratic over the $\\ell_2$-ball in $\\mathbb{R}^2$ (Halbey et al., 2026), matching the short-step upper bound of Garber and Hazan (2015). For methods that may query arbitrary linear directions, Grimmer and Liu (2026) and Pokutta (2026) prove lower bounds of order $LD^2/T^2$, where $D$ is the diameter of their hard set. These sets must shrink with the horizon: at fixed set curvature $\\alpha$ their diameter is $\\Theta(1/(\\alpha T))$, which turns the bound into order $T^{-4}$. For any prescribed $\\alpha$ and $D$, however, these constructions exist only for horizons $T=O(1/(\\alpha D))$ and give no rate as $T\\to\\infty$, so the optimal rate at fixed geometry was open. We fix $\\alpha$ and $D$ independently of $T$, with $0<\\alpha D<2$, and consider an $L$-smooth and $\\mu$-strongly convex objective. We give a deterministic algorithm that, in every dimension, attains objective error $O(T^{-4})$ after a total of $T$ gradient evaluations and linear minimizations, only $O(\\kappa\\log T)$ of which are gradient evaluations, where $\\kappa=L/\\mu$; an accelerated outer loop lowers this to $O(\\sqrt{\\kappa}\\log T)$ and improves the dependence of the constant on $\\kappa$. We prove a matching lower bound of $\\Omega(T^{-4})$ on the expected error of every randomized method, on one distribution of instances for each $T$; a mixture over dyadic horizons gives one distribution for all $T$, up to a factor $(\\log T)^2$. Even exact fully corrective Frank-Wolfe can leave error $\\Omega(T^{-2})$ after $T$ atom additions. Finally, both bounds extend to $(\\alpha,q)$-uniformly convex sets with $q\\ge 2$: for $2^q\\alpha D^{q-1}\\le 1$ the optimal rate is $T^{-(q+2)/(q-1)}$, which improves the Frank-Wolfe rate $T^{-q/(q-1)}$ by a factor $T^{-2/(q-1)}$.",
+      "summary": "线性最小化预言机只返回给定方向上最有利的可行点，比直接投影便宜，但通常 Frank–Wolfe 的速度也更慢。论文研究 $\\min_{x\\in S}f(x)$，其中目标 $f$ 光滑且强凸，可行集 $S$ 也具有强凸几何。作者把投影问题转到对偶侧，用加速迭代调用线性预言机，再恢复可行解。\n\n固定目标的光滑性、强凸性以及集合曲率和直径后，新方法按梯度与线性预言机的总调用次数 $T$，得到目标误差 $O(T^{-4})$，并构造允许随机算法的匹配最坏情形下界。下界的困难实例可随 $T$ 改变；用一个固定分布覆盖所有时长时还差对数因子。结论不是普通 Frank–Wolfe 自动获得四次速率，几何参数的边界情形也另作处理。",
+      "reason": "对偶近似投影与可行性恢复给出了利用集合曲率的新途径；固定几何参数后再比较上下界，也澄清了不同复杂度表述之间的差别。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.15822",
+      "version": 1,
+      "title": "It's a TRAP! Transferable-Reserve Adaptive Proximal Gradient Beyond $1.7/L$ without Line Search",
+      "authors": [
+        "Nazarii Tupitsa"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15822v1",
+      "abstract": "Convergence analysis in optimization often relies on inequalities that are not tight at every iteration. Our main idea is to accumulate the differences between the right- and left-hand sides of these inequalities. We call the resulting quantity the reserve. We incorporate the reserve into the potential function of the proximal gradient method. Keeping the reserve nonnegative ensures that the potential does not increase. A positive reserve allows us to increase the upper bound on the next step size. We develop TRAP, an adaptive proximal gradient method for convex composite optimization. TRAP starts from any positive step size. It requires no line search, rejected steps, known smoothness constants, or prescribed summable sequence controlling step growth. Objective values and gradients are evaluated only at accepted iterates. We prove convergence of the iterates, summability of objective gaps, and explicit $O(1/K)$ bounds for the best and weighted-average iterates. Under local $L$-smoothness, all step sizes on a nonterminating trajectory are at least $1/(\\sqrt2 L)$ after finitely many iterations. The asymptotic mean step is at least $1/L$ for TRAP and $31/(20L)$ for a variant. Under global $L$-smoothness, the latter bound improves to $83/(50L)$ for convex composite problems. For smooth problems under global $L$-smoothness, we prove a mean-step bound of $(1+1/\\sqrt2)/L$ and improve it to $7/(4L)$ for a variant. We prove local linear convergence for smooth problems with a positive definite limiting Hessian using the original curvature bound. Under $(L_0,L_1)$-smoothness, we give a finite bound on the number of small steps. We obtain rates of $O(L_0/K)$ for smooth problems and $O((L_0+L_1\\|\\nabla f(x^*)\\|)/K)$ for composite problems. Numerical experiments show strong performance of TRAP compared with existing adaptive first-order methods on smooth and composite problems.",
+      "summary": "自适应近端梯度法求解 $\\min_x\\{f(x)+\\psi(x)\\}$，其中 $f$ 光滑凸、$\\psi$ 凸且可计算近端映射。TRAP 将此前下降不等式中未用尽的余量累积为一个标量，允许后续迭代用它放宽步长上界，同时保持势函数下降。它可从任意正步长开始，只在接受的迭代点计算目标和梯度，无需线搜索或预先知道光滑常数。\n\n论文证明迭代点收敛，并给出最佳点和加权平均点的 $O(1/K)$ 目标误差界；还分析原算法及若干变体的平均步长下界。更大的平均步长是步长性质，不能直接等同于更高的目标收敛阶。光滑问题在非退化极小点附近另有局部线性结果。",
+      "reason": "值得研究的是把历史下降余量作为可转移的资源，而不是每一步都重新要求相同的下降条件；近端情形与无拒绝步的实现也便于比较。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.16645",
+      "version": 1,
+      "title": "Stabilization and Acceleration of Single-Observation Gradient-Free Optimization via State-Dependent Exploration and Zig-Zag Probing",
+      "authors": [
+        "Caio Kalil Lauand",
+        "Sean Meyn"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16645v1",
+      "abstract": "Simultaneous perturbation stochastic approximation (SPSA) is an approach to gradient-free optimization introduced by Spall. The single-observation version, 1SPSA, is the natural choice when each function evaluation is a new experiment on a running system. Two obstacles limit its use: existing theory assumes that the estimates are bounded, and the variance of the estimates grows as the exploration gain $\\varepsilon$ is reduced. This paper removes both. (i) Stabilization: with an exploration gain that does not depend on the estimates, 1SPSA may diverge, even for a quadratic objective, while a state-dependent exploration gain ensures convergence from every initial condition. (ii) A tradeoff: for a general Markovian exploration sequence, the Polyak-Ruppert covariance and the asymptotic bias are identified to leading order in $\\varepsilon$. Exploration with memory, such as zig-zag exploration, reduces the covariance from order $\\varepsilon^{-2}$ to order $\\varepsilon^{2}$, but the same memory creates an asymptotic bias of order $\\varepsilon^{-2}$. (iii) Acceleration: a tamed washout filter, which subtracts a running estimate of the mean from a normalized observation, escapes the tradeoff: with i.i.d. exploration the covariance and the asymptotic bias are both of order $\\varepsilon^2$. Finite-$n$ bounds are obtained, and an application to the tuning of a PI controller illustrates the theory.",
+      "summary": "单次函数观测的无梯度优化，每轮只能在一个扰动点观测目标 $\\Gamma(\\theta)$，不能同时取得正负两次实验。作者指出，固定的探索尺度即使面对二次目标也可能使单点 SPSA 发散，并设计随当前参数增长的探索尺度，建立轨迹有界性。\n\n论文进一步分析带记忆探索的方差与偏差权衡，再用跟踪观测均值的滤波器消除这一障碍。理论假定函数观测无噪，随机性来自探索；收敛分析还需要目标梯度流全局稳定等条件，固定探索尺度下趋向的点与原最优点存在探索偏差。滤波后的协方差与步长首阶偏差可以同时改善，不能据此推断任意带噪黑箱问题都有同样保证。",
+      "reason": "稳定性、探索记忆和观测中心化各自解决什么问题被清楚地区分，能帮助解释为何单点估计器不能直接照搬双点方法的分析。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.16731",
+      "version": 1,
+      "title": "Standard Quadratic Programming Is NP-Hard with One Negative Direction",
+      "authors": [
+        "Yilin Chen",
+        "Yong Xia"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16731v1",
+      "abstract": "We prove NP-hardness in the binary encoding model for the exact threshold problem in standard quadratic programming, even when the objective matrix and its restriction to the tangent space of the simplex each have exactly one negative eigenvalue. The reduction from Subset Sum uses $4n-1$ simplex coordinates for an instance with $n\\ge 2$ integers and has an explicit decision gap. The same construction gives a direct proof of the known NP-hardness of box-constrained quadratic minimization with a linear term and one negative eigenvalue. For homogeneous quadratic minimization over the $\\ell_1$ unit ball, the exact threshold problem is polynomial-time solvable with at most one negative eigenvalue and NP-hard with exactly two. Allowing a linear term yields NP-hardness with one negative eigenvalue. The simplex reduction also shows that, for rational symmetric matrices, deciding copositivity or strict copositivity is co-NP-complete with exactly two negative eigenvalues; with at most one, both are polynomial-time solvable.",
+      "summary": "非凸二次规划的困难是否需要很多负曲率方向？对单纯形上的 $\\min\\{x^\\top Qx:x\\geq0,\\ \\mathbf1^\\top x=1\\}$，作者证明即使 $Q$ 及其在单纯形切空间上的限制都只有一个负特征值，精确阈值判定仍然 NP 困难。\n\n证明从 Subset Sum 构造只有一个负平方项的实例，并明确控制编码长度和判定间隙。论文还区分了 $\\ell_1$ 球上齐次与带线性项的情形：前者只有一个负方向时可多项式求解，加入第二个负方向才出现相应困难。结论针对二进制编码的精确判定，不排除已有相对精度近似算法，也不是强 NP 困难声明。",
+      "reason": "同样的负特征值数量，在不同可行域和是否含线性项时会产生不同计算边界；这比仅凭“接近凸”判断问题难度更具体。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.15538",
+      "version": 1,
+      "title": "Optimal Accuracy Dependence for Markovian Fixed-Point Computation in Banach Spaces",
+      "authors": [
+        "Dhruv Sarkar",
+        "Vaneet Aggarwal"
+      ],
+      "submitted": "2026-08-31",
+      "updated": "2026-08-31",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15538v1",
+      "abstract": "We study approximate fixed-point computation for a non-expansive operator on an arbitrary Banach space from one continuing finite-state Markov chain. In the exact-state oracle model, the mean operator is the stationary mixture $Tx=\\sum_s\\pi(s)H(x,s)$, and observing state $s$ allows exact evaluation of the deterministic component map $H(\\cdot,s)$ at chosen query points. We propose a two-phase method that estimates the stationary law, reconstructs the empirical operator through support-cover blocks, and runs a Tikhonov-regularized recursion whose successive displacements contract in the original norm. The method attains $\\widetilde O(\\varepsilon^{-2})$ transition complexity in expectation and with high probability, including in nonsmooth sup and block-sup geometries. Matching $\\Omega(\\varepsilon^{-2})$ lower bounds hold for arbitrary adaptive randomized algorithms, both for target-$\\varepsilon$ expected residual and at any fixed failure probability $\\delta<3/8$. Thus the optimal accuracy exponent is $2$ for finite observable state spaces with exact conditional component maps.",
+      "summary": "非扩张固定点计算希望找到 $\\|x-Tx\\|\\leq\\varepsilon$ 的点。这里 $Tx=\\sum_s\\pi(s)H(x,s)$，$\\pi$ 是一个有限状态马尔可夫链的平稳分布；状态一旦被观察到，就能精确计算相应的分量映射 $H$。作者先估计平稳权重，再通过覆盖这些状态的观测块重建经验算子，用 Tikhonov 正则化处理它可能略微扩张的问题。\n\n这一两阶段方法在一般 Banach 范数下取得关于精度的 $\\widetilde O(\\varepsilon^{-2})$ 马尔可夫转移复杂度，并给出匹配的精度指数下界。关键是有限、可观察状态和精确的同状态分量计算；它没有证明任意含观测噪声的随机固定点预言机都能达到同样复杂度，存储和状态覆盖成本也仍存在。",
+      "reason": "先学习有限混合结构、再消除迭代内随机误差，提供了不同于持续方差跟踪的路线；明确的信息模型使复杂度改善的来源可以被检查。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.15790",
+      "version": 1,
+      "title": "Distributed Proximal Parameterized Optimization with Applications to Safe Distributed Control",
+      "authors": [
+        "Sze Zheng Yong",
+        "Tarun Pati"
+      ],
+      "submitted": "2026-12-09",
+      "updated": "2026-12-09",
+      "directions": [
+        "distributed",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15790v1",
+      "abstract": "This work presents a novel distributed algorithm for solving parameterized constraint-coupled optimization problems in continuous time. Our approach, based on contraction theory, guarantees constraint satisfaction with continuous solutions, maintains efficient communication, and achieves exponential convergence arbitrarily close to the optimal solution, even when parameters change rapidly. We also apply our algorithm to safe distributed control problems, ensuring both safety and optimal performance while the system states evolve continuously. Furthermore, our method can be seen as a new distributed and violation-free approach for a class of time-varying convex optimization problems in networked systems. Simulations of a safe coordination problem in a multi-agent system demonstrate the effectiveness and efficiency of our proposed approach.",
+      "summary": "分布式时变优化不仅要追踪最优解，还可能要求中途停止时也满足耦合约束。论文考虑 $\\min_{x_i}\\sum_i f_i(x_i;p_i(t))$，约束为各节点仿射表达式之和不大于零；$p_i(t)$ 是变化的本地参数。作者用图上的辅助变量分配约束，再结合近端原始—对偶动力系统与本地约束求解，保持输出可行。\n\n在固定连通无向网络、强凸本地目标及相应约束正则性下，输出连续变化，并指数趋近一个可调的最优性误差范围。误差界分别反映参数变化速率和正则化的影响；持续变化时不能将它写成固定参数下的精确最优收敛。全过程可行性依赖规定的本地子问题被正确求解。",
+      "reason": "把辅助协调轨迹与真正可行的输出分开分析，适合研究分布式约束处理中“始终可行”与“追踪得准”怎样兼顾。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.16122",
+      "version": 1,
+      "title": "Nearly Optimal Regret for Decentralized Online Riemannian Optimization",
+      "authors": [
+        "Ruixu Hu",
+        "Hao Qiu",
+        "Wenying Xu"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16122v1",
+      "abstract": "Decentralized online Riemannian optimization on Hadamard manifolds arises in decentralized learning problems with intrinsically non-Euclidean decision spaces. Existing first-order methods typically yield curvature-dependent regret bounds of order $\\mathcal{O}(N^{5/4}\\rho^{-1/2}\\sqrt{\\zeta T})$ for geodesically convex losses, where $N$ is the number of agents, $\\rho$ denotes the spectral gap of the communication matrix, $T$ is the time horizon, and $\\zeta$ is a curvature-dependent factor. To overcome this limitation, we propose Decentralized Manifold Implicit Online Gradient Descent (DMI-OGD), a fully decentralized algorithm that combines an implicit proximal update with weighted Fréchet mean consensus. For geodesically convex losses, DMI-OGD achieves a curvature-free regret bound of $\\mathcal{O}(N^{5/4}\\rho^{-1/2}\\sqrt{T})$. For strongly geodesically convex losses, it achieves a regret bound of $\\mathcal{O}(N^{3/2}\\rho^{-1}\\log T)$. To improve the network dependence, we introduce Accelerated Decentralized Manifold Follow-the-Regularized-Leader (ADM-FTRL). ADM-FTRL achieves regret bounds of $\\mathcal{O}(N\\rho^{-1/4}\\sqrt{T\\log N})$ for geodesically convex losses and $\\mathcal{O}(N\\rho^{-1/2}\\log N\\log T)$ for strongly geodesically convex losses, matching known Euclidean lower bounds up to logarithmic factors. Together, these results show that neither curvature dependence nor an additional polynomial dependence on the network parameters is intrinsic to decentralized online Riemannian optimization on Hadamard manifolds.",
+      "summary": "流形上的分布式在线优化中，各节点先选决策，再观察本地损失；目标是降低相对最佳固定决策的累计遗憾。论文研究非正曲率的 Hadamard 流形和测地凸损失，先以隐式近端更新与加权 Fréchet 均值通信，去掉已有遗憾界中的显式曲率因子。\n\n另一种方法在累计损失函数组成的线性空间里执行加速通信，再通过正则化领导者更新回到流形，使节点数、网络谱隙和时长的多项式依赖达到已知欧氏下界，只差对数因子。理论使用精确隐式求解；第二种方法传递的是函数或其可用表示，通信与求解成本随模型而变，不能视作所有流形问题都有固定长度消息实现。",
+      "reason": "把加速通信从流形点转到损失函数，绕开了流形上带符号线性组合的困难；也展示了遗憾界与实际通信表示应分别检查。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2506.18075",
+      "version": 6,
+      "title": "On the Linear Speedup of the Push-Pull Method for Decentralized Optimization over Digraphs",
+      "authors": [
+        "Liyuan Liang",
+        "Gan Luo",
+        "Kun Yuan"
+      ],
+      "submitted": "2025-06-22",
+      "updated": "2026-12-10",
+      "directions": [
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2506.18075v6",
+      "abstract": "The linear speedup property is essential for demonstrating the advantage of distributed algorithms over their single-node counterparts. This paper studies the stochastic Push-Pull method, a widely adopted decentralized optimization algorithm for directed graphs (digraphs). Unlike methods that rely on Push-Only or Pull-Only communications, Push-Pull avoids nonlinear correction and has shown superior empirical performance across various settings. Despite its success, whether Push-Pull achieves linear speedup has remained an open question, revealing a significant gap between its empirical performance and theoretical understanding. Using a multi-step descent analysis, we show that stochastic Push-Pull achieves linear speedup on strongly connected digraphs once the iteration budget exceeds a network-dependent threshold. Our results provide a comprehensive theoretical understanding of the stochastic Push-Pull method, finally aligning its theoretical convergence with empirical performance. Code: this https URL .",
+      "summary": "有向图上的随机去中心化优化求解 $\\min_x f(x)=n^{-1}\\sum_{i=1}^n f_i(x)$，其中每个节点只掌握本地函数和随机梯度。Push–Pull 分别用行随机与列随机矩阵交换参数和梯度信息，但其平均轨迹并不直接等同于带小误差的集中式 SGD，给线性加速分析带来困难。\n\n作者用多步下降估计共同控制最优性、共识和梯度跟踪误差，证明在强连通固定有向图上，超过依赖网络的过渡时长后可实现节点数意义下的线性迭代加速。目标可非凸，精度以期望梯度范数衡量；这一渐近迭代性质不意味着任意时长或实际运行时间都获得同比例加速。",
+      "reason": "多步分析处理了单步集中式近似难以吸收的耦合项，可与有向网络梯度跟踪方法的误差分解直接对照。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.17260",
+      "version": 1,
+      "title": "PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training",
+      "authors": [
+        "Artavazd Maranjyan",
+        "Philip Zmushko",
+        "Dan Alistarh",
+        "Volkan Cevher"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "asynchronous-distributed",
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.17260v1",
+      "abstract": "In GPU-rich language-model pretraining, large concurrent batches can improve hardware utilization, but synchronous training combines them into large batches per optimizer update, leaving fewer optimizer updates within a fixed token budget. We show that asynchronous training can improve model quality with smaller update batches at the same concurrent batch size and token budget, despite stale gradients. We introduce PipeTempo, which sets each pipeline stage's accumulation interval from its local delay. Later stages use smaller batches and update more often, enabling more frequent updates than PipeDream-2BW while limiting local staleness to one update and retaining at most two weight versions per stage. We generalize the convergence analysis of stochastic conditional-gradient updates with momentum to coupled pipeline stages with arbitrary fixed accumulation intervals. Under an expected $\\mu$-Kurdyka-Łojasiewicz condition, we prove convergence for both PipeTempo and PipeDream, preserving the synchronous method's leading $\\widetilde{O}(\\varepsilon^{-3})$ stochastic complexity for expected loss gap $\\varepsilon$. Language-model pretraining experiments with Muon on FineWeb-Edu show lower validation loss than synchronous training, PipeDream, and PipeDream-2BW at matched token budgets and large concurrent batch sizes.",
+      "summary": "异步流水线训练允许各阶段更频繁地更新，但会使用陈旧梯度。PipeTempo 按阶段的本地延迟设置梯度累积间隔，让后段使用更小的更新批次，并把本地陈旧性限制在一个更新内，每段最多保留两个权重版本。\n\n论文对固定累积间隔、规定顺序的流水线，分析带动量的随机条件梯度更新。在实际读取点满足期望 Kurdyka–Łojasiewicz 条件等前提下，其期望损失差的随机复杂度保留同步方法的主导精度阶。固定 token 预算的语言模型实验显示小批次频繁更新可以抵消部分陈旧性代价；这些实验改善与理想化理论需分别理解，结果也不覆盖任意无界延迟的全异步执行。",
+      "reason": "把并行在途批次与每次优化更新的批次分开，再联合分析各阶段的延迟、动量和累积间隔，是这项工作的具体优化价值。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.16480",
+      "version": 1,
+      "title": "Long-time analysis of stochastic inertial primal-dual dynamics with vanishing damping",
+      "authors": [
+        "Radu Ioan Bot",
+        "Chiara Schindler"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "historical-information",
+        "stochastic",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16480v1",
+      "abstract": "We study stochastic inertial primal-dual dynamics with vanishing damping for minimizing a convex function with Lipschitz continuous gradient subject to linear equality constraints in separable Hilbert spaces. We establish existence and uniqueness of a global strong solution under suitable assumptions. Under $t^2$-weighted square-integrability of the diffusion coefficients, a Lyapunov analysis yields an $\\mathcal{O}\\Big(\\frac{1}{t^2}\\Big)$ rate for the augmented Lagrangian gap, the objective error and the feasibility residual and an $\\mathcal{O}\\Big(\\frac{1}{t}\\Big)$ rate for the primal-dual velocity and the dual residual, both almost surely and in expectation. We also prove almost-sure weak convergence of the trajectory to a primal-dual optimal solution.",
+      "summary": "线性等式约束凸优化 $\\min_x f(x)\\ \\mathrm{s.t.}\\ Ax=b$ 中，论文研究含随机扰动、逐渐消失阻尼与原始—对偶惯性的连续时间动力系统。$f$ 光滑凸，$A$ 是线性算子；历史速度参与两侧耦合，使分析需要同时控制目标误差、可行性和轨迹。\n\n当扩散系数满足带 $t^2$ 权重的平方可积条件时，作者证明目标误差和可行性残差具有 $O(t^{-2})$ 速率，并得到轨迹几乎必然弱收敛到原始—对偶解。该结论依赖噪声随时间充分衰减，针对连续动力系统，不能直接当作恒定噪声离散算法的加速保证。",
+      "reason": "同一个随机 Lyapunov 分析同时控制惯性、对偶耦合与可行性，适合借鉴到等式约束加速方法的噪声容忍研究。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.15946",
+      "version": 1,
+      "title": "Regularized Saddle-Free Newton: A Globally Convergent and Efficient Non-Convex Newton Method",
+      "authors": [
+        "Cooper Simpson",
+        "Stephen Becker"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.15946v1",
+      "abstract": "We present a novel second-order method for smooth unconstrained non-convex optimization which we call Regularized Saddle-Free Newton (R-SFN). This work builds upon several existing ideas related to improving the theoretical and practical performance of Newton's method. In particular, we develop a non-linear transformation of the Hessian which ensures it is positive definite at each iteration by approximating the regularized matrix absolute value. We show that, with a particular form of regularization proportional to the norm of the gradient and an appropriate deterministic perturbation, our method converges globally to approximate second-order stationarity with $\\mathcal{O}(\\epsilon^{-3/2})$ iteration complexity. Moreover, our method inherits the property of local quadratic convergence that is central to Newton-type methods. Beyond theory, we describe an efficient matrix-free Krylov subspace method for computing the update via Lanczos function approximation (LFA), ensuring our algorithm is scalable to higher dimensional problems. Furthermore, we detail a simple linesearch procedure that circumvents knowledge of any global constants. Using the CUTEst optimization benchmark, we empirically show that R-SFN is competitive with Adaptive Regularization with Cubics (ARC), which is considered among the state of the art for general non-convex solvers.",
+      "summary": "非凸 Newton 方法求解光滑的 $\\min_x f(x)$ 时，直接反转 Hessian 可能被鞍点吸引。R-SFN 对 Hessian 的矩阵绝对值作平滑正则化，配合梯度大小调节正则程度，并在需要时沿负曲率方向加入确定性扰动。\n\n在 Hessian 光滑性、规定更新和足够准确的负曲率检测等条件下，论文给出到近似二阶平稳点的 $O(\\varepsilon^{-3/2})$ 迭代界；在非退化极小点附近保留局部二次收敛。作者还用 Lanczos 函数逼近实现只需 Hessian 向量积的版本，并设计线搜索。迭代界不等于任意截断精度下的向量积总复杂度，也不保证找到全局极小点。",
+      "reason": "平滑矩阵绝对值把鞍点规避和局部 Newton 速度连起来；理论更新、负曲率检测与实际 Krylov 近似之间的区别也交代得较清楚。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.16257",
+      "version": 1,
+      "title": "Exact Smooth Penalty Method for Bounded-Rank Optimization Problem Coupled with Equality Constraints",
+      "authors": [
+        "Jiaqi Wang",
+        "Nachuan Xiao",
+        "Xin Liu"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16257v1",
+      "abstract": "In this paper, we consider a class of coupled constrained optimization problems characterized by both a rank constraint and general equality constraints. We extend the constraint dissolving approach, which was previously applicable only to problems constrained by convex sets, to nonconvex bounded-rank sets, thereby enabling its application to these coupled constraint optimization problems. For the coupled problem, we propose a practical constraint dissolving function (CDF). This function enables direct application of any pure bounded-rank optimization solver without modification. Under appropriate assumptions, we establish the equivalence between the first-order stationary points of the original constrained problem and those of its transformed CDF counterpart. We focus on the projected gradient descent method and conduct a comprehensive theoretical analysis, proving that the iterative sequences accumulate to P-stationary points, which represent the strongest stationary property attainable for general closed sets. Extensive numerical experiments demonstrate that the proposed approach outperforms existing methods, exhibiting significant advantages in both computational efficiency and problem applicability.",
+      "summary": "低秩矩阵优化若还带一般等式约束，单纯做低秩分解可能改变平稳性。论文研究 $\\min_X f(X)$，要求 $\\operatorname{rank}(X)\\leq r$ 且 $h(X)=0$；$X$ 是矩阵变量，$h$ 表示额外等式。作者构造约束消解映射，将等式处理嵌入一个光滑罚目标，从而继续使用纯有界秩问题的求解器。\n\n论文分析秩约束资格条件、罚参数与两边平稳性的对应关系，并对所研究的投影梯度序列给出近端平稳保证。该框架处理包括秩退化点在内的非凸集合，但等式并非无条件消失；适用性仍要检查论文列出的正则性和区域条件。",
+      "reason": "保留矩阵变量层面的平稳条件，而非只验证分解因子的梯度为零，是比较低秩约束处理方法时有用的检查标准。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.16635",
+      "version": 1,
+      "title": "A Single-Loop Projected Method for Nonconvex--Concave Minimax Optimization on Compact Manifolds",
+      "authors": [
+        "Beier Chen",
+        "Kangkang Deng",
+        "Hongxia Wang"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16635v1",
+      "abstract": "We study minimax problems in which the primal variable lies on a compact embedded manifold and the smooth objective is concave in the dual variable on a compact convex set. Our deterministic single-loop method keeps the primal iterate and its regularization center on the manifold. Each iteration evaluates the gradient of the objective once with respect to each variable. For centers near the manifold and sufficiently large primal regularization, we bound the remaining primal objective gap by a constant times the squared length of one projected gradient step. This controls the error in the dual ascent step. We also bound the change in the Moreau envelope when the updated center is projected back onto the manifold. Under block Lipschitz bounds on the gradient of the objective, a stopping rule based on step lengths and known problem bounds returns an $\\varepsilon$-game-stationary pair $(x,y)$ within $O(\\varepsilon^{-3})$ iterations. At the same $x$, the gradient of the Moreau envelope of the constrained primal value function has norm at most $\\varepsilon$. We measure both residuals on the unit circle and compare test accuracies in orthogonally constrained neural-network training.",
+      "summary": "流形上的非凸—凹极小极大问题可写成 $\\min_{x\\in M}\\max_{y\\in Y}F(x,y)$，其中 $M$ 是紧嵌入流形，$Y$ 是紧凸集，目标对 $y$ 凹。作者构造单循环投影下降—上升方法，使原始变量及正则化中心都留在流形上，每轮只分别计算一次两侧梯度。\n\n分析用一个投影步的长度控制内层原始误差，再处理正则化中心重新投影造成的包络变化。在已知相应几何和光滑性界、使用规定参数时，停止规则可在 $O(\\varepsilon^{-3})$ 轮内同时认证近似博弈平稳性与原始值函数的 Moreau 包络梯度。这些是一阶平稳保证，并非全局鞍点或原始值函数可微的声明。",
+      "reason": "将内层误差与可计算的单步长度相连，使单循环方法可以给出两类平稳性证书，也明确计入了流形可行性恢复的影响。",
+      "order": 13
+    },
+    {
+      "arxiv_id": "2612.16109",
+      "version": 1,
+      "title": "Affine invariant convergence of Fisher--Rao gradient flows and their discretizations for Gaussian variational inference",
+      "authors": [
+        "Zheyuan Lai",
+        "Yifan Chen"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.16109v1",
+      "abstract": "Gradient flows provide a common geometric approach to sampling and variational inference. We study the Fisher--Rao gradient flow, also known as the natural-gradient flow, for Gaussian variational inference. In addition to the often-quoted invariance under reparameterization of the variational family, the flow is \\emph{affine invariant}: applying an invertible affine map to the target and the initial Gaussian transforms the whole trajectory accordingly, unlike standard Wasserstein gradient flows in optimal transport geometry. For smooth, strongly log-concave targets, we first prove global convergence of the flow at a rate that depends only on the condition number in the best linear coordinates. We derive two natural affine-invariant discretizations using Riemannian gradient descent and Bregman proximal methods. Both have global convergence guarantees with exact or sampled Gaussian expectations, and variance reduction improves the sampling bounds. Near the optimum, the convergence rate of the flow exhibits \\textit{logarithmic} rather than linear dependence on the condition number in fixed dimension, and we also provide sharp rates when the dimension and condition number grow together in different scaling regimes. Experiments on synthetic targets and Bayesian logistic regression illustrate the theory and show practical advantages of the Fisher--Rao methods.",
+      "summary": "高斯变分推断把目标分布 $\\pi$ 近似为 $\\mathcal N(m,C)$，求解 $\\min_{m,\\,C\\succ0}\\mathrm{KL}(\\mathcal N(m,C)\\|\\pi)$；$m$ 和 $C$ 分别是均值与协方差。作者研究 Fisher–Rao 自然梯度流，以及 Riemannian 梯度和 Bregman 近端两种离散化，刻画仿射坐标变换如何改变整条轨迹。\n\n对光滑强对数凹目标，论文用最佳线性坐标下的条件数描述全局收敛，并分析用采样估计梯度、Hessian 期望时的复杂度与方差缩减。固定维数下的对数条件数依赖属于适应后的局部连续流分析，不能移用于全部离散迭代复杂度；最终优化的是高斯族内的近似，不是保证精确恢复任意目标分布。",
+      "reason": "把坐标变换造成的病态与无法通过线性变换消除的病态分开，有助于判断自然梯度的几何优势究竟体现在哪里。",
+      "order": 14
+    },
+    {
+      "arxiv_id": "2612.17093",
+      "version": 1,
+      "title": "Cost-Aware Distributionally Robust Optimization",
+      "authors": [
+        "Mathijs Schuurmans",
+        "Panagiotis Patrinos"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.17093v1",
+      "abstract": "Distributionally robust optimization is a powerful framework to provide out-of-sample guarantees for data-driven decision making. However, using traditional ambiguity sets, it is overly conservative in practice. This forces practitioners to hand-tune the ambiguity set, voiding the statistical guarantees. Cost-aware distributionally robust optimization (CADRO) aims to address this by calibrating its ambiguity sets based on the cost function rather than the underlying (potentially high-dimensional) random variable. In this work, we extend the original CADRO formulation beyond finitely supported distributions and propose an improved ambiguity set based on first-order stochastic dominance. We provide distribution-free calibration procedures that ensure the optimized robust objective upper-bounds the out-of-sample expected loss with prescribed finite-sample confidence. We show that the worst-case expectation reduces exactly to a weighted sum of worst-case losses over nested sublevel sets of a reference loss and provide exact reformulations for common convex special cases. We illustrate the approach on several numerical experiments.",
+      "summary": "分布鲁棒优化求解 $\\min_\\theta\\sup_{P\\in\\mathcal A}\\mathbb E_P[\\ell(\\theta,\\xi)]$，其中 $\\theta$ 是决策，$\\xi$ 是不确定量，$\\mathcal A$ 是候选分布集合。CADRO 不先重建整个高维分布，而围绕一个参考决策的标量损失来校准这个集合。本文用一阶随机占优细化校准，使其在可比设置下不比只限制参考损失均值更保守。\n\n作者证明，最坏期望可精确化为参考损失嵌套子水平集上最坏损失的加权和，并为若干凸特例给出可计算重构。有限样本置信保证使用独立校准数据及已知的参考损失上界；不能把它延伸为任意数据复用和手动调参后仍自动有效的保证。",
+      "reason": "从损失的统计校准直接走到有限个确定性最坏情形子问题，使减少保守性与保持可计算性的联系更清楚。",
+      "order": 15
+    }
+  ]
+}
