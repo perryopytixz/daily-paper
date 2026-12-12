@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-13",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "1206.3209",
+      "label": "一阶优化｜把最坏表现写成优化问题",
+      "text": "固定算法后，在允许的光滑凸目标中寻找最大的末次误差 $f(x_N)-f(x_\\star)$；$x_N$ 是算法输出，$x_\\star$ 是最小点。作者用半正定松弛与对偶证明上界，并构造达到梯度法误差界的例子，让收敛分析与算法系数设计进入同一框架。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "1506.02396",
+      "label": "异步优化｜容许不同步的坐标读取",
+      "text": "许多分裂算法可写成固定点问题 $x_\\star=T(x_\\star)$，其中 $T$ 是非扩张算子。ARock 随机更新坐标，允许读到不同更新时刻拼成的数据；通过跟踪近期更新差分证明收敛。基础保证要求延迟有界，步长仍依赖延迟上界，为比较后续异步方法提供了起点。",
+      "types": [
+        "field",
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "1206.3209",
+      "version": 1,
+      "title": "Performance of first-order methods for smooth convex minimization: a novel approach",
+      "authors": [
+        "Yoel Drori",
+        "Marc Teboulle"
+      ],
+      "submitted": "2012-06-14",
+      "updated": "2012-06-14",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/1206.3209v1",
+      "abstract": "We introduce a novel approach for analyzing the performance of first-order black-box optimization methods. We focus on smooth unconstrained convex minimization over the Euclidean space $R^d$. Our approach relies on the observation that by definition, the worst case behavior of a black-box optimization method is by itself an optimization problem, which we call the Performance Estimation Problem (PEP). We formulate and analyze the PEP for two classes of first-order algorithms. We first apply this approach on the classical gradient method and derive a new and tight analytical bound on its performance. We then consider a broader class of first-order black-box methods, which among others, include the so-called heavy-ball method and the fast gradient schemes. We show that for this broader class, it is possible to derive new numerical bounds on the performance of these methods by solving an adequately relaxed convex semidefinite PEP. Finally, we show an efficient procedure for finding optimal step sizes which results in a first-order black-box method that achieves best performance.",
+      "summary": "一阶算法的最坏表现也可以作为一个优化问题来研究。固定算法和迭代次数后，性能估计问题（PEP）在所有允许的目标函数与初始点中，寻找最大的末次目标误差：\n$$\\sup_{\\substack{f\\in\\mathcal F_L\\\\\\|x_0-x_\\star\\|\\le R}}\\bigl(f(x_N)-f(x_\\star)\\bigr).$$\n这里 $\\mathcal F_L$ 是光滑凸函数类，$L$ 控制梯度的变化幅度，$x_\\star$ 是最小点，$R$ 限制初始距离，$x_N$ 由待分析算法产生。这样，证明收敛界就转化为给这个最坏情形问题寻找可计算的上界。\n\n作者利用半正定松弛与对偶分析，对经典梯度法得到可被具体函数达到的精确误差界，并将方法推广到使用历史梯度的一阶算法，进一步通过优化松弛上界来选择算法系数。一般算法部分提供的是上界分析与数值设计方法，不能一概视为所有一阶算法的精确最优复杂度；文中对较大梯度步长的某些结论仍以猜想提出。",
+      "reason": "值得连同具体最坏例子阅读：同一套分析把“上界如何证明”“界能否达到”“系数怎样选择”联系起来，也帮助辨认后续性能估计工作究竟收紧了哪一层松弛。",
+      "historical_reading": true,
+      "order": 1
+    },
+    {
+      "arxiv_id": "1506.02396",
+      "version": 5,
+      "title": "ARock: an Algorithmic Framework for Asynchronous Parallel Coordinate Updates",
+      "authors": [
+        "Zhimin Peng",
+        "Yangyang Xu",
+        "Ming Yan",
+        "Wotao Yin"
+      ],
+      "submitted": "2015-06-08",
+      "updated": "2016-05-27",
+      "directions": [
+        "optimization-frontiers",
+        "asynchronous-distributed",
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/1506.02396v5",
+      "abstract": "Finding a fixed point to a nonexpansive operator, i.e., $x^*=Tx^*$, abstracts many problems in numerical linear algebra, optimization, and other areas of scientific computing. To solve fixed-point problems, we propose ARock, an algorithmic framework in which multiple agents (machines, processors, or cores) update $x$ in an asynchronous parallel fashion. Asynchrony is crucial to parallel computing since it reduces synchronization wait, relaxes communication bottleneck, and thus speeds up computing significantly. At each step of ARock, an agent updates a randomly selected coordinate $x_i$ based on possibly out-of-date information on $x$. The agents share $x$ through either global memory or communication. If writing $x_i$ is atomic, the agents can read and write $x$ without memory locks. Theoretically, we show that if the nonexpansive operator $T$ has a fixed point, then with probability one, ARock generates a sequence that converges to a fixed points of $T$. Our conditions on $T$ and step sizes are weaker than comparable work. Linear convergence is also obtained. We propose special cases of ARock for linear systems, convex optimization, machine learning, as well as distributed and decentralized consensus problems. Numerical experiments of solving sparse logistic regression problems are presented.",
+      "summary": "异步计算中的不同坐标可能来自不同更新时刻，读到的向量甚至未曾作为完整状态存在过。ARock 用固定点问题\n$$x_\\star=T(x_\\star)$$\n统一描述这类更新，其中 $T$ 是不放大两点距离的非扩张算子，$x_\\star$ 是所求固定点；凸优化中的梯度、近端与分裂方法都能提供相应实例。各计算单元随机选择一个坐标，使用可能陈旧且不一致的数据计算局部修正，无须全局同步。\n\n作者把近期更新的差分纳入分析所用的能量，控制陈旧信息引入的误差。在延迟有界、随机选块满足独立性要求、坐标写入具有原子性且步长按延迟上界限制时，得到几乎必然的弱收敛，有限维下可得到通常的收敛；在更强的算子结构下，还给出均方误差的线性收敛率。论文也构造了分布式分裂与 ADMM 实例。这套基础保证并不覆盖任意无界延迟，块坐标实现也不能一概理解为完全无锁。",
+      "reason": "核心阅读价值在于不一致读取的建模和带历史差分的收敛分析。它给出了比较后续延迟自适应、无延迟参数和无界延迟方法的共同起点：需要逐项检查它们放宽了什么假设，又保留了什么限制。",
+      "historical_reading": true,
+      "order": 2
+    },
+    {
+      "arxiv_id": "1406.5468",
+      "version": 4,
+      "title": "Optimized first-order methods for smooth convex minimization",
+      "authors": [
+        "Donghwan Kim",
+        "Jeffrey A. Fessler"
+      ],
+      "submitted": "2014-06-20",
+      "updated": "2016-02-11",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/1406.5468v4",
+      "abstract": "We introduce new optimized first-order methods for smooth unconstrained convex minimization. Drori and Teboulle recently described a numerical method for computing the $N$-iteration optimal step coefficients in a class of first-order algorithms that includes gradient methods, heavy-ball methods, and Nesterov's fast gradient methods. However, Drori and Teboulle's numerical method is computationally expensive for large $N$, and the corresponding numerically optimized first-order algorithm requires impractical memory and computation for large-scale optimization problems. In this paper, we propose optimized first-order algorithms that achieve a convergence bound that is two times smaller than for Nesterov's fast gradient methods; our bound is found analytically and refines the numerical bound. Furthermore, the proposed optimized first-order methods have efficient recursive forms that are remarkably similar to Nesterov's fast gradient methods.",
+      "summary": "光滑凸优化中，达到相同收敛阶的算法仍可能有不同的最坏误差常数。针对\n$$\\min_{x\\in\\mathbb R^d}f(x),$$\n其中 $x$ 是决策向量，$f$ 是梯度光滑的凸目标，作者从性能估计问题出发解析地设计历史梯度的组合系数，得到优化梯度法 OGM。关键做法是将原本需要保存全部历史梯度的表达，改写成只维护少量向量的递推，使其实现成本与 Nesterov 加速梯度法相近。\n\n对论文指定的末次输出，作者证明目标误差上界的主导常数约为所比较的 Nesterov 经典保证的一半，并构造达到该界的函数。这个改善针对最坏情形目标误差保证，不表示每个实例的运行时间都缩短一半。论文的界针对光滑无约束问题及给定迭代终点的输出；这里采用的是作者修正后的 arXiv 版本。",
+      "reason": "它展示了如何把数值性能估计发现的系数结构转化为可实现的解析算法，并用最坏例子验证上界。与只改善收敛阶的分析相比，这条路线同时关注误差常数和历史信息的存储成本。",
+      "historical_reading": true,
+      "order": 3
+    }
+  ]
+}
