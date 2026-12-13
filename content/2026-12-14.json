@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-14",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "1608.04636",
+      "label": "非凸优化｜用梯度支配解释线性收敛",
+      "text": "光滑目标的 PL 条件写作 $\\frac12\\|\\nabla f(x)\\|^2\\ge\\mu(f(x)-f^\\star)$，其中 $f^\\star$ 是最优值，$\\mu>0$ 控制梯度与目标误差的关系。作者以这一经典条件统一多种下降法的分析，并提出适用于非光滑复合问题的近端扩展。它不要求强凸性；普通随机梯度的固定步长保证则一般带有误差平台。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "1404.6264",
+      "label": "分布式优化｜消除固定步长的共识偏差",
+      "text": "各节点共同求解 $\\min_x\\frac1n\\sum_{i=1}^n f_i(x)$，其中 $f_i$ 只由节点 $i$ 掌握。EXTRA 利用相邻两轮的信息形成累积修正，使节点采用固定步长也能渐近达到原问题的共同最优解。基础保证针对同步、固定无向网络上的光滑凸问题，为后续改进局部目标模型提供了起点。",
+      "types": [
+        "field",
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "1608.04636",
+      "version": 4,
+      "title": "Linear Convergence of Gradient and Proximal-Gradient Methods Under the Polyak-Łojasiewicz Condition",
+      "authors": [
+        "Hamed Karimi",
+        "Julie Nutini",
+        "Mark Schmidt"
+      ],
+      "submitted": "2016-08-16",
+      "updated": "2020-09-12",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/1608.04636v4",
+      "abstract": "In 1963, Polyak proposed a simple condition that is sufficient to show a global linear convergence rate for gradient descent. This condition is a special case of the Łojasiewicz inequality proposed in the same year, and it does not require strong convexity (or even convexity). In this work, we show that this much-older Polyak-Łojasiewicz (PL) inequality is actually weaker than the main conditions that have been explored to show linear convergence rates without strong convexity over the last 25 years. We also use the PL inequality to give new analyses of randomized and greedy coordinate descent methods, sign-based gradient descent methods, and stochastic gradient methods in the classic setting (with decreasing or constant step-sizes) as well as the variance-reduced setting. We further propose a generalization that applies to proximal-gradient methods for non-smooth optimization, leading to simple proofs of linear convergence of these methods. Along the way, we give simple convergence results for a wide variety of problems in machine learning: least squares, logistic regression, boosting, resilient backpropagation, L1-regularization, support vector machines, stochastic dual coordinate ascent, and stochastic variance-reduced gradient methods.",
+      "summary": "梯度法的线性收敛并不一定来自强凸性。对于光滑目标 $f(x)$，经典的 Polyak–Łojasiewicz（PL）条件要求\n$$\\frac12\\|\\nabla f(x)\\|^2\\ge\\mu\\bigl(f(x)-f^\\star\\bigr),\\qquad \\mu>0,$$\n其中 $x$ 是决策向量，$f^\\star$ 是最优值。它把梯度大小与目标误差联系起来：尚未接近最优值时，梯度不能过小，因此适当步长的梯度下降仍能使目标误差按几何速度缩小。这一条件允许非凸函数，也允许多个最优解。\n\n作者以这一经典条件为共同出发点，厘清误差界、二次增长等条件之间的关系，并重新分析坐标下降、符号梯度和随机梯度等方法。对复合问题 $\\min_x F(x)$，其中 $F(x)=f(x)+g(x)$、$f$ 光滑而 $g$ 是可作近端计算的凸项，论文进一步提出近端 PL 条件，以简洁的下降论证建立近端梯度法的线性收敛。不同算法的保证需要分别理解：普通随机梯度使用固定步长时，一般只得到收缩到误差平台的结论，不能直接套用确定性梯度法的精确线性收敛。",
+      "reason": "适合用来分清“强凸性”“梯度支配”与“算法线性收敛”之间的关系。尤其值得阅读近端扩展如何把一次可实现的模型下降与整体目标误差联系起来，而不是直接把光滑梯度条件套到带约束或正则项的问题上。",
+      "historical_reading": true,
+      "order": 1
+    },
+    {
+      "arxiv_id": "1404.6264",
+      "version": 4,
+      "title": "EXTRA: An Exact First-Order Algorithm for Decentralized Consensus Optimization",
+      "authors": [
+        "Wei Shi",
+        "Qing Ling",
+        "Gang Wu",
+        "Wotao Yin"
+      ],
+      "submitted": "2014-04-24",
+      "updated": "2014-11-30",
+      "directions": [
+        "optimization-frontiers",
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/1404.6264v4",
+      "abstract": "Recently, there have been growing interests in solving consensus optimization problems in a multi-agent network. In this paper, we develop a decentralized algorithm for the consensus optimization problem $$\\min\\limits_{x\\in\\mathbb{R}^p}~\\bar{f}(x)=\\frac{1}{n}\\sum\\limits_{i=1}^n f_i(x),$$ which is defined over a connected network of $n$ agents, where each function $f_i$ is held privately by agent $i$ and encodes the agent's data and objective. All the agents shall collaboratively find the minimizer while each agent can only communicate with its neighbors. Such a computation scheme avoids a data fusion center or long-distance communication and offers better load balance to the network. This paper proposes a novel decentralized EXact firsT-ordeR Algorithm (abbreviated as EXTRA) to solve the consensus optimization problem. \"exact\" means that it can converge to the exact solution. EXTRA can use a fixed large step size, {which is independent of the network size}, and has synchronized iterations. The local variable of every agent $i$ converges uniformly and consensually to an exact minimizer of $\\bar{f}$. In contrast, the well-known decentralized gradient descent (DGD) method must use diminishing step sizes in order to converge to an exact minimizer. EXTRA and DGD have the same choice of mixing matrices and similar per-iteration complexity. EXTRA, however, uses the gradients of last two iterates, unlike DGD which uses just that of last iterate. EXTRA has the best known convergence rates among the existing first-order decentralized algorithms. Specifically, if $f_i$'s are convex and have Lipschitz continuous gradients, EXTRA has an ergodic convergence rate $O(\\frac{1}{k})$ in terms of the first-order optimality residual. If $\\bar{f}$ is also restricted strongly convex, EXTRA converges to an optimal solution at a linear rate $O(C^{-k})$ for some constant $C>1$.",
+      "summary": "去中心化梯度法采用固定步长时，局部下降与邻居平均之间通常存在偏差，节点即使停止变化，也未必共同达到全局最优。EXTRA 研究各节点只掌握自身目标、只能与邻居通信的共识优化问题：\n$$\\min_{x\\in\\mathbb R^p}\\bar f(x)=\\frac1n\\sum_{i=1}^{n}f_i(x).$$\n这里 $n$ 是节点数，$f_i$ 是节点 $i$ 的局部目标，$x$ 是各节点最终需要一致的决策向量。作者从相邻两轮去中心化梯度更新的差出发，利用前后两次梯度及网络混合构造修正，使固定步长下的极限同时满足共识与整体最优性。\n\n在固定、连通的无向网络上，对光滑凸局部目标，论文证明采用合适固定步长的同步迭代收敛到原问题的精确最优解，并给出一阶最优性残差的收敛界；当整体目标进一步满足论文规定的受限强凸性时，还能得到线性收敛。这里的“精确”指迭代极限到达原问题解，不是每轮精确求解，也不表示直接覆盖异步或时变网络。",
+      "reason": "累积修正项如何消除固定步长偏差，是这篇论文最值得把握的机制。将它与最优性条件、辅助对偶变量一起阅读，有助于理解后续共识算法怎样保留网络修正，再改进局部目标模型。",
+      "historical_reading": true,
+      "order": 2
+    }
+  ]
+}
