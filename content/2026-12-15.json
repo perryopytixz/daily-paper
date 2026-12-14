@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-15",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.18620",
+      "label": "动量方法｜同一目标因分解不同而收敛或循环",
+      "text": "复合目标 $F(x)=g(x)+h(x)$ 中，$x$ 是决策变量。作者固定同一个一维二次目标、初始化和步长，仅改变两项的分解，就让重球 Frank–Wolfe 从收敛变为吸引四周期。连算法所用映射的光滑常数都相同，说明动量稳定性不能只看总目标和这些常数。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.18827",
+      "label": "约束优化｜逐条调节罚参数解释 ADMM 提速",
+      "text": "对二次目标和线性约束 $a\\le Gw\\le b$，其中 $w$ 为决策向量，作者根据迭代显现的活跃集，分别提高或降低每条约束的罚权重。理论解释了怎样突破单一罚参数的速度限制；任意小的收敛因子针对满足相应条件的后期阶段，不代表总耗时可任意缩短。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.18280",
+      "label": "分布式优化｜边下降边调整有向通信权重",
+      "text": "节点共同求解 $\\min_\\theta\\frac1n\\sum_i f_i(\\theta)$，其中 $f_i$ 是各自的局部目标。作者让节点依据邻居状态调整接收权重，并修正由此变化的网络影响。受控的权重变化和下降步长相配合，可保证非凸问题的平稳性；不要求把网络权重始终固定。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.18189",
+      "label": "多项式优化｜拆开耦合约束并控制稀疏代价",
+      "text": "在 $\\min_x f(x)$、$g_j(x)\\ge0$ 的多项式问题中，一条跨全部变量的约束就可能破坏稀疏性。作者用部分和变量拆开长约束，保持原问题，并以辅助图给出这一类改写的树宽上下界，使稀疏平方和松弛的建模代价有据可比。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.18636",
+      "label": "多项式优化｜三元凸六次齐次式必为平方和",
+      "text": "论文证明，任意三元凸六次齐次式都可写成 $f(x)=\\sum_j h_j(x)^2$，其中各 $h_j$ 为三次齐次式。它扩大了已知的平方和可表示范围，同时指出函数可平方和表示，不等于其凸性也能由平方和 Hessian 验证；结论限于上述变量数、次数和齐次结构。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2602.22608",
+      "label": "一阶优化｜匹配强凸集合的查询复杂度界",
+      "text": "对 $\\min_{x\\in S} f(x)$，算法只能调用梯度和集合 $S$ 上的线性最小化查询。作者给出困难实例和匹配方法：在目标完全良态、以集合曲率衡量几何的设定下，最优目标误差阶为 $T^{-4}$，其中 $T$ 为查询步数。不能据此推断任意条件数下的同样速率。",
+      "types": [
+        "field"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.18620",
+      "version": 1,
+      "title": "Heavy-ball Frank-Wolfe can converge or cycle on the same problem depending on the split",
+      "authors": [
+        "Brendan O'Donoghue"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18620v1",
+      "abstract": "We split a one-dimensional quadratic in two ways and run heavy-ball Frank-Wolfe from the same initial point, with the same initial momentum and the same constant step. With quadratic summands the iterates converge to the minimizer. With smooth, strongly convex summands they approach an attracting four-cycle. The two decompositions even have identical Lipschitz constants for the maps evaluated by the algorithm. We give the four states explicitly and prove a small-step convergence bound whose order is sharp over the full class of composite problems and initial states.",
+      "summary": "带动量的方法可能对目标函数的分解方式格外敏感。作者研究复合最小化 $\\min_x F(x)=g(x)+h(x)$ 中的一种重球 Frank–Wolfe 迭代：历史负梯度先形成动量，再通过 $g$ 的共轭梯度映射更新决策。论文构造同一个一维二次目标的两种光滑、强凸分解，在初始点、初始动量和常数步长完全相同时，一种分解收敛到最优点，另一种趋向吸引四周期；两种分解连算法所用映射的 Lipschitz 常数也相同。\n\n显式周期构造说明，只知道总目标的良好性质和这些常数，还不足以解释较大步长下的行为。作者同时证明，对整类复合问题都有效的小步长收敛区间，并在允许一般目标及任意初始状态的范围内给出其阶数的尖锐性。",
+      "reason": "值得把握反例如何同时固定目标、初始化和算法常数，从而把差异明确归于分解与动量的相互作用。小步长界的尖锐性针对更广的问题类，不能直接当作该二次反例或标准初始化下的最优界。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.18827",
+      "version": 1,
+      "title": "Accelerating Convergence of ADMM for Quadratic Programming through Per-Constraint Penalty Adaptation",
+      "authors": [
+        "Alberto Zaupa",
+        "Mikael Johansson"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18827v1",
+      "abstract": "The convergence speed of the Alternating Direction Method of Multipliers (ADMM) is sensitive to the penalty matrix $\\rho$ that weights constraint violations in the augmented Lagrangian. Schemes that adapt $\\rho$ online are widely used and known to converge, but existing analyses do not explain why they accelerate ADMM, even though speedups are routinely observed in practice. Moreover, with a single scalar penalty, even the optimal selection strategy cannot guarantee a convergence factor lower than $1/2$ for a strongly convex quadratic program, and this bound worsens as the problem becomes ill-conditioned. We show that this ceiling comes from treating every constraint alike, and that it can be overcome by a class of \\textit{active set aware} rules that adapt each diagonal entry of $\\rho$ separately, raising the penalty on constraints the iterates push against and lowering it on the rest. Such update rules decouple the two terms that bound the convergence rate, and a subset of them attains a rate that can be made arbitrarily small. The analysis rests on a finite-time active set identification result. As a byproduct, we give a global convergence analysis for $\\rho$-adaptive ADMM that applies equally to standard scalar schemes. On optimal control benchmarks the predicted sharp convergence is observed, and on the Maros--Mészáros set the method is competitive with state-of-the-art quadratic programming solvers in terms of performance and reliability, also on problems that violate our theoretical assumptions.",
+      "summary": "ADMM 调节罚参数常能明显提速，但统一放大或缩小所有约束的罚权重，未必能充分利用约束结构。论文研究二次规划 $\\min_w \\frac12 w^\\top Hw+g^\\top w$，满足 $a\\le Gw\\le b$；$w$ 是决策向量，矩阵 $G$ 和上下界描述线性约束。作者让每条约束拥有独立罚参数，利用迭代逐渐显现的活跃集，提高活跃约束的罚权重、降低非活跃约束的罚权重。\n\n在强凸性、满行秩和严格互补等理论条件下，论文分析有限时间的活跃集识别，解释逐约束调节怎样分离原先相互牵制的收缩项，使后期线性收敛因子可以任意小。结论描述进入相应阶段后的收敛速度，并不意味着总体计算时间可以任意缩短；超出这些假设的测试结果属于实验观察。",
+      "reason": "把常见的调参经验与活跃集识别、局部收缩机制联系起来，是主要阅读价值。还应区分全局收敛所需的保护或调节条件，以及以迭代已收敛为前提的后期速率分析。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.18280",
+      "version": 1,
+      "title": "Dynamic Edge Weight Refinement for Decentralized Optimization over Directed Graphs",
+      "authors": [
+        "Rongxing Du",
+        "Hoi-To Wai"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "distributed",
+        "time-varying-networks"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18280v1",
+      "abstract": "The convergence of decentralized optimization is limited by the mixing matrix associated with the communication graph among agents, coupled together with the heterogeneity of local data. This paper proposes the first dynamic edge weight refinement mechanism that tunes the mixing matrix simultaneously with the decentralized optimization updates. We follow a myopic design to achieve the largest decrease in objective value per-iteration, which accounts for the time varying and data heterogeneity nature in the problem. To guarantee convergence, we developed new variants of decentralized optimization algorithms over time varying directed graphs. We showed that the overall algorithm finds an ${\\cal O}( \\log K / K^{2/3})$ stationary solution to a smooth (possibly non-convex) problem after $K$ iterations. Numerical experiments demonstrate the effectiveness of the proposed method.",
+      "summary": "去中心化优化通常先固定通信权重，再研究节点怎样下降。这里各节点共同求解 $\\min_\\theta F(\\theta)=\\frac1n\\sum_{i=1}^n f_i(\\theta)$，其中 $f_i$ 是节点 $i$ 的局部目标；作者让有向图上的接收权重也随优化过程调整，依据邻居状态和数据差异改进当前的混合方式。\n\n单独保持每行权重和为一，方便节点各自调节，却会使网络中的长期影响权重不断变化。论文设计相应修正与跟踪机制，并用较慢的通信权重更新配合目标下降。在光滑性、连通与有界性等条件下，建立受控时变权重下的平稳性保证；非凸情形控制的是最小平方梯度范数，不是全局最优误差。",
+      "reason": "值得阅读把“怎样选通信权重”纳入优化迭代的设计，以及网络影响权重变化如何进入误差分析。它直接面对有向、时变网络中的共识和偏差修正问题；算法仍采用同步轮次。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.18189",
+      "version": 1,
+      "title": "Restoring sparsity in polynomial optimization",
+      "authors": [
+        "Llorenç Balada Gaggioli"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18189v1",
+      "abstract": "Many large polynomial optimization problems are sparse except for a few coupling constraints, such as a normalization, a budget or a balance, that involve all the variables. A single such constraint makes the sparse moment-SOS hierarchy as expensive as the dense one. One can restore sparsity by splitting the constraints into short pieces with new variables, but how sparse the result is depends on how the pieces are chosen, and no existing method comes with a guarantee on this. Using a simple graph, the sparse part of the problem with one extra vertex for each coupling constraint, we bound the achievable sparsity from both sides. No choice of new variables gives a smaller treewidth than this graph, and our method, elimination-guided lifting, exceeds it by at most one per coupling constraint. The lifted problem is equivalent to the original one and its sparse hierarchy converges. On quadratic programs, power networks with over a thousand buses and quartic problems on the sphere, the lifted relaxations are often exact and reach bounds that neither the original formulation nor the Lagrangian relaxation can.",
+      "summary": "少数涉及全部变量的耦合约束，就可能让原本稀疏的多项式优化变得昂贵。论文考虑 $\\min_x f(x)$、满足多项式约束 $g_j(x)\\ge0$ 的问题，其中变量有已知界。作者用新的部分和变量拆开长约束，同时保持原问题的可行解关系，重点研究怎样安排这些变量，才能恢复稀疏的矩与平方和松弛。\n\n论文构造一个为每条耦合约束加入辅助顶点的图，以其树宽给出这类部分和提升的共同下界；沿图的消元顺序构造提升，则给出至多每条耦合约束多一个单位的上界。提升后层级在相应条件下收敛到全局最优值。这提供了可比较的结构保证，但求最佳消元顺序本身仍然困难。",
+      "reason": "阅读重点是如何在不削弱耦合约束的前提下，把重新建模的计算代价转化为可证明的图结构界。结论限定于论文定义的部分和提升类，并非对所有可能的等价改写给出普遍最优性。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.18636",
+      "version": 1,
+      "title": "Every Convex Ternary Sextic Is a Sum of Squares",
+      "authors": [
+        "Yan Mao",
+        "Jie Wang"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18636v1",
+      "abstract": "We prove that every convex ternary sextic form over $\\mathbb{R}$ is a sum of squares (SOS); that is, $C_{3,6} \\subseteq \\Sigma_{3,6}$. Together with El Khadir's theorem for quaternary quartics, this resolves both minimal cases of Hilbert's theorem in which nonnegative forms need not be SOS, and shows that convexity enforces an SOS representation strictly beyond the Hilbert regime, even where convex forms fail to be SOS-convex. Our argument combines an exact Hessian polarization identity for sextics with real algebraic topology on the dual cone $\\Sigma_{3,6}^*$. Convexity implies a generalized Cauchy--Schwarz inequality for the $(3,3)$-polarization of a sextic form, yielding a sharp bound along every real cubic-tensor relation. Assuming for contradiction that a convex ternary sextic $f$ is not an SOS, Blekherman's classification of extreme rays of $\\Sigma_{3,6}^*$ produces a separating functional of moment rank seven whose three-dimensional cubic kernel is base-point-free in $\\mathbb{C}\\mathbb{P}^2$. By the Eisenbud--Levine--Khimshiashvili degree formula, the associated sphere map $S^2 \\to S^2$ has topological degree $7$. This forces a critical point that can be perturbed within real cubic maps to create a negative-orientation branch, yielding a transverse nine-point real projective fiber while preserving positivity and separation of the dual functional. Evaluating the perturbed functional at these nine points and combining the resulting positivity condition with the Cayley--Bacharach relation contradicts the polarization inequality for $f$.",
+      "summary": "非负多项式未必能写成平方和，凸性是否足以弥补这一差距，也依赖变量数和次数。论文证明：任意三个变量的凸六次齐次多项式 $f(x)$，都可以表示为 $f(x)=\\sum_j h_j(x)^2$，其中 $x\\in\\mathbb R^3$，各 $h_j$ 是三次齐次多项式。这里“齐次”要求每个单项式的总次数相同，结论不直接覆盖一般三元六次多项式。\n\n证明把凸性导出的极化不等式，与平方和对偶锥及实代数拓扑联系起来。结果区分了两种证书：函数本身可以是平方和，其凸性却未必能由平方和 Hessian 证书验证。它揭示低维多项式优化中一个新的结构性可表示范围，并未给出一般凸多项式都可平方和表示的结论。",
+      "reason": "适合关注凸性、非负性与半定规划证书之间关系的读者。值得比较函数的平方和表示与 SOS 凸性究竟证明什么，避免把新的低维结构定理扩大为一般可计算性结论。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2602.22608",
+      "version": 3,
+      "title": "Lower Bounds for Linear Minimization Oracle Methods Optimizing over Strongly Convex Sets",
+      "authors": [
+        "Benjamin Grimmer",
+        "Ning Liu"
+      ],
+      "submitted": "2026-02-26",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2602.22608v3",
+      "abstract": "We consider the oracle complexity of constrained convex optimization given access to a Linear Minimization Oracle (LMO) for the constraint set and a gradient oracle for the $L$-smooth, $L$-strongly convex objective. This model includes Frank-Wolfe methods and their many variants. Over the problems with $\\alpha$-strongly convex constraint sets $S$, we demonstrate that one can construct hard ``zero-chain'' instances in the classical style of Nemirovski and Yudin. Depending on whether one parameterizes our lower bound in diameter or strong convexity terms, we prove that no such $T$ step deterministic method can guarantee a final objective gap less than $\\Omega(L\\, \\mathrm{diam}(S)^2/T^2)$ or $\\Omega(L/(\\alpha^2T^4))$. The first partially matches the accelerated Frank-Wolfe theory of Garber and Hazan~\\cite{garber2015faster} of $O(L(\\mathrm{diam}(S)^2+1/\\alpha^2)/T^2)$, while the second leaves a gap in the order of $T$. We provide a matching accelerated LMO method for our perfectly conditioned setting with an $O(L/(\\alpha^2T^4))$ rate, proving tightness of our lower bound. Second, we consider optimization over $\\beta=\\Omega(1/\\sqrt{\\varepsilon})$-smooth sets, finding that no complexity improvement for span-based LMO methods is possible against either compact convex sets or strongly convex sets.",
+      "summary": "约束集有曲率，并不意味着依赖线性最小化查询的算法就能获得任意快的收敛。论文研究 $\\min_{x\\in S} f(x)$：算法可以查询目标的梯度，并调用线性最小化 oracle 求解 $\\min_{s\\in S}\\langle p,s\\rangle$，其中 $S$ 为强凸集，$p$ 为查询方向。\n\n作者构造困难实例，刻画强凸集合上的查询复杂度下界；当前版本还给出匹配的加速方法。在目标同时为 $L$ 光滑、$L$ 强凸这一完全良态的情形，以集合强凸参数 $\\alpha$ 衡量几何时，上下界均为 $L/(\\alpha^2 T^4)$ 的阶数，$T$ 表示查询步数。论文另按直径参数给出不同下界，并分析集合光滑性为何不必带来加速。该匹配结果不能直接推广到任意条件数。",
+      "reason": "它把集合曲率、几何参数的选择与 oracle 能力分开比较，并用可行原始点和下界形成停止证书。与此前推荐的固定几何复杂度工作对读，可以核对相近指数背后的模型差别。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.18494",
+      "version": 1,
+      "title": "Last-Iterate Central Limit Theorems for Stochastic Extragradient with Variable Stepsize Scaling in Bilinear Saddle-Point Optimization",
+      "authors": [
+        "Xiangjun Zhuang",
+        "Yuze Han",
+        "Jianxin Yin"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18494v1",
+      "abstract": "Minimax optimization provides a general framework for problems involving two groups of variables with opposing objectives. Even bilinear interaction between these variables can generate rotational dynamics. This can prevent standard stochastic algorithms from converging in the last-iterate sense. Stochastic extragradient with different stepsize scales for the exploration and update steps can address this issue and achieve last-iterate convergence. Existing results, however, mainly provide mean-squared error bounds and do not characterize the distribution of the last iterate. As a first step toward a distributional understanding of the last iterate, we focus on the most basic setting of unconstrained bilinear interaction. In the absence of constraints, this problem is more naturally formulated as a saddle-point problem than as a nested minimax problem. We establish last-iterate central limit theorems for stochastic extragradient with variable stepsize scaling and reveal the block-diagonal structure of the asymptotic covariance. To address the rotational dynamics, we introduce a complex-valued representation of the iterates and analyze the resulting covariance and pseudo-covariance. This representation distinguishes the scale and rotational effects and helps identify the form of the asymptotic covariance.",
+      "summary": "随机外梯度法在双线性问题中既有旋转又有收缩，只给均方误差界，仍不能描述末次迭代的波动形状。论文以 $g(x,y)=x^\\top By$ 的无约束鞍点为对象，其中 $B$ 为给定矩阵，鞍点满足 $B^\\top x=0$ 与 $By=0$，而不是把无约束的嵌套最大化当作有限值问题。\n\n作者让探索步和更新步按不同尺度衰减，利用复数表示分离旋转与尺度效应，建立适当归一化后的末次迭代中心极限定理，并刻画渐近协方差。结果覆盖可逆矩阵，也讨论矩形或秩亏矩阵的非零奇异子空间；零空间方向需要单独处理。理论依赖步长关系和噪声矩条件，不是一般非线性极小极大的分布极限。",
+      "reason": "阅读价值在于从“末次迭代是否收敛”推进到“以什么分布波动”，以及用复协方差处理旋转动力学的分析方法。秩亏情形尤其提醒读者区分可识别的鞍点方向与不受目标约束的零空间。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2612.18525",
+      "version": 1,
+      "title": "On the hybrid proximal extragradient and Tseng's modified forward-backward-forward algorithms in set-constrained and composite strongly quasiconvex optimization",
+      "authors": [
+        "Maicon Marques Alves",
+        "Sorin-Mihai Grad",
+        "Titus Pinta"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.18525v1",
+      "abstract": "We propose an inexact (relative-error) hybrid proximal extragradient algorithm for solving set-constrained and composite smooth strongly quasiconvex optimization problems. For the set-constrained case, we prove linear convergence of the hybrid proximal extragradient algorithm and also derive a version of the Tseng's modified forward-backward-forward method (which also converges linearly) when the objective function has a Lipschitz-continuous gradient and the feasible set is simple to project onto. For the composite case, under the assumption that the prox-friendly convex component of the objective function has a uniformly bounded subdifferential, we obtain a sublinear rate of convergence. A version of the Tseng's modified forward-backward-forward method is delivered in the composite case, too. The proposed iterative methods are then extended to the nonsmooth case for both set-constrained and composite optimization problems by means of the strong subdifferential of the involved strongly quasiconvex function. Numerical experiments illustrate the theoretical achievements.",
+      "summary": "强拟凸性允许目标非凸，同时仍对低水平集和下降方向施加较强结构。论文分别研究集合约束问题 $\\min_{x\\in C} f(x)$，以及复合问题 $\\min_x f(x)+g(x)$；这里 $C$ 为闭凸集，$f$ 强拟凸，复合项 $g$ 为便于近端处理的凸函数。\n\n作者把相对误差控制引入混合近端外梯度框架，并给出 Tseng 修正前向—后向—前向方法作为实现。在集合约束情形下建立线性收敛；加入一般复合项后，在其次微分一致有界等额外条件下得到次线性速率。论文还通过强次微分扩展到非光滑目标。两类模型的保证不同，不能把前者的线性速率统一套到复合问题上。",
+      "reason": "值得阅读如何利用强拟凸几何，在缺少通常凸梯度单调性的情况下控制相对求解误差。框架的相对误差子问题与可以显式执行的分裂方法之间的对应，也便于比较理论与实现。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.17705",
+      "version": 1,
+      "title": "Distributionally Robust Regret in Linear-Quadratic Control",
+      "authors": [
+        "Lukas-Benedikt Fiechtner",
+        "Jose Blanchet"
+      ],
+      "submitted": "2026-12-10",
+      "updated": "2026-12-10",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.17705v1",
+      "abstract": "We study the finite-horizon linear-quadratic regulator (LQR) problem with known dynamics, fully observed states, and disturbances drawn independently from one unknown law shared across stages. Admissible laws have mean and covariance in a Gelbrich ball around nominal moments. We evaluate a policy by its worst-case ex-ante regret, defined as the supremum over admissible laws of the difference between its expected total cost and that of the optimal causal controller that knows the law. We seek to minimize this worst-case regret over causal policies, which is known as distributionally robust regret optimization (DRRO). Using the performance-difference lemma and a policy reparameterization, we recast DRRO as a sequential minimax estimation problem with targets and quadratic loss weights determined by the LQR. To make this estimation problem tractable, we restrict to affine policies, which allow us to reformulate it as a concave maximization over moment matrices. The problem can be formulated as a semidefinite program (SDP) and solved by a more efficient Frank-Wolfe algorithm. The optimal affine policy has a distinctive structure: it combines the optimal LQR policy for the nominal law with a linear correction based on the empirical mean of past disturbances. While a counterexample shows that affine policies can fail to be regret-optimal among all causal policies, the optimal regrets over affine and all causal policies share the large-horizon expansion $c_\\delta(\\log T-\\log\\log T)+\\kappa_\\delta+o(1)$ and so their absolute difference vanishes. We also show that the optimal affine policy approaches the law-aware causal oracle as the horizon grows and that this is not true for a policy minimizing worst-case expected cost. Experiments show that DRRO reduces worst-case regret relative to distributionally robust optimization (DRO) with a modest increase in worst-case expected cost.",
+      "summary": "分布鲁棒优化通常控制最坏情形成本，而这里比较的是决策者相对“知道真实分布的因果控制器”多付出的成本。论文在已知线性动力学、二次成本和跨阶段独立同分布扰动下，求解 $\\inf_\\pi\\sup_{P\\in\\mathcal P}\\{J(\\pi,P)-J(\\pi_P^\\star,P)\\}$；$\\pi$ 是待设计的因果策略，$\\mathcal P$ 通过均值和协方差的不确定集合描述未知扰动律。\n\n作者先把问题重写为序贯极小极大估计，再对仿射策略得到精确的矩阵优化形式、半定规划及带停止证书的 Frank–Wolfe 求解方法。仿射策略在有限时域未必在全部因果策略中最优；在论文的长期条件下，两类策略的最优后悔值却具有相同的展开，绝对差趋于零。",
+      "reason": "最值得关注的是策略优化、矩不确定性与序贯估计之间的转换，以及怎样给可计算的受限策略类建立超出自身的比较保证。这里的全类比较是渐近结论，不能写成有限时域无损限制。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.17997",
+      "version": 1,
+      "title": "The Power of Memory: Memory-Computation Tradeoffs in Semi-Amortized Parametric Optimization",
+      "authors": [
+        "Shijie Pan",
+        "Zeyu Shen",
+        "Agustin Castellano",
+        "Enrique Mallada"
+      ],
+      "submitted": "2026-12-11",
+      "updated": "2026-12-11",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.17997v1",
+      "abstract": "Learning-enabled decision systems often use offline information to reduce online computation, yet the memory required to achieve a desired accuracy under a fixed online budget remains poorly understood. We study this question through amortized parametric optimization, where previously solved instances are used to learn a predictor offline that warm-starts $K$ online projected-gradient steps. We consider both a nearest neighbor (NN) predictor and arbitrary predictors. For smooth convex problems over a compact domain, we characterize the resulting memory-computation-accuracy tradeoff. For strongly convex objectives, we establish asymptotically tight bounds on the memory required for $\\varepsilon$-accuracy. Under a $\\beta$-growth condition ($\\beta > 2$), we obtain near-matching bounds and identify a phase transition in the online budget beyond which only constant-order offline memory is needed to meet the prescribed accuracy. Our results quantify the memory cost of acceleration and show that it is governed by the optimizer's convergence rate and the objective's parametric sensitivity. Experiments on parameterized ridge regression support the predicted tradeoffs. We also observe similar trends in larger-scale tasks, including MuJoCo control, IMDB age prediction, and wildfire spreading prediction, suggesting that the scaling behavior extends empirically beyond the convex problem class covered by our theory.",
+      "summary": "重复求解带参数的优化问题时，离线保存多少已解实例，才能减少在线迭代？论文研究 $\\min_{x\\in X} f(x;\\theta)$，其中 $\\theta$ 描述问题实例，$X$ 为紧凸决策域；先用离线信息预测初始点，再执行固定预算的投影梯度步骤。\n\n作者把存储量、在线计算量与目标精度纳入同一个理论框架，对强凸问题建立渐近紧的记忆需求界，对更一般的增长条件给出近匹配的结果，并识别在线预算足够大后只需常数量级离线记忆的转折。结论把优化器的收敛速度与解对参数的敏感度联系起来；非凸大规模任务中的相似趋势来自实验，不在这些凸理论保证之内。",
+      "reason": "它使热启动和离线摊销的收益能够与存储成本一起比较。这里的记忆主要保存跨实例信息，与单次求解中累积历史梯度的动量或束模型不同，读时应区分两种计算资源。",
+      "order": 10
+    }
+  ]
+}
