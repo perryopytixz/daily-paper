@@ -1,0 +1,330 @@
+{
+  "date": "2026-12-17",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.23803",
+      "label": "动量法｜重塑局部曲率以加快重球迭代",
+      "text": "从光滑目标 $f(x)$ 出发，作者反复扣去当前目标的梯度范数平方项，再用梯度查询近似更新。知道极小点附近的曲率谱并从附近起步时，这个做法能改善单个问题的局部速度。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.24510",
+      "label": "零阶优化｜只比较函数大小也能自调步长",
+      "text": "经典五分之一成功规则只比较试探点与当前点的函数值，改进就增大步长。对光滑且有下界的 $f(x)$，作者证明从任意初值出发，梯度范数几乎必然有趋零的子序列，并给出到达指定梯度精度的期望时间界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.24094",
+      "label": "在线优化｜计入切换成本仍可获得对数遗憾",
+      "text": "决策 $x_t$ 的成本包含本轮损失 $f_t(x_t)$ 和换决策的代价 $\\kappa\\|x_t-x_{t-1}\\|$。作者发现旧下界的证明漏算了一项损失节省，再利用强凸性控制专家聚合，得到对任意区间都成立的对数遗憾保证。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.24824",
+      "label": "分布式优化｜为不同系数选择不同通信树",
+      "text": "各节点保留自己的图像副本 $x_i$ 并对相邻副本施加一致约束。若系数彼此独立且每项只有一个观测节点，按系数选最短路径树、再配合局部罚参数，可让共识 ADMM 达到该模型下的最小标量通信量。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.23967",
+      "label": "在线优化｜学习专家偏好，每轮工作量不随时间增长",
+      "text": "每轮先从集合 $X_t$ 推荐行动，再观察专家的选择以了解其线性偏好。作者用一个矩阵压缩大部分反馈，只保留少数重要的可撤回更新。在单位球模型中，算法保持最优量级的累计遗憾，每轮仍只需一次线性优化。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2510.01377",
+      "label": "分布式矩阵优化｜分开节点数收益与通信开销",
+      "text": "各节点共同最小化矩阵变量 $X$ 的平均损失。新版分析表明，在目标精度足够高、领先项占主导时，增加节点数可以线性减少迭代轮数；通信图仍会影响达到这一阶段之前的误差。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.23803",
+      "version": 1,
+      "title": "Instance-Wise Acceleration of the Heavy-Ball Method via Negative Gradient Norm Regularization",
+      "authors": [
+        "Shunki Arata"
+      ],
+      "abstract": "We study the minimization of smooth objective functions under the assumption that the initial point is sufficiently close to a local minimizer satisfying certain regularity conditions on the Hessian. In this setting, the Heavy-Ball (HB) method is known to achieve the optimal worst-case convergence rate among several classes of first-order methods. From the perspective of instance-wise optimal convergence rates, however, the optimal rate achievable by HB is determined by the condition number of the Hessian at the local minimizer. This result reveals a limitation of HB on ill-conditioned problems, despite its worst-case optimality over the considered function class. To overcome this limitation, we propose the Negative Gradient Norm Regularized Heavy-Ball (NGNR-HB) method, which applies HB to a recursively regularized objective function whose gradient is approximated using only first-order oracle information. It is shown that NGNR-HB preserves the worst-case optimality of HB among oblivious first-order methods while improving its achievable instance-wise convergence rate. In particular, for any objective function in the considered function class, NGNR-HB achieves superlinear convergence with a sufficiently large regularization depth. These results demonstrate that negative gradient norm regularization can substantially improve the instance-wise convergence properties of first-order optimization methods without sacrificing their worst-case guarantees.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.23803v1",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "summary": "重球法用上一轮位移构造动量。即使为单个目标调好参数，局部渐近速度仍受极小点 Hessian 的条件数限制。作者在最小化光滑函数 $f(x)$ 时，递归地从当前目标扣去其梯度范数平方的一小部分，以改变极小点附近的特征值分布，再用梯度差分近似正则化后的梯度。",
+      "reason": "比较是在梯度查询成本下做的。对最坏情形采用保守参数，对单个实例则可以利用 Hessian 谱设计更快的局部迭代，谱压到单点时可得到超线性的渐近根收敛因子。实例加速依赖谱信息和足够近的初值，给出了动量法局部分析中值得区分的两类保证。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.24510",
+      "version": 1,
+      "title": "On the Convergence of the (1+1) Evolution Strategy with 1/5 Success Rule for Smooth Nonconvex Optimization",
+      "authors": [
+        "Xiaoyu He"
+      ],
+      "abstract": "We study the (1+1) evolution strategy with the 1/5 success rule for minimizing an $L$-smooth function $f:\\mathbb{R}^n\\to\\mathbb{R}$ bounded from below. Under global smoothness and lower boundedness, without assuming bounded sublevel sets, we establish via a Gaussian coupling and Lyapunov analysis that from any initial point, any positive initial step size, and any fixed adaptation rate, the gradient norms vanish along a subsequence almost surely. Moreover, the expected number of iterations to reach $\\|\\nabla f(x)\\| < \\epsilon$ has a leading term of order $O(nL/\\epsilon^2)$, matching the best-known rate for zeroth-order smooth nonconvex optimization while adapting the step size purely from pairwise comparisons without knowing $L$ or $\\epsilon$. As an extension, when $f$ additionally satisfies the Polyak-Lojasiewicz condition with parameter $\\mu$, the objective values converge almost surely to the global minimum, and the expected number of iterations to reduce the optimality gap below $\\epsilon$ has a leading term of order $O((nL/\\mu)\\log(1/\\epsilon))$. This matches the lower bound for isotropic (1+1) evolution strategies on the sphere in dimension and accuracy, as well as the best-known zeroth-order scaling in the condition number. Both complexity bounds depend only logarithmically on the initial step size.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.24510v1",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "对光滑且有下界的目标 $\\min_{x\\in\\mathbb R^n}f(x)$，经典 $(1+1)$ 演化策略每轮只将一次高斯试探与当前点比较。改进时增大步长，失败时缩小步长，长期把成功率推向五分之一。作者把不同步长区间的行为纳入同一个势函数，证明任意起点及正初始步长下，梯度范数几乎必然沿某个子序列趋零。",
+      "reason": "首次达到给定梯度精度的期望迭代数具有常见零阶方法的领先量级，且算法无需已知光滑常数。若目标还满足 Polyak–Łojasiewicz 条件，目标差达到指定精度所需的期望迭代数对精度倒数仅呈对数增长。分析解释了比较式反馈如何在过小和过大的步长之间自行调节。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.24094",
+      "version": 1,
+      "title": "Smoothed Online Learning with Strongly Convex Losses",
+      "authors": [
+        "Hengyi Li",
+        "Lijun Zhang"
+      ],
+      "abstract": "Smoothed online learning (SOL) extends online convex optimization by penalizing the learner for both the hitting cost and the switching cost between consecutive decisions. While strong convexity substantially improves strongly adaptive regret and dynamic regret in standard online learning, whether similar gains remain achievable in smoothed online learning has remained open, in part due to an earlier $\\Omega(\\sqrt{T})$ adaptive lower-bound claim for strongly convex losses. In this paper, we resolve this question by uncovering a hitting-cost cancellation flaw in that $\\Omega(\\sqrt{T})$ argument and establish new strongly adaptive and dynamic lower bounds under strong convexity. To match these lower bounds, we design a meta-expert algorithm that adapts movement-penalized exponential weighting to strong convexity. Theoretical analyses show our algorithm attains $O(\\log T)$ strongly adaptive regret with switching cost, while a sparse expert variant achieves logarithmic per-round space and computation at the cost of an extra logarithmic factor in regret. Adapting an unbiased random comparator sequence reduction to SOL then lifts these interval guarantees directly to $\\widetilde{O}(T^{1/3}P_T^{2/3})$ dynamic regret with switching cost, where $P_T$ denotes the comparator path length.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.24094v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "在线优化若要为换决策付费，每轮成本为 $f_t(x_t)+\\kappa\\|x_t-x_{t-1}\\|$，其中 $f_t$ 是当轮损失，$x_t$ 是决策，$\\kappa$ 是切换价格。作者发现，一个既有的平方根遗憾下界论证忽略了损失节省与切换代价的抵消。利用损失的强凸性，他们在不同时间区间维护专家，并在聚合时计入专家之间的移动成本，使任意区间相对固定决策的遗憾对总轮数仅呈对数增长。",
+      "reason": "论文还将区间保证转成相对移动比较序列的动态遗憾界。随机构造辅助比较序列后，一阶近似误差可在期望中抵消。这一步与下界中揭示的抵消现象相呼应，值得一起读。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.24824",
+      "version": 1,
+      "title": "Coefficient-Specific Communication Trees for Consensus ADMM in Decentralized Imaging",
+      "authors": [
+        "Priyanka Sinha",
+        "Eric de Sturler"
+      ],
+      "abstract": "In distributed aperture imaging, spatially separated sensors observe a shared scene \\(x\\in\\mathbb{C}^n\\) through linear measurements \\(y_i=P_iFG_ix+\\eta_i\\) combining spatial frequency sampling \\(P_i\\) and spatial sensitivity gains \\(G_i\\), and collaborate via neighbor-only consensus ADMM while keeping raw measurements local. Conventional implementations exchange all image coefficients over one shared spanning tree, forcing coefficients measured by sensors near omitted physical links to traverse multi-hop detours. Assigning a separate shortest-path tree to each coefficient eliminates these detours without increasing the per-iteration payload of \\(4n(N-1)\\) real scalars. When the reconstruction decouples across scalar coefficients and each coefficient is measured by a single sensor, we derive the exact node-wise error trajectory of over-relaxed ADMM on trees under a subtree-curvature penalty rule, proving that shortest-path trees with Peaceman--Rachford relaxation (\\(\\omega=2\\)) attain the exact minimum scalar communication budget over all supports, penalties, and relaxations. For overlapping and coupled sensing operators, we construct coefficient-specific trees in polynomial time from local sensing profiles while retaining exact operators in node updates. Across 300 simulated distributed-radar configurations, the proposed trees reduce scalar communication by approximately \\(50\\%\\) on average against tuned scalar-penalty common graphs and outperform common graphs with per-edge, per-coefficient optimized penalties in 85 percent of comparisons.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.24824v1",
+      "directions": [
+        "distributed",
+        "optimization-frontiers"
+      ],
+      "summary": "分布式成像可以写成在节点间保持 $x_i=x_j$ 的同时最小化 $\\sum_i f_i(x_i)$，其中 $x_i$ 是节点 $i$ 的场景副本，$f_i$ 使用该节点自己的观测。共识 ADMM 通常让所有系数沿同一棵树交换。作者改为给每个系数选择一棵围绕其观测位置的最短路径树，同时保持每轮交换的标量总数。",
+      "reason": "在模型可分解为独立标量且每项只有一个观测节点时，作者求出过松弛迭代的逐节点误差，给出匹配的总通信量上下界。这一区分让网络路径和局部罚参数如何共同影响通信成本变得可计算。对耦合观测，论文另外给出构树方法和模拟结果。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.23967",
+      "version": 1,
+      "title": "Online Inverse Linear Optimization: Optimal-Order Regret with Horizon-Independent Work",
+      "authors": [
+        "Zheyu Zhou"
+      ],
+      "abstract": "We study online inverse linear optimization, in which a learner repeatedly recommends an action from a menu and then observes the choice of an expert who maximizes an unknown linear utility over the same menu. When the utility and the actions lie in the unit ball of $\\mathbb{R}^d$, the optimal regret is of order $\\sqrt d$, independent of the number of rounds. Known learners with this regret, however, spend work per round that grows with the number of rounds. We give a deterministic, proper and anytime learner with regret below $6.518\\sqrt d$ on every prefix that makes one linear-optimization call and $O(d^3\\log^2(2d))$ further arithmetic operations per round, $O(d^2\\log(2d))$ on average, and stores $O(d^2\\log(2d))$ numbers. The learner keeps a revocable metric update only for replies whose variance exceeds a fixed cutoff and folds all other replies into a permanent matrix; a single potential controls both. Without modification, it has regret below $6.518\\sqrt d+14\\Delta_T$ when the expert's choices fall short of optimal by $\\Delta_T$ in total. We complement these results with an asymptotic deterministic lower bound of $3.87\\sqrt d$, a rounded learner for the bit model, and a Lean 4 formalization of the regret bounds.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.23967v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "在线逆线性优化中，学习者面对逐轮变化的可选集合 $X_t$，先推荐 $\\hat x_t\\in X_t$，再观察知道真实向量 $w$ 的专家所选的 $x_t^\\star$。每轮为此付出的遗憾是 $w^\\top(x_t^\\star-\\hat x_t)$。作者根据反馈更新一个度量矩阵，只为信息量较高的反馈保留可以撤回的更新，其余反馈压入一个长期维护的矩阵。",
+      "reason": "当效用向量与可选行动都在欧氏单位球内，算法在任意轮数前缀上保持最优量级的遗憾，每轮只调用一次线性优化求解器，其额外运算与存储量均有独立于已运行轮数的界。势函数同时控制撤回操作和永久更新，是这组结果中可复用的分析工具。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2510.01377",
+      "version": 3,
+      "title": "DeMuon: A Decentralized Muon for Matrix Optimization over Graphs",
+      "authors": [
+        "Chuan He",
+        "Shuyi Ren",
+        "Jingwei Mao",
+        "Erik G. Larsson"
+      ],
+      "abstract": "Matrix optimization problems arise frequently in signal processing and machine learning, where exploiting the spectral structure of matrix-valued gradient information can offer advantages over conventional Euclidean updates. In this paper, we investigate fully decentralized stochastic matrix optimization over communication graphs. We propose \\emph{DeMuon}, which integrates the spectral-norm-based updates of its centralized predecessor, \\emph{Muon}, with momentum and gradient tracking. Under smoothness assumptions formulated in terms of the spectral and nuclear norms, we establish non-asymptotic convergence guarantees for stationarity and consensus errors. By preserving the spectral structure of stochastic gradient noise, our analysis avoids additional worst-case matrix-dimension factors and establishes an $\\mathcal{O}(K^{-1/4})$ stationarity convergence rate, with a topology-independent leading iteration complexity exhibiting linear speedup in the number of agents. We further propose an accelerated variant, \\emph{DeMuon-A}, that exploits higher-order smoothness through multi-extrapolated momentum, achieving an improved stationarity convergence rate of $\\mathcal{O}(K^{-p/(3p+1)})$ for smoothness order $p\\geq2$. Numerical experiments on decentralized low-rank matrix sensing, associative memory reconstruction, and transformer training demonstrate the benefits of spectral normalization in recovering weakly represented information, provide insights into the extrapolation mechanism, and illustrate the potential of the proposed methods for communication-efficient decentralized learning.",
+      "submitted": "2025-10-01",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2510.01377v3",
+      "directions": [
+        "distributed",
+        "historical-information",
+        "stochastic"
+      ],
+      "summary": "DeMuon 在固定连通图上求解矩阵变量问题 $\\min_X f(X)=N^{-1}\\sum_{i=1}^{N}f_i(X)$，其中 $f_i$ 是节点 $i$ 的局部损失。节点以动量和梯度跟踪汇总随机梯度，并用矩阵符号方向更新。新版在谱范数与核范数的分析中把通信图的影响从平稳性界的领先项移到低阶项。领先项占主导时，增加节点数带来线性迭代加速。",
+      "reason": "新版给出的完整界可用来辨认何时通信误差仍然主导。对照旧版的平均核范数平稳性界，可以看到同一阶数之下，节点数和拓扑依赖的拆分如何改变对并行效率的解释。",
+      "order": 6,
+      "update_note": "相较已推荐的 v2，v3 对平均迭代点的核范数梯度界显式分离了拓扑项，给出与节点数成反比的领先迭代复杂度，并增加参数和噪声结构的比较。"
+    },
+    {
+      "arxiv_id": "2501.19082",
+      "version": 3,
+      "title": "A Bias-Correction Decentralized Stochastic Gradient Algorithm with Momentum Acceleration",
+      "authors": [
+        "Yuchen Hu",
+        "Xi Chen",
+        "Weidong Liu",
+        "Xiaojun Mao"
+      ],
+      "abstract": "Decentralized stochastic optimization algorithms can process large-scale data sets in parallel. Unlike centralized stochastic gradient descent (CSGD), the convergence behavior of decentralized algorithms is influenced by the network sparsity, which amplifies the impact of stochastic noise and data heterogeneity, leading to a longer transient time required to achieve linear speedup. In this paper, we propose a momentum-accelerated decentralized stochastic gradient algorithm, termed Exact-Diffusion with Momentum (EDM), which mitigates the bias induced by data heterogeneity and incorporates momentum techniques to enhance convergence performance. We analyze the convergence properties of the algorithm under both general nonconvex objectives and those satisfying the Polyak-Lojasiewicz (PL) condition. Our theoretical results show that the proposed method can eliminate the effects of data heterogeneity and reduce the additional stochastic variance introduced by decentralization. Specifically, our theory not only matches the optimal upper bounds established for the original algorithm but also explains how momentum, in the decentralized setting, mitigates the impact of network sparsity on stochastic-gradient noise. As a consequence, the transient time is reduced from $\\mathcal{O}(n^3(1-\\lambda)^{-2})$ to $\\mathcal{O}(\\max\\{n^{5/3}(1-\\lambda)^{-4/3}, n(1-\\lambda)^{-2}\\})$ in the nonconvex case, and from $\\widetilde{\\mathcal{O}}(n(1-\\lambda)^{-1})$ to $\\widetilde{\\mathcal{O}}(\\max\\{n^{1/3}(1-\\lambda)^{-2/3}, (1-\\lambda)^{-1}\\})$ under the PL condition. We further validate our theoretical findings through simulation.",
+      "submitted": "2025-01-31",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2501.19082v3",
+      "directions": [
+        "distributed",
+        "historical-information",
+        "stochastic"
+      ],
+      "summary": "在固定无向通信网上，节点利用本地随机梯度共同最小化 $f(x)=n^{-1}\\sum_{i=1}^{n} f_i(x)$，其中 $f_i$ 是节点 $i$ 的局部期望损失。作者把精确扩散的偏差校正与动量结合，分别分析数据异质性和随机梯度噪声如何进入误差。在论文的非凸及 PL 分析中，主要收敛界消除了异质性项，动量改善了稀疏网络放大随机噪声所导致的过渡阶段上界。",
+      "reason": "相较只比较不同算法的最终速率，谱分解进一步区分了动量对网络误差和采样噪声的作用。分析依赖固定混合矩阵，尤其适合与使用固定图的加速或偏差校正算法对读。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2604.06282",
+      "version": 2,
+      "title": "Tight Convergence Rates for Online Distributed Linear Estimation with Adversarial Measurements",
+      "authors": [
+        "Nibedita Roy",
+        "Vishal Halder",
+        "Gugan Thoppe",
+        "Alexandre Reiffers-Masson",
+        "Mihir Dhanakshirur",
+        "Naman",
+        "Alexandre Azor"
+      ],
+      "abstract": "We study mean estimation of a random vector $X$ in a distributed parameter-server-worker setup. Worker $i$ observes samples of $a_i^\\top X$, where $a_i^\\top$ is the $i$th row of a known sensing matrix $A$. The key challenges are adversarial measurements and asynchrony: a fixed subset of workers may transmit corrupted measurements, and workers are activated asynchronously--only one is active at any time. In our previous work, we proposed a two-timescale $\\ell_1$-minimization algorithm and established asymptotic recovery under a null-space-property-like condition on $A$. In this work, we establish tight non-asymptotic convergence rates under the same null-space-property-like condition. We also identify relaxed conditions on $A$ under which exact recovery may fail but recovery of a projected component of $\\mathbb{E}[X]$ remains possible. Overall, our results provide a unified finite-time characterization of robustness, identifiability, and statistical efficiency in distributed linear estimation with adversarial workers, with implications for network tomography and related distributed sensing problems.",
+      "submitted": "2026-04-07",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2604.06282v2",
+      "directions": [
+        "asynchronous-distributed",
+        "distributed",
+        "stochastic"
+      ],
+      "summary": "在异步服务器与工作节点模型中，每轮均匀选一个节点回传标量观测，部分节点可能长期报告污染值。服务器用双时间尺度迭代估计各传感均值，并用符号次梯度求解稳健的绝对残差问题。分析目标可写为诚实观测上的 $f(x)=N^{-1}\\sum_{j=1}^N|a_j^\\top x-\\mathbb E[Y_j]|$，其中 $a_j$ 是已知传感方向，$Y_j=a_j^\\top X$ 是第 $j$ 个节点在无污染时的观测，待求的是随机向量 $X$ 的均值。",
+      "reason": "论文把前作的渐近恢复推进到尾部平均点的有限时间目标值界。在观测矩阵满足稳健可辨识条件、投影域含真值时，单节点异步更新与同步更新可达相同的迭代收敛阶，常数反映单节点回传的平均效应较弱。这里的比较对应随机调度模型。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2504.04274",
+      "version": 2,
+      "title": "Randomised Splitting Methods and Stochastic Gradient Descent",
+      "authors": [
+        "Luke Shaw",
+        "Peter A. Whalley"
+      ],
+      "abstract": "We explore an explicit link between stochastic gradient descent using common batching strategies and splitting methods for ordinary differential equations. From this perspective, we introduce a new minibatching strategy (called Symmetric Minibatch Splitting) for stochastic gradient optimisation which shows greatly reduced stochastic gradient bias (from $\\mathcal{O}(h^2)$ to $\\mathcal{O}(h^4)$ in the optimiser stepsize $h$), when combined with momentum-based optimisers. We justify why momentum is needed to obtain the improved performance using the theory of backward analysis for splitting integrators and provide a detailed analytic computation of the stochastic gradient bias on a simple example. Further, we provide improved convergence guarantees for this new minibatching strategy using Lyapunov techniques that show reduced stochastic gradient bias for a fixed stepsize (or learning rate) over the class of strongly-convex and smooth objective functions. Via the same techniques we also improve the known results for the Random Reshuffling strategy for stochastic gradient descent methods with momentum. We argue that this also leads to a faster convergence rate when considering a decreasing stepsize schedule. Both the reduced bias and efficacy of decreasing stepsizes are demonstrated numerically on several motivating examples.",
+      "submitted": "2025-04-05",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2504.04274v2",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "有限和问题 $F(x)=N^{-1}\\sum_{i=1}^{N}f_i(x)$ 的随机梯度误差，除了取决于批量，也受批次顺序影响。作者先随机排列小批量，下一轮按相反顺序重用同一排列，并用常微分方程的对称分裂解释这种安排为何与动量相容。对光滑强凸的总目标和光滑批损失，所分析的动量 Euler 法将固定步长 $h$ 下的长期误差界中的偏差项降到 $O(h^4)$，普通随机重排的相应界为 $O(h^3)$。",
+      "reason": "分析控制的是固定步长下的长期误差，而每个小步仍使用一次批梯度。利用前一轮的批次顺序来抵消低阶误差，给出了与修改动量系数不同的历史信息用法。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.24408",
+      "version": 1,
+      "title": "Critical Batch Size and the Single-Sample Rule for Zeroth-Order SGD under Interpolation",
+      "authors": [
+        "Killian Guillaume",
+        "Julien Chhor"
+      ],
+      "abstract": "Modern overparameterized models interpolate their training data, a regime known to accelerate first-order SGD. We study mini-batch zeroth-order SGD (ZO-SGD) under interpolation, with two-point estimators that give each sampled component its own random direction, and measure cost in function evaluations (NFE). With constant step sizes, ZO-SGD converges at an $\\mathcal{O}(d/k)$ rate for smooth convex objectives and linearly for strongly convex and Polyak-Lojasiewicz (PL) objectives, matching first-order interpolation rates up to a factor $d$. For strongly convex and PL objectives, our NFE guarantees depend on the batch size $m$, up to a constant factor, only through $DL_{\\mathrm{ES}} + (m-1)B$, where $D = \\Theta(d)$ and $L_{\\mathrm{ES}}$ is an expected-smoothness constant. When $L_{\\mathrm{ES}} \\le nL$, which holds for convex components, this yields a critical batch size $m_{\\mathrm{crit}} = DL_{\\mathrm{ES}}/B$, below which the guaranteed NFE barely depends on $m$ and above which it grows linearly. The single-sample choice $m = 1$ is a safe default: its guarantee is within a factor $1+(4d)^{-1}+\\mathcal{O}(d^{-2})$ of that of the best batch size, and within $d/(d-1)$ when $L_{\\mathrm{ES}} > nL$, whereas that of the full batch can be $1+\\Theta(n/m_{\\mathrm{crit}})$ times worse, a penalty that a worst-case lower bound shows to be intrinsic to constant-step ZO-SGD, up to a constant factor, in the strongly convex case. Without interpolation, the guarantee of $m = 1$ stays within a factor $d/(d-1)$ of that of the best batch size in the strongly convex case. We also show that sharing a single direction across the mini-batch, as in MeZO, divides the critical batch size of our guarantees by $D$. Experiments on synthetic problems, including a non-convex PL objective, are consistent with these predictions.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.24408v1",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "零阶随机梯度法用函数值差估计 $\\min_\\theta F(\\theta)=n^{-1}\\sum_i f_i(\\theta)$ 的梯度，其中 $f_i$ 是样本损失。论文考虑各样本共享一个驻点的插值情形，每个样本独立抽取扰动方向。作者以函数调用量比较批大小，推导了强凸及满足 PL 条件时的临界批量，并给出全批量在最坏实例上额外付出成本的下界。",
+      "reason": "单样本的充分调用量接近分析给出的最佳批量。这个结论对应独立方向和插值假设，衡量的是函数调用，因而便于和硬件并行下的实际耗时分开评估。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.23764",
+      "version": 1,
+      "title": "Last-iterate convergence of non-convex online SGD with dependent data",
+      "authors": [
+        "Jing An",
+        "Xirui Liao",
+        "Zihao Ma"
+      ],
+      "abstract": "Stochastic gradient descent (SGD) is usually analyzed under the assumption that data samples are independent and identically distributed. In practice, however, samples collected over time are often correlated, which can bias stochastic gradients and slow down the training process. We study online SGD for non-convex optimization problems when the data follow a temporally dependent $\\phi$-mixing process. Our analysis explains how the sampling strategy, the rate at which data correlations decay, and the optimization dynamics together determine last-iterate convergence. In particular, we investigate how subsampling and mini-batch sampling methods mitigate the effects of data dependence and how their effectiveness depends on the mixing rate.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.23764v1",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "数据随时间相关时，在线随机梯度在当前参数上可能有条件偏差。论文最小化 $F(\\theta)=\\mathbb E_{\\xi\\sim\\pi}f(\\theta;\\xi)$，其中 $\\pi$ 是数据流的平稳分布。作者分别分析隔开若干观测再更新和用连续样本组成小批量两种做法，把采样间隔、批大小和混合速度转成偏差及波动的界。",
+      "reason": "在低损失初值、局部梯度支配和随损失衰减的噪声条件下，结果同时控制末次迭代损失和离开局部区域的概率。分析把每次更新的进展和消耗的观测量分开，解释了加大间隔与增大批量各自在什么条件下有效。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.24108",
+      "version": 1,
+      "title": "Regularized mean-field optimization problems: A conditional gradient approach in the flat geometry",
+      "authors": [
+        "Pierre Lavigne"
+      ],
+      "abstract": "We study regularized mean-field optimization problems over the space of probability measures, with possibly non-convex energy functionals and three classes of regularization: entropy, Fisher information, and Lp-norm regularization. We propose a generalized conditional gradient algorithm based on the flat geometry of the space of measures, which linearizes the energy functional while preserving the regularization term. We establish existence of solutions and first-order optimality results and establish convergence rates. In the general non-convex setting, we derive sublinear convergence estimates for the minimum exploitability. Under convexity, we obtain an O(1/n) convergence rate for the primal gap, while relative strong convexity and relative smoothness yield linear convergence rates. We also identify broad classes of energy functionals satisfying these assumptions. Finally, we develop several extensions, including a multi-measure formulation and a stochastic version of the algorithm. Numerical experiments on distribution approximation, generative modeling, and neural network training illustrate the theoretical results and the versatility of the proposed approach.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.24108v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "均场优化在概率分布 $m$ 上最小化 $G(m)+\\phi(m)$，其中能量 $G$ 可以非凸，正则项 $\\phi$ 可取熵、Fisher 信息或密度的幂范数型惩罚。作者在线性混合的几何下只线性化 $G$，保留正则项求取辅助分布，再与当前分布混合。这样可以在同一迭代框架内利用不同正则项的结构。",
+      "reason": "论文用当前分布与辅助分布之间的改进量衡量一阶平稳性。非凸情形控制历史最小平稳性差距，凸情形给出目标差的反比迭代界，相对强凸与相对光滑时可得到线性收敛。用保留正则项的子问题构造平稳性证书，是理解该方法如何超出熵正则模型的切入点。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.24791",
+      "version": 1,
+      "title": "A Semi-stochastic Sinkhorn Algorithm for Entropic Optimal Transport in the Imbalanced Support-size Regime",
+      "authors": [
+        "Anzelle Lee",
+        "Guillaume Wang",
+        "Kenji Kawaguchi",
+        "Atsushi Nitanda"
+      ],
+      "abstract": "Over the past decade, entropic optimal transport (EOT) has proven to be a versatile tool in a wide range of machine learning applications. Much of its success can be attributed to the availability of an efficient method for EOT computation: the Sinkhorn algorithm. While Sinkhorn continues to serve as the canonical algorithm for solving discrete EOT problems, its per-iteration cost can be prohibitive in the imbalanced support-size regime, where the support sizes of the source ($m$) and target ($n$) marginals are highly unequal. In this paper, we propose and analyze a stochastic variant of Sinkhorn, termed semi-stochastic Sinkhorn (SSS), which is inspired by the Sinkhorn flow framework introduced in Karimi et al. (2024). We establish that SSS achieves $O(\\min(m,n) \\cdot b)$ per-iteration cost, $b$ being the minibatch size, while benefitting from the same total computational complexity guarantees as Sinkhorn. Moreover, we show that locally around the optimum, SSS can be interpreted as the Gauss-Seidel analogue of Sinkhorn. We validate SSS empirically, demonstrating convergence rates competitive with benchmark vanilla Sinkhorn variants.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.24791v1",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic",
+        "constrained-feasibility"
+      ],
+      "summary": "熵正则最优传输在具有给定边缘分布 $\\mu,\\nu$ 的耦合 $\\pi$ 上最小化运输成本与熵惩罚之和。两侧支持点数悬殊时，标准 Sinkhorn 的一次完整更新要扫过整个传输结构。作者每轮只抽取较大一侧的部分对偶坐标，并始终利用较小一侧的信息来更新。",
+      "reason": "在有界成本下，论文给出末次迭代的期望边缘残差界。算法把全量扫描换为多次便宜更新，在分析中保持与普通 Sinkhorn 同量级的总复杂度。解附近的线性化还能解释坐标更新与全量更新的差异，便于判断支持不平衡时应比较每步成本还是总成本。",
+      "order": 13
+    }
+  ]
+}
