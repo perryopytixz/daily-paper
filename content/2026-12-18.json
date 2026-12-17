@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-18",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.25554",
+      "types": [
+        "field"
+      ],
+      "label": "凸优化｜算清二阶查询何时追上更高阶方法",
+      "text": "对于无约束凸最小化，作者分别约束高阶导数的变化与起点附近的曲率，并将辅助问题的求解也计入查询。两类界归一化后相等时，只查询到 Hessian 就能在三阶光滑情形下达到最优量级。更高的光滑阶数下，直接查询更高阶导数可以取得多项式量级的节省。"
+    },
+    {
+      "arxiv_id": "2612.26582",
+      "types": [
+        "field"
+      ],
+      "label": "梯度下降｜PL 条件下的精确最坏速率",
+      "text": "PL 条件让梯度范数控制目标值与最优值的差。作者用一个同时约束两点的刻画，算出较小和较大的两段常步长下，梯度下降的最坏收缩率。这两段均与光滑强凸问题一致，中间区间仍只有上界。"
+    },
+    {
+      "arxiv_id": "2511.19637",
+      "types": [
+        "field"
+      ],
+      "label": "凸优化｜确定两项近端分裂可收敛的参数边界",
+      "text": "最小化 $f(x)+g(x)$ 时，两项都是可分别做近端计算的闭凸函数。作者找出了每步各做一次近端计算的分裂法的完整收敛参数区间。允许两项使用不同的近端尺度，由此得到新的 ADMM 和 Chambolle–Pock 型方法。"
+    },
+    {
+      "arxiv_id": "2612.25727",
+      "types": [
+        "field"
+      ],
+      "label": "黎曼优化｜把椭球法推广到局部对称流形",
+      "text": "在测地凸球 $B(x_0,r)$ 内最小化测地凸函数时，$x_0$ 是球心，$r$ 是半径。作者把搜索椭球放在切空间，利用局部对称性控制换坐标的误差。查询次数随逆精度对数增长，每轮运算量对维数和曲率尺度呈多项式增长。"
+    },
+    {
+      "arxiv_id": "2605.30502",
+      "types": [
+        "field",
+        "group"
+      ],
+      "label": "一阶优化｜用已取得的下降决定何时重启",
+      "text": "目标值随离解的距离增长时，重启可加快一阶算法。作者让多个运行周期不同的过程共享历史上找到的低目标值点，并据此重启，不必输入增长参数。在文中覆盖的若干次线性情形，总查询量省掉了已有重启方案的额外对数因子。"
+    },
+    {
+      "arxiv_id": "2505.15114",
+      "types": [
+        "group"
+      ],
+      "label": "惯性方法｜更换历史方向仍能控制末次误差",
+      "text": "求解光滑凸最小化时，可以根据上一轮的位移或相邻梯度的差来调整梯度步。作者用投影把选方向和定权重分开，允许方向每步变化，并在递减权重下证明末次迭代点的目标误差为 $o(1/k)$，其中 $k$ 是迭代次数。"
+    },
+    {
+      "arxiv_id": "2612.26320",
+      "types": [
+        "group"
+      ],
+      "label": "非凸优化｜非单调线搜索也可超线性收敛",
+      "text": "最小化非凸非光滑目标时，线搜索可以用最近几步的最高目标值作参照，允许单步回升。作者说明了临界点附近的误差界何时足以控制迭代点。在一类标准下降条件下，跨过整个历史窗口后仍可得到超线性收敛。"
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.25554",
+      "version": 1,
+      "title": "Optimal oracle complexity of superfast convex methods",
+      "authors": [
+        "Yuriy Dorn"
+      ],
+      "abstract": "We study convex minimization with the initial distance bound and target error normalized to one. For an integer $p\\ge2$, let $a\\ge0$ bound the Lipschitz constant of the $p$th derivative and let $b>2$ bound the Hessian norm near the starting point. If each query returns the value and derivatives through order $p$, the optimal number of rounds is proportional to $$ \\max\\{1,\\min\\{\\sqrt b,a^{2/(3p+1)}\\}\\}, $$ with constants depending only on $p$. This estimate holds for randomized methods even when the number of simultaneous queries per round grows subexponentially with the dimension $d$. When $a=b=t$, the optimal number of second-order queries grows as $t^{1/5}$ for every $p\\ge3$. This matches the optimal rate for $p=3$ and gives a polynomial loss for $p\\ge4$. The second-order method uses extrapolation to reduce the total cost of solving its auxiliary problems.",
+      "submitted": "2026-12-15",
+      "updated": "2026-12-15",
+      "arxiv_url": "https://arxiv.org/abs/2612.25554v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "凸优化的高阶光滑性与算法可查询的导数阶数可以分别设定。作者研究 $\\min_{x\\in\\mathbb{R}^d} f(x)$，以初始距离和目标误差归一化，再用 $a$、$b$ 分别约束高阶导数的变化与起点附近的 Hessian 范数。两类界共同决定最优查询轮数，匹配的下界也适用于高维下每轮可并行发出亚指数数量查询的随机算法。\n\n对只查询到 Hessian 的方法，作者将求辅助子问题所需的查询计入总成本。取 $a=b=t$ 时，三阶光滑情形下二阶查询已达到与三阶查询相同的量级。光滑阶数再提高时，获得更高阶导数会带来多项式量级的查询节省。",
+      "reason": "第 1.3 节把局部曲率、高阶光滑性和可得导数三个因素放进同一组上下界。表 1 及其后的外推求解分析说明，判断二阶方法是否能替代高阶查询时，应把内层成本算在一起。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.26582",
+      "version": 1,
+      "title": "Exact Worst-Case Rates for (Proximal) Gradient Descent under a Polyak-Łojasiewicz Inequality",
+      "authors": [
+        "Daniel Cortild",
+        "Lucas Ketels"
+      ],
+      "abstract": "We show that gradient descent on $L$-smooth functions satisfying the Polyak-{\\Lstroke}ojasiewicz (PL) inequality with constant $0<\\mu<L$ has the same exact worst-case objective-gap contraction rate as on $L$-smooth and $\\mu$-strongly convex functions, in two constant step-size regimes. This contraction factor is $\\max\\{1-\\gamma \\mu; \\gamma L-1\\}^2$ for $\\gamma L\\in (0, 1]\\cup [2-\\mu/L, 2)$. The analysis uses a novel two-point characterization of the PL inequality, and additionally provides an upper bound of the contraction factor in the middle regime, where no tightness is claimed. We also determine the exact worst-case objective-gap contraction of proximal-gradient descent when the objective is the sum of an $L$-smooth weakly convex function and a convex function, and satisfies a subgradient PL inequality. For step-sizes $\\gamma L\\le 1$, the factor matches exactly the one obtained when the sum is strongly convex. To the best of our knowledge, this work improves upon known bounds for both methods in the studied regimes, and is the first to establish that they perform no worse on PL functions than on strongly convex functions, at least in certain step-size regimes.",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2612.26582v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "Polyak–Łojasiewicz 条件用梯度范数控制目标误差。对光滑目标 $f$，它要求 $\\|\\nabla f(x)\\|^2\\ge 2\\mu(f(x)-f_\\star)$，其中 $f_\\star$ 是最优值，$\\mu>0$ 控制误差与梯度之间的关系。作者给出这一条件的两点刻画，进而求出梯度下降在较小和较大两段常步长范围内的精确最坏收缩率。两段结果都与光滑强凸问题的收缩率一致，中间步长区间仍只有上界。\n\n对于弱凸光滑项与凸非光滑项之和，作者也给出了近端梯度法的目标误差界，并在相应曲率条件下证明其可达。",
+      "reason": "两点刻画保留了单点 PL 不等式丢失的跨步信息，便于追踪一步目标收缩。第 3 节同时给出达到边界的构造。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2511.19637",
+      "version": 3,
+      "title": "Extending Douglas-Rachford Splitting for Convex Optimization",
+      "authors": [
+        "Max Nilsson",
+        "Anton Åkerman",
+        "Pontus Giselsson"
+      ],
+      "abstract": "The Douglas-Rachford splitting method is a classical and widely used algorithm for solving monotone inclusions involving the sum of two maximally monotone operators. It was recently shown to be the unique frugal, no-lifting resolvent-splitting method that is unconditionally convergent in the general two-operator setting. In this work, we show that this uniqueness does not hold in the convex optimization case: when the operators are subdifferentials of proper, closed, convex functions, a strictly larger class of frugal, no-lifting resolvent-splitting methods is unconditionally convergent. We provide a complete characterization of all such methods in the convex optimization setting and prove that this characterization is sharp: unconditional convergence holds exactly on the identified parameter regions. These results immediately yield new families of convergent ADMM-type and Chambolle-Pock-type methods obtained through their Douglas-Rachford reformulations.",
+      "submitted": "2025-11-24",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2511.19637v3",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "在凸复合问题 $\\min_x\\{f(x)+g(x)\\}$ 中，$f$ 和 $g$ 是分别可做近端计算的闭凸函数。作者研究每轮只使用一次各自近端算子、保留一个迭代变量的 Douglas–Rachford 型分裂。利用两个算子都是凸次微分的结构，他们完整刻画了从任意起点收敛的参数区域，其中包括两个近端尺度不相等的情形。\n\n分析导出新的 ADMM 型方法与可同时调节两个松弛参数的 Chambolle–Pock 型方法。",
+      "reason": "充分性通过两段参数区域上的 Lyapunov 分析建立，必要性由一维反例给出。两部分一起说明凸次微分结构在哪些参数上放宽了经典分裂。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.25727",
+      "version": 1,
+      "title": "A Polynomial Linearly-Convergent Ellipsoid Search Algorithm for Riemannian Optimization on Locally Symmetric Manifolds",
+      "authors": [
+        "Haichen Hu",
+        "David Simchi-Levi"
+      ],
+      "abstract": "We study geodesically convex optimization on locally symmetric Riemannian manifolds. Let $f$ be an $M$-Lipschitz geodesically convex function defined on a geodesically convex ball of radius $r$ in a complete, locally symmetric Riemannian manifold of dimension $d\\ge2$ with sectional curvatures bounded in $[-K,K]$. For any $\\varepsilon\\in(0,1)$, we develop a deterministic first-order algorithm that finds a point $x$ satisfying $f(x)-f^*\\le\\varepsilon Mr$ using $O(\\operatorname{poly}(d,1+r\\sqrt K)\\log(2/\\varepsilon))$ subgradient queries and $O(\\operatorname{poly}(d,1+r\\sqrt K))$ arithmetic operations between consecutive queries, where each evaluation of the exponential or logarithm map counts as one operation. Our algorithm exploits local symmetry to control the distortion of ellipsoids when transferring them between tangent spaces. To the best of our knowledge, this is the first algorithm that meets both requirements of the open problem (Criscitiello this http URL ., 2023) uniformly over locally symmetric manifolds, without requiring any curvature information beyond the prescribed bound $[-K,K]$.",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2612.25727v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "椭球法在欧氏空间通过次梯度切割逐步缩小搜索区域。作者把这一方法推广到完备的局部对称黎曼流形，在测地凸球 $B(x_0,r)$ 内最小化测地凸的 Lipschitz 函数 $f$，其中 $x_0$、$r$ 是球心和半径。算法在切空间维护包住低目标值区域的椭球，利用局部对称性控制更换切空间时的坐标畸变。\n\n在计一次指数映射或对数映射为一次运算的模型下，次梯度查询次数对逆精度呈对数增长，每轮计算量对维数和曲率尺度呈多项式增长。结论覆盖局部对称流形上的混合曲率情形。",
+      "reason": "证明给出了如何在多个切空间之间转移椭球并保持包围性质。对依赖恒曲率坐标的早期椭球搜索，这是扩展到更广几何场景的具体步骤。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2605.30502",
+      "version": 2,
+      "title": "A Parameter-Free Restart Scheme without Logarithmic Overheads in Sublinear Regimes",
+      "authors": [
+        "Yue Wu",
+        "Benjamin Grimmer"
+      ],
+      "abstract": "It is well-known that first-order methods can offer accelerated convergence rates in the presence of growth structures. Restarting schemes provide a general tool for such speed-ups, but typically require unrealistic problem knowledge, incur logarithmic overhead factors in oracle complexity, and/or have a nontrivial initial burn-in phase. We present a parameter-free framework for restarting any first-order method, addressing these three drawbacks. Our approach dynamically deploys multiple instances of a given first-order method communicating progress in the style of Renegar and Grimmer, and assigns each instance its own decrement target and iteration period. Comparing to prior works, our optimized scheme avoids expensive burn-ins and removes logarithmic complexity overhead when the accelerated rate is sublinear. Our scheme runs without prior knowledge of the growth parameters and often attains optimal sublinear complexity guarantees with a single choice of decrement targets and iteration periods.",
+      "submitted": "2026-05-28",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2605.30502v2",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "summary": "当目标误差随到解集的距离增长时，重启一阶算法可以改善复杂度。作者让多个一阶过程采用不同的下降目标和运行周期，交换目前找到的低目标值迭代点，再按进展决定何时重启和增加过程。算法无需输入增长常数和指数，在文中覆盖的若干光滑与非光滑次线性情形中消除了既有方案的额外对数因子。\n\n以 $L$ 光滑凸函数为例，在误差随距离按 $p>2$ 次幂增长时，配合加速梯度法可达到已知最优的查询量级。",
+      "reason": "第 2 至 4 节把共享历史进展与运行周期联系起来，并按所有过程的总查询量计费。可以据此比较按固定日程重启与用已取得的目标下降动态安排重启。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2505.15114",
+      "version": 2,
+      "title": "AIM: An Adaptive Inertial Method with a Customizable Inertial Term",
+      "authors": [
+        "Han Long",
+        "Bingsheng He",
+        "Yinyu Ye",
+        "Jiheng Zhang"
+      ],
+      "abstract": "We propose the Adaptive Inertial Method (AIM) for unconstrained convex minimization with a globally Lipschitz-continuous gradient. An orthogonal projection isolates the component of the gradient step along a freely chosen direction, and the inertial weight determines the fraction of this component that is removed. The correction is invariant under rescaling of the direction and extends to subspaces that may change from one iteration to the next. The directional line search requires no estimate of the Lipschitz constant. We bound the sum of squared displacements even when the step sizes increase and derive a Euclidean distance estimate whose multiplicative error is quadratic in the weight. If the minimum is attained, square-summable weights ensure that the iterates converge to a minimizer and that the objective gaps are summable. We give an explicit $O(1/k)$ bound on the objective gap at the last iterate and prove that this gap is $o(1/k)$. The first $k$ line searches require $O(k)$ gradient evaluations in total. The final displacement admits a fixed positive weight. We derive adaptive weight conditions for gradient differences, normalized secants, and finite-difference Hessian--gradient products. Numerical experiments show that a suitable choice of inertia in AIM can substantially reduce the number of gradient evaluations.",
+      "submitted": "2025-05-21",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2505.15114v2",
+      "directions": [
+        "historical-information"
+      ],
+      "summary": "光滑凸最小化中的惯性信息可以来自上一步位移、梯度差或由历史信息形成的子空间。作者用正交投影找出梯度步沿选定方向的分量，再按权重缩短该分量。线搜索只使用方向导数的变化，允许惯性子空间逐步改变。\n\n如果最优解存在并使用论文给出的递减权重，迭代点收敛于最优解，末次迭代点的目标误差为 $o(1/k)$，其中 $k$ 为迭代次数。该结论包含对线搜索试探所需梯度评估的计数。",
+      "reason": "投影写法把采用哪种历史信息和采用多大权重变成两个可独立考察的选择。定理 1 及其后的具体方向分析给出了可随迭代改变的惯性用法。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.26320",
+      "version": 1,
+      "title": "Convergence Analysis for a Class of Nonmonotone Descent Methods in Nonconvex Optimization",
+      "authors": [
+        "Pengjie Liu",
+        "Boris S. Mordukhovich",
+        "Haonan Shen"
+      ],
+      "abstract": "In this paper, we investigate a class of nonmonotone descent methods employing the Grippo-Lampariello-Lucidi nonmonotone line search for minimizing a proper lower semicontinuous function without constraints. We extend the convergence analysis for monotone descent methods developed in Mathematics of Operations Research (2026, DOI: https://doi.org/10.1287/moor.2024.0570 ) to the sequences generated by these nonmonotone methods. Under generalized metric subregularity and suitable assumptions, we show that the iterate sequence converges to a critical point at a superlinear rate. Under the Polyak-Łojasiewicz-Kurdyka (PLK) condition, allowing general sufficient decrease and relative error conditions, we show that the iterate sequence converges superlinearly under a mild condition. When the PLK condition holds with an exponent, we establish convergence rates of the iterates of nonmonotone descent methods, including finite, superlinear, linear, and sublinear convergence. In particular, we obtain superlinear convergence whenever the exponent lies below a threshold determined by the powers of the functions in the sufficient decrease and relative error conditions. In contrast, existing analyses of nonmonotone descent methods under the PLK condition require a quadratic sufficient decrease condition and a linear relative error condition, and establish at most linear convergence.",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2612.26320v1",
+      "directions": [
+        "historical-information"
+      ],
+      "summary": "非凸非光滑目标 $f(x)$ 的线搜索可以用最近若干迭代点的最大目标值作参照，允许 $f(x)$ 在单步迭代中回升。作者放宽了下降量与相对误差的形式，并把这些条件同临界点附近的误差界联系起来。对于满足相应条件的序列，分析可给出逐步或分段的超线性迭代点收敛。\n\n在经典的二次下降与线性相对误差设定下，如果局部 PLK 指数落在 $(0,1/2)$，论文也给出了超线性结果。",
+      "reason": "第 3 节分清了历史窗口改变的是哪种收敛估计。广义度量次正则性给出逐步速率，PLK 路线则控制跨窗口的迭代点距离。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2412.15008",
+      "version": 3,
+      "title": "Some Unified Theory for Variance Reduced Prox-Linear Methods",
+      "authors": [
+        "Yue Wu",
+        "Benjamin Grimmer"
+      ],
+      "abstract": "This work considers the nonconvex, nonsmooth problem of minimizing a composite objective of the form $f(g(x))+h(x)$ where the inner mapping $g$ is a smooth finite summation or expectation amenable to variance reduction. In such settings, prox-linear methods can enjoy variance-reduced speed-ups despite the existence of nonsmoothness. We provide a unified convergence theory applicable to a wide range of common variance-reduced vector and Jacobian constructions. All the technical conditions we required for variance-reduced methods can be summarized in a single unified assumption. Our theory (i) only requires operator norm bounds on Jacobians (whereas prior works used potentially much larger Frobenius norms), (ii) provides state-of-the-art high probability guarantees, and (iii) allows inexactness in proximal computations.",
+      "submitted": "2024-12-19",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2412.15008v3",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "非凸复合目标 $f(g(x))+h(x)$ 中，$g$ 是光滑的有限和或期望，外层函数 $f$ 与正则项 $h$ 可以非光滑。近端线性法在每步线性化 $g$，论文用历史基准点和小批次差分估计 $g$ 及其 Jacobian，并给出统一的方差缩减分析。\n\n新分析只需用算子范数控制 Jacobian 的变化和噪声，允许近端子问题近似求解，并能以高概率找到近似平稳点。",
+      "reason": "定理 3.1 把向量估计、Jacobian 估计与内层近似放进同一误差账目。第 3.1 节可用于比较不同历史估计方式在两类查询成本不同时的取舍。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2602.16456",
+      "version": 2,
+      "title": "Beyond SGD, Without SVD: Proximal Subspace Iteration LoRA with Kronecker-Structured Preconditioning",
+      "authors": [
+        "Abdulla Jasem Almansoori",
+        "Maria Ivanova",
+        "Andrey Veprikov",
+        "Aleksandr Beznosikov",
+        "Samuel Horváth",
+        "Martin Takáč"
+      ],
+      "abstract": "Low-Rank Adaptation (LoRA) fine-tunes large models through low-rank updates to frozen weights, but optimizing the factors does not directly follow the best rank-$r$ projection of a full-weight step. We build on LoRSum ( arXiv:2509.19977 ), an SVD-free subroutine that casts this projection as a proximal factorized problem and solves it efficiently with alternating least squares (ALS). We show that the warm-started ALS converges to the truncated-SVD projection under mild conditions. LoRSum recovers several existing preconditioned LoRA updates as special cases and maintains low-rank estimates of dense quantities such as momentum. We generalize the projection to Kronecker-structured metrics through F-LoRSum, yielding the practical F-PSILoRA optimizer. For a $d_\\mathrm{out}\\times d_\\mathrm{in}$ weight matrix and a rank-$r$ adapter, diagonal F-PSILoRA stores $d_\\mathrm{in}+d_\\mathrm{out}$ extra persistent optimizer statistics, and LoRA with AdamW stores $2r$ times as many, while dense-state projected methods require substantially more. Our experiments on a synthetic task, GLUE, and WikiText-103 using models ranging from linear to 1.5B-parameter models show competitive optimization performance. Together, our analysis and experiments establish proximal subspace iteration as a practical, state-efficient framework for SVD-free projected LoRA optimization.",
+      "submitted": "2026-02-18",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2602.16456v2",
+      "directions": [
+        "historical-information"
+      ],
+      "summary": "在低秩微调中，把一步全矩阵更新得到的目标矩阵 $A$ 投影回秩不超过 $r$ 的集合，相当于求 $\\min_{\\operatorname{rank}(W)\\le r}\\|W-A\\|_F^2$。作者复用上一轮的低秩因子，用交替最小二乘逼近截断奇异值分解。在初始子空间与目标子空间有足够重合、且存在奇异值间隙时，文中给出了该投影子问题的收敛速率。\n\n同一子程序也可把累积梯度压缩为低秩动量。线性任务上的实验展示了动量秩的影响，论文用于语言模型的曲率预条件版本则采用历史曲率统计，因为加上低秩动量后实验表现下降。",
+      "reason": "第 3.4 节把动量存在权重空间，再用低秩因子保留历史。结合附录的秩预算消融，可看出低秩动量近似如何随存储增加而改善，以及它在另一套预条件中何时失去收益。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2611.23877",
+      "version": 2,
+      "title": "Infinity-Wasserstein Distributionally Robust Principal Component Analysis: Exact Reformulation, Finite-Sample Guarantee, and Efficient Algorithm",
+      "authors": [
+        "Zhouxing Luo",
+        "Lei Wang",
+        "Xin Liu"
+      ],
+      "abstract": "Principal component analysis (PCA) is a fundamental and ubiquitous technique for dimension reduction and representation learning, yet its empirical formulation remains vulnerable to distributional uncertainty. While distributionally robust optimization (DRO) offers a natural remedy, existing order-2 Wasserstein models of PCA either preserve the nominal PCA subspace or lack an exact reformulation. This paper demonstrates how the infinity-Wasserstein distance can reconcile these two desirable properties. For the resulting DRO model of PCA, we derive an exact finite-dimensional reformulation and explicitly identify a worst-case distribution attaining the inner maximum. Crucially, the reformulated objective retains samplewise residual information beyond the empirical covariance matrix, revealing a mechanism through which distributional robustness can reshape the learned principal subspace. Under the mild assumption that the true distribution has a finite fourth moment, we further establish a uniform finite-sample performance guarantee for the proposed model. Furthermore, the resulting optimization problem is shown to be strongly NP-hard. To address this challenge, we develop an iteratively reweighted majorization-minimization algorithm, with a rigorous analysis of its convergence properties. Numerical experiments substantiate the computational efficiency of the proposed algorithm and the practical effectiveness of the infinity-Wasserstein model in downstream applications.",
+      "submitted": "2026-11-18",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2611.23877v2",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "分布鲁棒主成分分析选择一个低维子空间，使重构误差在可能的数据分布中尽量小。模型写作 $\\min_{X^\\top X=I}\\sup_{P\\in\\mathcal{P}} R_P(X)$，其中 $X$ 的列张成待求子空间，$R_P(X)$ 是按 $P$ 的均值中心化后的重构误差，$\\mathcal P$ 是经验分布周围的无穷阶 Wasserstein 球。\n\n新版本证明，样本数和子空间维数均可随输入变化时，精确重构得到的有限维问题仍是强 NP 难的。在固定半径及有理对称样本下，也排除了全多项式时间近似方案，除非 $\\mathrm{P}=\\mathrm{NP}$。",
+      "reason": "第 2.6 节利用逐样本投影残差构造归约，说明消去分布变量后，剩下的有限维问题为何仍难以求得全局解。",
+      "order": 10,
+      "update_note": "v1 已于 2026-11-20 推荐。v2 新增第 2.6 节和定理 2.5，为精确重构后的问题给出强 NP 难及无全多项式时间近似方案的结论。"
+    },
+    {
+      "arxiv_id": "2601.02134",
+      "version": 2,
+      "title": "Complexity of quadratic penalty methods with adaptive accuracy under a PL condition for the constraints",
+      "authors": [
+        "Florentin Goyens",
+        "Geovani N. Grapiglia"
+      ],
+      "abstract": "We study the quadratic penalty method (QPM) for smooth nonconvex optimization problems with equality constraints. Assuming the constraint violation satisfies the PL condition near the feasible set, we derive sharper worst-case complexity bounds for obtaining approximate first-order KKT points. When the objective and constraints are twice continuously differentiable, we show that QPM equipped with a suitable first-order inner solver requires at most $O(\\varepsilon_{0}^{-1}\\varepsilon_{1}^{-2})$ first-order oracle calls to find an $(\\varepsilon_{0},\\varepsilon_{1})$-approximate KKT point -- that is, a point that is $\\varepsilon_{0}$-approximately feasible and $\\varepsilon_{1}$-approximately stationary. Furthermore, when the objective and constraints are three times continuously differentiable, we show that QPM with a suitable second-order inner solver requires at most $O\\left(\\varepsilon_{0}^{-1/2}\\varepsilon_{1}^{-3/2}\\right)$ second-order oracle calls to find an $(\\varepsilon_{0},\\varepsilon_{1})$-approximate KKT point. We also introduce an adaptive, feasibility-aware stopping criterion for the subproblems, which relaxes the stationarity tolerance when far from feasibility. This rule preserves all theoretical guarantees while substantially reducing computational effort in practice.",
+      "submitted": "2026-01-05",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2601.02134v2",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "在等式约束问题 $\\min_x f(x)\\;\\text{s.t.}\\;c(x)=0$ 中，$c(x)$ 收集各项约束残差。二次罚函数法逐步增大残差平方的权重，内层子问题也随之变难。作者用当前的可行性误差调节内层停止精度，离可行集较远时允许更松的平稳性要求。\n\n当残差平方和在可行集附近满足 PL 条件时，作者改进了罚参数达到指定可行精度所需的量级，并分别给出采用一阶或二阶内层方法的总查询界。保证针对同时控制可行性和平稳性的近似 KKT 点。",
+      "reason": "将可行误差和平稳误差分开计量，可以看出局部约束结构怎样降低总求解成本，也便于比较内层停止规则。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.26282",
+      "version": 1,
+      "title": "First-Order Optimization via Curvature Separation: Uncovering Larger Learning Rates and Sign-Based Updates for Deep Learning",
+      "authors": [
+        "Danqing Zhou",
+        "Bowen Li",
+        "Chuan He"
+      ],
+      "abstract": "We introduce \\emph{curvature separation}: on compact sets, the curvature of a $C^1$, piecewise $C^2$ objective is bounded by a stationary term plus an excess term that vanishes with the gradient. Its scalar form permits larger learning rates as the excess decreases, while its diagonal and diagonal-operator forms yield coordinatewise and spectral preconditioners. When gradient-proportional terms dominate the curvature bounds, the resulting updates approximate signSGD and momentum-free Muon in coordinate and singular directions, respectively. Retaining the stationary curvature term motivates damped variants of both updates.",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2612.26282v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "分段二次可微的训练目标在梯度变小时，曲率可能只降低一部分。作者将紧集上的 Hessian 范数界写成 $\\Gamma+\\omega(\\|\\nabla f(x)\\|)$，其中 $\\Gamma$ 控制驻点处的曲率，$\\omega$ 随梯度趋零而消失。将这个分解用在坐标或矩阵奇异方向上，可以设计自适应步长。\n\n当随梯度变化的部分占主导时，推导得到的更新分别接近符号下降和无动量 Muon。保留驻点曲率项会引入阻尼，文中用网络实验考察了这一机制。",
+      "reason": "同一个局部曲率分解解释了等幅更新出现的条件，以及靠近驻点时为何需要阻尼。可结合第 4 节的奇异方向条件与第 5 节的大模型曲率测量阅读。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.26733",
+      "version": 1,
+      "title": "Policy Optimization in Finite-Horizon Markov Decision Processes",
+      "authors": [
+        "Junkai Hu",
+        "Zhihui Yu",
+        "Li Xia"
+      ],
+      "abstract": "Finite-horizon Markov decision processes (MDPs) are traditionally solved via value-based backward dynamic programming (DP). In contrast, the theoretical development of corresponding policy-based methods has received relatively limited attention, partly because of nonconvex objectives and strong coupling across decision stages. This paper analyzes policy iteration (PI) and projected policy gradient (PPG) for finite-horizon tabular MDPs. For PI, the policy improvement is conducted across all decision stages simultaneously in parallel, while the policy evaluation retains the backward induction procedure. We prove that the number of PI improvement sweeps required to reach optimality is bounded by the planning horizon and identify conditions under which its ideal stage-parallel running-time bound is smaller than that of standard DP. For PPG, under a uniform state coverage condition, we establish the global optimality of first-order stationary points using performance difference and PG formulas. With exact gradients, we further prove that PPG converges monotonically to the global optimum at a non-asymptotic linear rate for any positive constant step size and derive a finite-iteration bound based on a one-step optimality condition. We also clarify the relationship between PPG and PI and derive an additional, gap-dependent iteration bound for PI. Numerical experiments on inventory models illustrate the convergence behavior and computational performance of both methods.",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2612.26733v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "有限时域表格型马尔可夫决策过程可以直接选择每个阶段、每个状态的动作概率，以最大化期望累计回报。作者分析同时更新各阶段策略的两种方法。策略迭代沿用逆向策略评估，并可在至多与时域长度相同的改善轮数内达到最优。\n\n若各阶段状态在任意策略下均有统一的正访问概率下界，直接以动作概率为变量时，一阶驻点就是全局最优策略。使用精确梯度的投影策略梯度法在任意正的固定步长下都单调改善，并以线性速率收敛到最优回报。",
+      "reason": "第 4 节用策略性能差和状态访问分布建立单步改善界。它解释了为什么这个表格模型可用大步长，以及投影梯度的大步长极限如何联系贪心策略改进。",
+      "order": 13
+    }
+  ]
+}
