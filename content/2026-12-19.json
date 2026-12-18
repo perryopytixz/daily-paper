@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-19",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.28443",
+      "label": "一阶加速｜任意已有历史的最优续跑保证",
+      "text": "求解光滑凸问题 $\\min_x f(x)$ 时，换算法前可能已积累多个查询点的精确函数值和梯度。论文用一个锥规划评估这批记录能改善多少后续误差界。在尚未探索的维度足够多时，它还证明任何确定性方法在相同查询预算下都无法改善这个最坏保证。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.28880",
+      "label": "非凸约束优化｜两个负曲率方向改变三次模型的求解难度",
+      "text": "对线性约束问题 $\\min_{Ax\\le b} f(x)$，三次正则化每步都要在可行域内求解局部模型。可行仿射空间上至多有一个负曲率方向时，作者能在多项式时间内求出合格的下降步。负方向恰有两个时，即使把可行域限制为单位盒，求模型的近似一阶平稳点也进入 CLS 困难的一类。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.27844",
+      "label": "半定规划｜刻画精确可行性判定的平滑复杂度",
+      "text": "能否找到同时满足 $\\mathcal A(X)=b$ 和 $X\\succeq 0$ 的矩阵？对按规则随机化了低位的约束矩阵，算法大多能靠有限精度判明答案，难例再交给精确代数检验。论文据此证明了期望及高概率的多项式时间界，判定对每个扰动后的输入都准确。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.27491",
+      "label": "块坐标优化｜取消固定轮扫仍可证明整序列收敛",
+      "text": "将目标写成光滑耦合项 $H(x)$ 与各块各自的惩罚之和。作者允许连续多次更新同一块，也允许并行更新部分块，以便复用中间计算。若随机挑出的更新以足够概率取得一定比例的潜在下降，论文证明在相应正则条件下整条序列几乎必然收敛到临界点。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.28016",
+      "label": "双层优化｜确定固定正则化权重的可用量级",
+      "text": "在下层目标 $g$ 的最优解中选择上层代价 $f$ 最小的解。以 $g+\\lambda f$ 近似求解时，作者刻画了权重 $\\lambda$ 能取多大，才可同时控制两层误差。下层满足 Hölder 误差界时，该量级具有匹配的最坏例子，也让凸问题的加速近端算法获得更好的复杂度界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.28818",
+      "label": "随机梯度｜用上一轮观测决定下一轮采样精度",
+      "text": "随机梯度用新样本估计光滑目标的梯度。边抽样边用同一批数据判断何时停止，会改变估计的统计性质。论文从上一轮观测预先设定下一轮精度，再抽取新样本。在可控制估计方差的模型中，这一做法保持无偏，并给出更新次数和样本量保证。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.27732",
+      "label": "低秩梯度优化｜用历史缩放修正两种不收敛机制",
+      "text": "低秩方法要补回投影丢掉的梯度。论文展示了缩放系数归零和同一批样本反复使用如何让 Fira 停滞或偏离下降。作者用历史缩放比例的移动平均和正下界处理这两个问题，并在给定刷新间隔等条件下得到平稳性保证。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2409.04049",
+      "label": "分布式拟牛顿｜用历史曲率减少额外试步",
+      "text": "各客户端持有凸损失 $f_i$，服务器要协调共享模型 $w$，最小化 $\\sum_i f_i(w)+\\lambda\\|w\\|^2/2$。作者把曲率近似放在服务器，并用相邻两轮的信息决定是否尝试全步。拒绝全步时各端才多做一次局部求解，论文证明这类额外求解只发生有限次，最终进入超线性收敛阶段。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.28443",
+      "version": 1,
+      "title": "Optimal Acceleration from Arbitrary First-Order Histories",
+      "authors": [
+        "Nadav Hallak"
+      ],
+      "abstract": "We study smooth convex minimization from a finite history of exact function values and gradients collected before the continuation method is chosen. For any prescribed number of further oracle calls, we bound the normalized objective gap in terms of a history parameter. A single second-order cone program computes this parameter and initializes an accelerated method that attains the bound in every dimension. When the number of unexplored dimensions exceeds the number of remaining oracle calls, no deterministic method can improve this worst-case bound, even with unrestricted queries and final outputs. For each horizon, this dimension threshold is sharp over feasible histories. Under the same condition, we determine the largest history parameter that a deterministic method can guarantee with the remaining calls. This gives an equal-budget benchmark for externally acquired records. Two records with arbitrarily small individual gains can have unbounded joint value. Moreover, discarding a record with no current marginal value can increase the optimal worst-case bound by an arbitrarily large factor after one further observation. Thus information sufficient for optimal continuation at a fixed horizon need not suffice for optimal use of future information.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28443v1",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "summary": "求解光滑凸问题 $\\min_x f(x)$ 时，换算法或重启之前往往已在若干点取得精确的函数值和梯度。作者研究如何在剩余查询次数固定的情况下利用整份历史，把其中可用于加速的信息压缩为一个由二阶锥规划求出的系数，再用它初始化后续迭代。\n\n所得目标误差界适用于任意维度。历史尚未探索的方向足够多时，论文构造了匹配下界，证明任何确定性续跑方法都达不到更好的最坏情形保证。论文也给出反例，表明当前看似无用的记录在拿到新观测后仍可能变得重要。",
+      "reason": "论文给出了衡量历史函数值和梯度实际能改善多少加速保证的基准。关于丢弃记录的反例，也为分析窗口记忆和混合算法的取舍提供了具体问题。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.28880",
+      "version": 1,
+      "title": "The Computational Landscape of Constrained Cubic Regularization and Quadratic Programming",
+      "authors": [
+        "Andreas Kontogiannis",
+        "Aris Pagourtzis",
+        "Ioannis Panageas"
+      ],
+      "abstract": "The classical cubic regularization method finds approximate second-order stationary points (SOSPs) of smooth unconstrained functions in $O(\\epsilon^{-3/2})$ iterations with efficiently computable updates (Nesterov and Polyak, 2006). Under linear constraints, however, each iteration requires solving a nonconvex constrained cubic problem. In this paper, we study the computational landscape of cubic regularization in linearly constrained optimization, using the well-established SOSP definition that tests curvature on the null space of the active constraints (Bertsekas, 1999). We give a deterministic algorithm that computes a decreasing, approximately second-order stationary cubic step whenever the model Hessian has at most one negative eigenvalue on the feasible affine hull, with running time polynomial in the input length and the logarithm of the inverse accuracy. For smooth objectives whose Hessian satisfies the same spectral condition at every queried point, we recover the $O(\\epsilon^{-3/2})$ iteration bound with polynomial bit complexity per iteration. With exactly two negative eigenvalues, finding even an approximate first-order stationary point of the cubic model is CLS-hard on the unit box. This spectral distinction gives a sharp computational boundary and an efficiently implementable method on the tractable side, addressing an open question raised by Cartis et al. (2012). The same algorithmic approach yields a computational separation between local and global quadratic minimization, as sought by Ahmadi and Zhang (2022). When the Hessian has at most one negative eigenvalue on the feasible affine hull, we can find an exact local minimizer in polynomial time, although finding a global minimizer is already NP-hard in this class (Pardalos and Vavasis, 1991). With exactly two negative eigenvalues, finding even an approximate KKT point on the unit box is CLS-complete.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28880v1",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "线性约束下的非凸优化 $\\min_{Ax\\le b} f(x)$ 要在多面体内选择变量 $x$。三次正则化的难点在于带约束的局部三次模型本身也是非凸问题。作者证明，当模型 Hessian 在可行仿射空间上至多有一个负特征值时，可以在多项式时间内求出使模型下降的近似二阶平稳步。目标函数在各查询点满足相应谱条件时，外层仍可达到经典的 $O(\\varepsilon^{-3/2})$ 迭代量级。\n\n负特征值恰有两个时，即使可行域是单位盒，求三次模型的近似一阶平稳点也是 CLS 困难的。作者还用同一方法处理二次规划，在单负方向下给出多项式时间内求精确局部极小点的算法。",
+      "reason": "正反两面的结果把每步可计算性与外层迭代复杂度联系起来，也刻画了二次规划中局部求解与全局求解的复杂度差别。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.27844",
+      "version": 1,
+      "title": "Semidefinite programming is almost always polynomial time",
+      "authors": [
+        "Tianyun Tang",
+        "Lek-Heng Lim"
+      ],
+      "abstract": "Semidefinite feasibility asks whether an affine space of real symmetric matrices contains a positive semidefinite matrix. For rational data, it remains open whether this problem belongs to NP in the Turing model. With AI assistance, we give a deterministic algorithm for deciding primal and dual semidefinite feasibility exactly. Under partial bit randomization, its running time is polynomial both in expectation and with high probability. For m symmetric integer constraint matrices of order n with m<n(n+1)/2, it suffices to randomize O(log n) low bits per independent entry. The result also holds for arbitrary rational input matrices under additive perturbations on finite grids. The algorithm approximates a scalar whose sign determines feasibility whenever it is nonzero. If the approximation cannot certify the sign, the algorithm invokes an exact algebraic test. We bound the probability of invoking this test, including the case in which the scalar vanishes. We have formally verified the full theorem in Lean~4.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.27844v1",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "半定可行性要判断仿射约束 $\\mathcal A(X)=b$ 下是否存在半正定矩阵 $X$，其中 $\\mathcal A$ 由约束矩阵定义。作者给出精确判定原始和对偶可行性的算法。算法先用有限精度确定一个判别量的符号，符号无法认证时才转用精确代数检验。\n\n将约束矩阵的独立条目按文中规则做有限网格扰动后，精确检验触发得足够少，使整个算法在期望和高概率意义下都具有多项式位复杂度。算法对每个扰动实现都给出正确判定。作者用 Lean 4 形式化验证了主定理。",
+      "reason": "把近似计算的低成本与精确判定的可靠性接起来，是理解半定可行性平滑复杂度的切入点。适合连读符号判别和近零情形的概率估计。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.27491",
+      "version": 1,
+      "title": "Randomized Block and Parallel Proximal Linearization without Mandatory Sweeps",
+      "authors": [
+        "Weifeng Yang"
+      ],
+      "abstract": "Proximal alternating linearized minimization (PALM) and its extensions establish whole-sequence convergence for nonconvex nonsmooth block problems only under bounded sweep windows. In multilinear factorizations, mandatory sweeps interrupt bursts reusing cached factor products, force updates on converged blocks, and restrict parallel subset sampling. We break this barrier for composite block problems across single-block draws, unbounded bursts, joint-majorized parallel subsets, history dependence, and exact or stochastic gradients. Under selected-block decrease, all virtual block residuals vanish if and only if, for each block and positive tolerance, its residual exceeds that tolerance only finitely often or the block is selected infinitely often while its residual exceeds that tolerance. Crucially, we establish--to our knowledge, for the first time in nonconvex nonsmooth block optimization with extended-real-valued constraints--almost-sure finite trajectory length without mandatory sweeps, isolated cluster points, or deterministic limiting values, by applying the Kurdyka-Lojasiewicz inequality at the virtual full proximal point, telescoping a regularized desingularizer of the objective gap, and transferring summability via a conditional Borel-Cantelli lemma. An augmented potential covers memory-based estimators, yielding almost-sure and almost-uniform whole-sequence convergence to a measurable critical limit, strong $L^p$ and $p$-Wasserstein convergence ($1\\leq p<\\infty$) on a common compact set, and almost-uniform rates under tail moment decay. Across 1,920 paired runs of 16 methods on four $\\ell_0$-sparse nonnegative matrix and tensor benchmarks, sweep-free schedules attain the lowest mean objectives on all datasets.",
+      "submitted": "2026-12-16",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2612.27491v1",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "块近端算法常要求在固定长度的迭代窗口内访问所有变量块。研究对象是 $H(x)+\\sum_i F_i(x_i)$。其中 $H$ 是光滑耦合项，$F_i$ 描述各块的非光滑惩罚或约束。若一次更新某个块后马上切到另一块，矩阵或张量分解中能复用的中间量可能需要重新计算。\n\n作者允许连续多次更新同一块，也允许并行更新部分变量块。分析用一次假想的全块近端步衡量仍可能取得的下降。对于以足够概率取得一定比例下降的抽样方案，在文中的正则条件下，轨迹几乎必然有有限长度，整个序列收敛到一个临界点。带梯度估计记忆的情形则使用扩展的势函数。",
+      "reason": "假想全块步代替有界轮扫窗口，为分析长期未被选中变量块提供了具体工具。证明还容许不同随机运行收敛到不同临界值。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2612.28016",
+      "version": 1,
+      "title": "Sharp Regularization Bounds for Simple Bilevel Optimization: A Value Function Approach",
+      "authors": [
+        "Weizheng Song",
+        "Xu Shi",
+        "Rujun Jiang"
+      ],
+      "abstract": "Regularization is widely used in composite simple bilevel optimization, but its efficiency depends critically on how the regularization parameter controls solution accuracy. Existing complexity bounds under a lower-level Hölderian error bound (HEB) are conservative and fail to recover the rates obtained without HEB. We address this issue through a value function analysis that quantifies how the regularization parameter controls the lower-level feasibility gap and the upper-level objective gap. Under HEB, these bounds have sharp exponents and identify an order-optimal choice of the regularization parameter. This analysis permits larger regularization parameters and reduces the cost of solving the regularized problem. Combined with accelerated proximal gradient, it yields improved iteration complexities for every Hölderian exponent greater than one, both for general convex upper-level objectives and for those with strongly convex smooth components. The analysis also yields complexity guarantees without HEB. As the Hölderian exponent tends to infinity, the complexity exponents approach those of the corresponding bounds without HEB. These are the best-known complexity bounds for regularization-based methods in simple bilevel optimization. We further extend the regularization-error analysis to nonconvex objectives through convex closure. Numerical experiments on convex instances support the predicted power laws for both lower-level and upper-level regularization errors.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28016v1",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "简单双层优化 $\\min_{x\\in\\arg\\min g} f(x)$ 要在下层目标 $g$ 的全部最优解中挑出使上层目标 $f$ 最小的解。常见方法以 $g+\\lambda f$ 代替双层问题，权重 $\\lambda$ 的大小同时影响近似误差与子问题难度。作者用一个随下层容许误差变化的最优值函数，把这两种误差与权重联系起来。\n\n当下层满足 Hölder 误差界时，论文给出了指数最优的正则化误差估计。由此可以使用较大的权重，并改善加速近端梯度法在凸情形下的末次迭代复杂度，也覆盖上层光滑部分强凸的情形。",
+      "reason": "最坏例子说明权重可以放宽到什么量级。值函数分析还解释了下层误差界逐渐变弱时，复杂度如何过渡到无误差界的情形。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.28818",
+      "version": 1,
+      "title": "A Stochastic Gradient Method with Self-Piloted Sample Sizes",
+      "authors": [
+        "Bogdan Jastrzębski"
+      ],
+      "abstract": "An alternative to ensuring convergence of the stochastic gradient method by a diminishing step size is to decrease the variance of the gradient estimate by drawing more samples. This paper introduces a stochastic gradient method, SP-SGD, in which this variance is selected adaptively by the self-piloted principle: it is set from past observations before new samples are drawn, so every estimate is conditionally unbiased and its variance follows the observed gradient norms. Previous approaches increase the number of samples by a prescribed schedule or choose it by a statistical test on the samples just drawn; the convergence analyses of the latter assume an unbiased estimate with variance of the order of the squared gradient norm, which no such test can guarantee, or rest on a growing prescribed minimum number of samples. The convergence of SP-SGD is instead proved directly, without a prescribed minimum number of samples or an oracle that no statistical test can realize. The constructive proof determines the step size $(1-\\gamma)/L$ that maximizes the guaranteed decrease, independent of the Polyak-Łojasiewicz (PL) constant, and establishes linear convergence in the number of updates under the PL condition and an $O(1/K)$ ergodic rate for smooth nonconvex functions. The expected number of samples is of the order of the lower bound for smooth functions, and under the PL condition of the order of SGD with a step tuned to the PL constant. A stopping rule based on the selected variance terminates almost surely under the PL condition and bounds the expected suboptimality of the returned point. The method is tested numerically, and several extensions are outlined.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28818v1",
+      "directions": [
+        "historical-information",
+        "stochastic",
+        "optimization-frontiers"
+      ],
+      "summary": "随机梯度下降用样本估计光滑目标 $f(x)$ 的梯度。用本轮样本决定何时停止采样，会让样本量与估计值相关。作者改用之前的梯度估计和方差容许量来设定下一次采样精度，再抽取新样本，使估计保持条件无偏。\n\n在可以通过增加样本控制估计方差的模型中，算法以固定步长运行，对光滑非凸目标控制平均平方梯度范数，在 Polyak–Łojasiewicz 条件下按更新次数线性收敛。分析还单独计算了实际消耗的样本数。",
+      "reason": "这项工作把历史估计直接用于分配后续采样成本。将采样决策与本轮随机噪声分开，也给依赖近似子程序的算法提供了可复用的设计思路。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.27732",
+      "version": 1,
+      "title": "PreFira: Historical Prescaling for Subspace Optimization",
+      "authors": [
+        "Yanzhou Wei",
+        "Yutong He",
+        "Shengping Xie",
+        "Boao Kong",
+        "Kun Yuan"
+      ],
+      "abstract": "Subspace methods for memory-efficient large language model training reduce optimizer-state memory by selecting a low-rank subspace. Fira, building on GaLore, rescales the current residual gradient to approximate a full-parameter adaptive update. We give an explicit counterexample in which Fira does not converge due to zero scaling factor. A second counterexample shows that Fira can also diverge with arbitrarily high prescribed probability from sufficiently large initialization, because scaling factors can cause negative coupling. In light of this, we propose PreFira, which uses historical prescaling for Fira. Under standard assumption, PreFira reaches standard covergence rate under deterministic and stochastic settings. Our experiments empirically shows that PreFira achieves better performance than Fira in pretraining and finetuning tasks.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.27732v1",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "summary": "低秩子空间训练把矩阵参数的梯度压缩后更新，并对投影丢失的部分补一步。论文给出两个例子：Fira 的缩放可能变为零而丢掉修正，随机情形下用同一批样本同时估计梯度和缩放，也可能使修正偏离下降方向。\n\nPreFira 使用历史缩放比例的移动平均，在看到当前样本之前确定缩放，并为它设正下界。投影基变化时，算法把已积累的动量移到新子空间。作者在给定刷新间隔和步长范围下证明了光滑非凸目标的平稳性速率，并在语言模型训练中检验了方法。",
+      "reason": "两个反例分别对应缩放下界和历史估计，能直接对照分析其他低秩动量方法中哪些当前梯度统计量适合推迟一轮使用。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2409.04049",
+      "version": 3,
+      "title": "A second-order method for distributed learning based on the Douglas-Rachford envelope",
+      "authors": [
+        "Yuanhang Chang",
+        "Dingran Yi",
+        "Nikolaos M. Freris"
+      ],
+      "abstract": "We address three challenges in distributed convex learning: slow convergence of first-order methods, limited communication and computation resources at the users, and automatic step-size selection. Our method, Curvature-Accelerated Distributed Learning (CADL), applies BFGS to the Douglas-Rachford envelope of the dual problem. From the local models uploaded by the users, the server computes the envelope gradient and updates the curvature approximation. At each iteration, the server either sets the step-size explicitly or tests a unit step; only a rejected trial requires an additional local solve per user, and we prove this can happen only for a finite number of rounds. Under standard regularity assumptions, we establish that the iterates converge globally to the envelope minimizer, with superlinear rate. On CIFAR-100, CADL demonstrated faster convergence along with communication savings over a range of baseline methods.",
+      "submitted": "2024-09-06",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2409.04049v3",
+      "directions": [
+        "distributed",
+        "historical-information"
+      ],
+      "summary": "在客户端与服务器协同求解的凸学习问题 $\\min_w \\sum_i f_i(w)+\\lambda\\|w\\|^2/2$ 中，$f_i$ 是第 $i$ 个客户端的本地损失。作者在共识对偶的 Douglas–Rachford 包络上做 BFGS 更新。客户端独立求局部子问题，服务器利用相邻两轮的信息维护曲率近似。\n\n算法先从已存的曲率信息判断是否尝试单位步。拒绝一次试探只多用各客户端的一次局部求解，且这种拒绝总共只会有限次发生。在论文的正则条件下，包络迭代从任意允许的初始化收敛，并最终超线性收敛。",
+      "reason": "历史割线信息同时用于近似曲率和判断是否值得试步，可以和基于近端分裂的分布式二阶方法对照，分析每轮通信与局部求解的代价。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.28705",
+      "version": 1,
+      "title": "A Geometric Algorithm for Free-Support Wasserstein Barycenters of Discrete Measures",
+      "authors": [
+        "Alfred Wärnsäter",
+        "Axel Ringh",
+        "Johan Karlsson"
+      ],
+      "abstract": "We propose an iterative geometric algorithm for computing free-support 2-Wasserstein barycenters of discrete measures in Euclidean space to arbitrary precision. In each iteration, the algorithm constructs a candidate support for the barycenter and solves a barycenter problem on this restricted support. More specifically, the support is updated using the vertices of a Minkowski sum of convex polytopes, where each polytope carries the dual information associated with each measure. We show that this procedure preserves global feasibility of the dual potentials and reduces the duality gap by at least a factor of two. For rational input in fixed dimension, we obtain an exact polynomial-time algorithm. Additionally, we develop a practical implementation based on column generation in a multimarginal formulation of the problem, combined with a spatial branch-and-bound routine to obtain dual bounds efficiently. Numerical experiments show that the method computes highly accurate barycenters with competitive runtimes compared with existing solvers.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28705v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "自由支撑 Wasserstein 重心要找一个分布 $\\nu$，使它到各输入分布 $\\mu_i$ 的平方运输距离加权和 $\\sum_i w_i W_2^2(\\nu,\\mu_i)$ 最小。候选支撑点的位置也需要求解。作者把各输入分布的对偶信息编码到凸多面体中，从这些多面体的 Minkowski 和挑出一组候选点。\n\n在这组点上求解线性规划，并将新旧对偶势取平均，就能保持对偶在全空间可行。精确的受限求解每轮至少减半原始与对偶的差距，并在固定空间维数、有理输入下给出多项式时间的精确方案。",
+      "reason": "支撑点搜索与可验证的全局下界共用同一份对偶信息。论文给出了几何证明和基于列生成的实现，可对照它们各自省去哪些枚举。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.28994",
+      "version": 1,
+      "title": "Multiscale Metric Optimal Transport (MuMOT): scalable computation with certified cost accuracy for intrinsically low-dimensional distributions",
+      "authors": [
+        "Mauro Maggioni"
+      ],
+      "abstract": "We study unregularized optimal transport between discrete measures on metric spaces, with particular attention to point clouds concentrated near low-dimensional sets. We introduce Multiscale Metric Optimal Transport (MuMOT), which uses transport plans and dual potentials on successive partitions to select pairs of cells and certify the cost of a feasible plan on the original atoms. For cost $\\rho^p$, where $\\rho$ is a metric and $p\\ge1$, we bound the difference between the $p$th roots of the plan cost and the optimum by the primal--dual gap on the complete cell problem in the same units plus twice the sum of the marginal $L^p$ quantization errors. At fixed requested accuracy, we give conditions under which the cascade stops before the finest level with $O(N\\log^2(2N))$ work and $O(N)$ storage, where $N$ is the total number of atoms. For squared Euclidean cost and two-sided quadratic bounds on the population dual slack, the expected squared $W_2$ error relative to the population plan is of the order of the marginal sampling error once the expected certified cost gap is at most of that order; we also derive a score that selects the product refinement with least Kullback--Leibler divergence to the entropic optimizer among the plans saved at successive levels, therefore tying MuMOT multiscale approximations to regularized entropic optimizers. In comparisons with CPU and GPU solvers across problem sizes and requested accuracies, MuMOT accounts for much of the high-accuracy portion of the empirical time--accuracy Pareto frontiers at fixed problem size. On the S-surface to Swiss roll transport problem with $2^{30}$ points per cloud, MuMOT++ certifies a relative cost gap of $8.49\\times10^{-3}$ in $2.5$ hours on an Apple M3 Ultra, using $311$ GiB of peak resident memory.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28994v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "离散最优传输在两组原子之间分配运输量，需满足两端的质量分布并最小化运输成本。作者把原子逐级聚成单元，先在较粗的单元对上求解，再用已有运输方案和对偶势决定哪些单元对需要细化。\n\n对距离幂成本，算法根据完整单元问题的对偶间隙以及两端的量化误差，给出原始原子上可行方案的成本证书。满足文中的层次划分与搜索条件时，固定精度下可以在到达最细层之前停止，总计算量近线性，存储量线性。",
+      "reason": "证书把多尺度近似的误差拆成可计算的优化误差与量化误差，便于比较何时值得继续细化。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.28776",
+      "version": 1,
+      "title": "Optimization subject to Approachability",
+      "authors": [
+        "Alireza AmaniHamedani",
+        "Neil Walton"
+      ],
+      "abstract": "We consider a repeated game with vector payoffs where one player aims to minimize a convex function of the long-run average payoff while approaching a feasible target set. Given the adversarial nature of the optimization, the best the player can achieve is the optimal approachable level of the objective. We call this problem optimization subject to approachability. We combine online learning with scalar zero-sum games to guarantee asymptotic optimality without knowing this level in advance. For a smooth objective without constraints, a gradient method bounds objective excess by $O((\\log T)/T)$ with exact scalar responses. With smooth objectives and constraints, combining two gradient rules at different penalty levels bounds objective excess and constraint violation by $O(\\sqrt{\\log(T)/T})$, which is optimal up to a $\\sqrt{\\log (T)}$ factor These results reformulate Blackwell's classical theory of set approachability as an optimization problem to find the optimal approachable level.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28776v1",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "在重复博弈中，每轮收到的是向量收益。作者研究如何让长期平均收益 $\\bar r_T$ 接近可行集合 $C$，同时把凸代价 $\\ell(\\bar r_T)$ 降到对手允许的最低水平。这个基准由玩家能保证逼近的目标子水平集决定，算法无需事先知道它。\n\n方法把外层在线学习产生的方向交给标量零和博弈，逐轮寻找响应。通过组合两种惩罚尺度下的策略，论文在平滑目标和约束下得到同时控制目标超额与约束违反的界，并用最坏例子说明两者的速率已接近最优。",
+      "reason": "将 Blackwell 可达性改写为带最优值基准的约束优化问题，区分了逼近可行集与在可行范围内追求最小代价的难度。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2611.19611",
+      "version": 2,
+      "title": "Nonsmooth Convex and Strongly Convex Optimization from Noisy Comparisons",
+      "authors": [
+        "Evgeniy Kovalev",
+        "Fedor Stonyakin",
+        "Alexander Gasnikov"
+      ],
+      "abstract": "We study nonsmooth convex and strongly convex optimization problems using only noisy pairwise comparisons: each query specifies two points and returns a single binary response indicating which point has the smaller function value, subject to noise. We distinguish two observation models: Stochastic Order Oracles, which compare two evaluations of the same random loss, and Preference Oracles, whose conditional response mean is a transfer function of the objective difference. For Stochastic Order Oracles, we prove that no comparison-based algorithm can guarantee vanishing expected suboptimality in general, even when sample losses are convex and Lipschitz and the mean objective is strongly convex. Under a normalized probit calibration, we recover convergence and establish matching upper and lower rates for convex and strongly convex objectives. For Preference Oracles with a linear response model, the binary response $O \\in \\{\\pm1\\}$ satisfies $\\mathbb{E}[O\\mid y,z]=\\lambda(f(y)-f(z))$, with $\\lambda>0$. In dimension $d$, we obtain an upper bound of $\\widetilde{O}(d^{3/2}/(\\lambda\\sqrt N))$ and establish, to our knowledge, the first minimax lower bound of $\\Omega(d/(\\lambda\\sqrt N))$, matching the optimal budget $N$ exponent, for both convex and strongly convex nonsmooth objectives. Beyond exact linearity, we analyze a simple projected comparison method for nonlinear transfer functions and establish convergence rates that depend on how accurately these functions can be approximated by a linear model near zero. Our analysis requires neither oddness nor twice differentiability of the transfer function.",
+      "submitted": "2026-11-14",
+      "updated": "2026-12-16",
+      "arxiv_url": "https://arxiv.org/abs/2611.19611v2",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "summary": "对非光滑凸优化 $\\min_{x\\in Q} f(x)$，算法只能查询两个可行点的含噪比较。比较同一次随机损失的高低，与比较由期望目标差决定的偏好，提供的信息不同。论文给出了前一种查询下无法保证误差趋零的例子，也刻画了校准后可以恢复的收敛速率。\n\n在比较的条件均值与目标值差成正比时，作者把黑箱极小极大下界扩展到强凸目标，证明一般情形下预算指数仍受 $N^{-1/2}$ 限制，其中 $N$ 是比较次数。论文也分析了非线性偏好函数下，比较式梯度法对局部线性近似质量的依赖。",
+      "reason": "强凸性通常能改善随机梯度法的预算指数，但在这个二元反馈模型中，新增下界表明强凸性无法带来同样的改善。",
+      "order": 12,
+      "update_note": "v2 的定理 4 新增强凸类上的线性偏好黑箱极小极大下界，证明 v1 的一般凸预算指数障碍在强凸时仍存在。"
+    },
+    {
+      "arxiv_id": "2612.28684",
+      "version": 1,
+      "title": "FedLiMuon: Memory-Efficient and Communication-Efficient Federated Muon Algorithms",
+      "authors": [
+        "Zijun Ye",
+        "Feihu Huang"
+      ],
+      "abstract": "The Muon optimizer, which updates matrix parameters via orthogonalized gradient momentum, has recently surpassed the popular AdamW optimizer in pre-training large matrix-valued models. Meanwhile, its federated variants have been developed to solve distributed large models. However, these existing federated Muon algorithms still suffer from high state memory and high communication complexity in training large models. In the paper, thus, we propose a memory-efficient and communication-efficient federated Muon algorithms (FedLiMuon) algorithm for training large models. Specifically, our FedLiMuon builds on the low-rank compression of momentum to obtain reduce state memory and a bidirectional compressed communication protocol that simultaneously reduces both uplink and downlink communication of momentum from $\\mathcal{O}(mn)$ to $\\mathcal{O}((m+n)\\hat{r})$, where $\\hat{r} = \\hat{r}_1+\\hat{r}_2$, and $\\hat{r}_1 \\ll \\min(m,n)$ and $\\hat{r}_2 \\ll \\min(m,n)$ are target low ranks for the global and local momentum, respectively. Meanwhile, we proposed an accelerated variant of FedLiMuon (FedLiMuon$^+$) based on the momentum-based variance reduced technique. In theory, we provide a solid convergence analysis of our methods. In particular, we prove that for finding an $\\varepsilon$-stationary solution of non-convex optimization, our FedLiMuon$^+$ simultaneously has a lower sample complexity of $\\mathcal{O}(\\varepsilon^{-3})$, a lower communication complexity of $\\mathcal{O}((m+n)\\hat{r}\\varepsilon^{-2})$ and a lower memory of $\\mathcal{O}((m+n)\\hat{r}_2)$. Extensive experimental results on pre-training CNNs, ViT and NanoGPT validate effectiveness of our methods.",
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "arxiv_url": "https://arxiv.org/abs/2612.28684v1",
+      "directions": [
+        "distributed",
+        "historical-information",
+        "stochastic"
+      ],
+      "summary": "联邦矩阵优化要让各客户端共同最小化 $F(W)=K^{-1}\\sum_{k=1}^K f_k(W)$，其中 $W$ 是共享矩阵参数，$f_k$ 是本地期望损失。联邦 Muon 要维护和交换较大的动量矩阵。FedLiMuon 压缩动量，并在低秩表示上构造矩阵方向，以减少动量通信和客户端状态存储。\n\n作者给出基本型和带方差缩减的变体，并在光滑、随机梯度方差与客户端异质性受控的情形下建立平稳性保证。完整模型的同步仍涉及原矩阵规模的通信。",
+      "reason": "通信账本分别列出动量和模型两部分，便于判断压缩缓解的是哪项成本，并检验收益对客户端异质性和通信频率的依赖。",
+      "order": 13
+    }
+  ]
+}
