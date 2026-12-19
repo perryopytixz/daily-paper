@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-20",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2008.05558",
+      "label": "二次规划｜仅求局部极小点也可能很难",
+      "text": "对多面体上的二次目标 $x^\\top Qx+c^\\top x$，即使可行域有界，求一个靠近局部极小点的位置在最坏情形下仍是 NP 困难的。作者的构造使不同实例的局部解落在相隔很远的区域，说明放宽位置精度也无法消除这道复杂度障碍。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "1910.08590",
+      "label": "历史信息加速｜用下降检验保护外推步",
+      "text": "在 $\\min_x f(x)+h(x)$ 中，$f$ 光滑，$h$ 由近端步处理。作者发现，利用历史残差直接外推，甚至会在一维强凸问题上产生周期轨道。新方案只接受达到下降要求的外推步，其余时候回到标准更新。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "1604.00526",
+      "label": "异步近端法｜用近期迭代差分控制旧信息误差",
+      "text": "目标由耦合项 $f(x)$ 和各块惩罚 $\\sum_j r_j(x_j)$ 组成。各核心用可能过时的共享变量计算自己的更新。作者把近期迭代差分计入收敛分析，在有界延迟等条件下证明随机版的聚点满足平稳性，并为确定性版给出整序列收敛条件。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2008.05558",
+      "version": 5,
+      "title": "On the complexity of finding a local minimizer of a quadratic function over a polytope",
+      "authors": [
+        "Amir Ali Ahmadi",
+        "Jeffrey Zhang"
+      ],
+      "abstract": "We show that unless P=NP, there cannot be a polynomial-time algorithm that finds a point within Euclidean distance $c^n$ (for any constant $c \\ge 0$) of a local minimizer of an $n$-variate quadratic function over a polytope. This result (even with $c=0$) answers a question of Pardalos and Vavasis that appeared in 1992 on a list of seven open problems in complexity theory for numerical optimization. Our proof technique also implies that the problem of deciding whether a quadratic function has a local minimizer over an (unbounded) polyhedron, and that of deciding if a quartic polynomial has a local minimizer are NP-hard.",
+      "submitted": "2020-08-12",
+      "updated": "2023-09-14",
+      "arxiv_url": "https://arxiv.org/abs/2008.05558v5",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "非凸二次规划 $\\min_{Ax\\le b}(x^\\top Qx+c^\\top x)$ 在多面体内选择变量 $x$，其中 $Q$ 决定目标的曲率。作者回答了一个关于局部求解的复杂度问题。即使可行域有界，在最坏情形下，要求算法返回落在某个局部极小点附近的位置也已是 NP 困难的。\n\n证明把图上的稳定集问题转成二次规划。由不同图实例得到的局部极小点分布在相距很远的区域，因此仅凭近似位置就足以判别原来的离散问题。论文也证明，在可能无界的多面体上，判定局部极小点是否存在是强 NP 困难的。",
+      "reason": "适合与 12 月 19 日的三次正则化论文对读。这里界定一般二次规划的最坏情形，上一篇给出至多一个负曲率方向时局部极小点可高效求出的结构条件。",
+      "order": 1,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "1910.08590",
+      "version": 2,
+      "title": "Anderson Acceleration of Proximal Gradient Methods",
+      "authors": [
+        "Vien V. Mai",
+        "Mikael Johansson"
+      ],
+      "abstract": "Anderson acceleration is a well-established and simple technique for speeding up fixed-point computations with countless applications. Previous studies of Anderson acceleration in optimization have only been able to provide convergence guarantees for unconstrained and smooth problems. This work introduces novel methods for adapting Anderson acceleration to (non-smooth and constrained) proximal gradient algorithms. Under some technical conditions, we extend the existing local convergence results of Anderson acceleration for smooth fixed-point mappings to the proposed scheme. We also prove analytically that it is not, in general, possible to guarantee global convergence of native Anderson acceleration. We therefore propose a simple scheme for stabilization that combines the global worst-case guarantees of proximal gradient methods with the local adaptation and practical speed-up of Anderson acceleration.",
+      "submitted": "2019-10-18",
+      "updated": "2020-06-15",
+      "arxiv_url": "https://arxiv.org/abs/1910.08590v2",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "summary": "对凸复合问题 $\\min_x f(x)+h(x)$，近端梯度法对光滑项 $f$ 取梯度步，并用近端算子处理非光滑项 $h$。作者将 Anderson 加速用于中间迭代，利用近期残差预测下一步，并在解附近给出收敛保证。\n\n如果直接使用历史外推，即使在一维光滑强凸问题上，迭代也可能进入周期轨道。作者用充分下降判据筛选外推步，未通过时退回标准近端梯度步。论文在光滑强凸情形证明了带保护算法的全局线性收敛，并把构造扩展到 Bregman 近端梯度。",
+      "reason": "周期反例给出了测试历史加速保护规则的简单模型。近端梯度的基准下降量也提供了设计接受判据的具体依据。",
+      "order": 2,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "1604.00526",
+      "version": 1,
+      "title": "The Asynchronous PALM Algorithm for Nonsmooth Nonconvex Problems",
+      "authors": [
+        "Damek Davis"
+      ],
+      "abstract": "We introduce the Asynchronous PALM algorithm, a new extension of the Proximal Alternating Linearized Minimization (PALM) algorithm for solving nonsmooth, nonconvex optimization problems. Like the PALM algorithm, each step of the Asynchronous PALM algorithm updates a single block of coordinates; but unlike the PALM algorithm, the Asynchronous PALM algorithm eliminates the need for sequential updates that occur one after the other. Instead, our new algorithm allows each of the coordinate blocks to be updated asynchronously and in any order, which means that any number of computing cores can compute updates in parallel without synchronizing their computations. In practice, this asynchronization strategy often leads to speedups that increase linearly with the number of computing cores. We introduce two variants of the Asynchronous PALM algorithm, one stochastic and one deterministic. In the stochastic \\textit{and} deterministic cases, we show that cluster points of the algorithm are stationary points. In the deterministic case, we show that the algorithm converges globally whenever the Kurdyka-Łojasiewicz property holds for a function closely related to the objective function, and we derive its convergence rate in a common special case. Finally, we provide a concrete case in which our assumptions hold.",
+      "submitted": "2016-04-02",
+      "updated": "2016-04-02",
+      "arxiv_url": "https://arxiv.org/abs/1604.00526v1",
+      "directions": [
+        "asynchronous-distributed",
+        "stochastic"
+      ],
+      "summary": "对目标 $f(x)+\\sum_j r_j(x_j)$，光滑项 $f$ 耦合各变量块，$r_j$ 描述第 $j$ 块的惩罚或约束。异步近端交替线性化允许多个计算核心从共享内存读取不同步的变量，再独立计算和写回各自的块更新。\n\n作者把近期迭代差分加入下降量，吸收读写延迟带来的误差。在延迟有界、迭代有界等条件下，随机选块版的聚点几乎必然满足平稳性。确定性调度满足相应条件且修正后的下降量具备 Kurdyka–Łojasiewicz 性质时，作者进一步证明整个序列收敛。",
+      "reason": "与近期无固定轮扫的块近端论文对读，可以看到这里的关键困难是各核心读到的变量有不同程度的滞后。把历史差分放入势函数的做法可用于分析这种误差。",
+      "order": 3,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "1907.04450",
+      "version": 1,
+      "title": "SNAP: Finding Approximate Second-Order Stationary Solutions Efficiently for Non-convex Linearly Constrained Problems",
+      "authors": [
+        "Songtao Lu",
+        "Meisam Razaviyayn",
+        "Bo Yang",
+        "Kejun Huang",
+        "Mingyi Hong"
+      ],
+      "abstract": "This paper proposes low-complexity algorithms for finding approximate second-order stationary points (SOSPs) of problems with smooth non-convex objective and linear constraints. While finding (approximate) SOSPs is computationally intractable, we first show that generic instances of the problem can be solved efficiently. More specifically, for a generic problem instance, certain strict complementarity (SC) condition holds for all Karush-Kuhn-Tucker (KKT) solutions (with probability one). The SC condition is then used to establish an equivalence relationship between two different notions of SOSPs, one of which is computationally easy to verify. Based on this particular notion of SOSP, we design an algorithm named the Successive Negative-curvature grAdient Projection (SNAP), which successively performs either conventional gradient projection or some negative curvature based projection steps to find SOSPs. SNAP and its first-order extension SNAP$^+$, require $\\mathcal{O}(1/\\epsilon^{2.5})$ iterations to compute an $(\\epsilon, \\sqrt{\\epsilon})$-SOSP, and their per-iteration computational complexities are polynomial in the number of constraints and problem dimension. To our knowledge, this is the first time that first-order algorithms with polynomial per-iteration complexity and global sublinear rate have been designed to find SOSPs of the important class of non-convex problems with linear constraints.",
+      "submitted": "2019-07-09",
+      "updated": "2019-07-09",
+      "arxiv_url": "https://arxiv.org/abs/1907.04450v1",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "在线性约束非凸优化 $\\min_{Ax\\le b} f(x)$ 中，$f$ 是光滑目标，$Ax\\le b$ 确定可行域。梯度投影步可以找出一阶下降方向，但在梯度接近平稳时，还需要判断有无可利用的负曲率。作者根据当前取等的约束确定搜索子空间，在投影梯度步和负曲率步之间切换。\n\n论文区分了两种二阶平稳定义，证明在文中严格互补条件下两者等价。对于其算法检验的定义，作者给出了高概率迭代界，并用带扰动的梯度计算构造出只需一阶导数的变体。",
+      "reason": "活跃约束如何改变负曲率搜索，是理解线性约束下二阶平稳性的关键。可将其投影步与 12 月 19 日论文的三次模型步对照，辨认使用的平稳性定义和每步代价。",
+      "order": 4,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2005.10230",
+      "version": 2,
+      "title": "Douglas-Rachford splitting and ADMM for nonconvex optimization: Accelerated and Newton-type linesearch algorithms",
+      "authors": [
+        "Andreas Themelis",
+        "Lorenzo Stella",
+        "Panagiotis Patrinos"
+      ],
+      "abstract": "Although the performance of popular optimization algorithms such as Douglas-Rachford splitting (DRS) and the ADMM is satisfactory in small and well-scaled problems, ill conditioning and problem size pose a severe obstacle to their reliable employment. Expanding on recent convergence results for DRS and ADMM applied to nonconvex problems, we propose two linesearch algorithms to enhance and robustify these methods by means of quasi-Newton directions. The proposed algorithms are suited for nonconvex problems, require the same black-box oracle of DRS and ADMM, and maintain their (subsequential) convergence properties. Numerical evidence shows that the employment of L-BFGS in the proposed framework greatly improves convergence of DRS and ADMM, making them robust to ill conditioning. Under regularity and nondegeneracy assumptions at the limit point, superlinear convergence is shown when quasi-Newton Broyden directions are adopted.",
+      "submitted": "2020-05-20",
+      "updated": "2021-11-03",
+      "arxiv_url": "https://arxiv.org/abs/2005.10230v2",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "线性耦合问题 $\\min_{Ax+Bz=b} f(x)+g(z)$ 用约束连接两组变量 $x,z$，两项目标各由一个局部子问题处理。作者利用 Douglas–Rachford 包络衡量试探方向的下降，将拟牛顿方向接入 Douglas–Rachford 分裂及其对应的交替方向乘子法。\n\n在文中设定下，回溯保留聚点平稳性保证。对使用修正 Broyden 方向的迭代，如果极限点及残差映射满足相应的局部条件，最终每次都能接受全步，并实现超线性收敛。",
+      "reason": "逐步接受判据说明怎样在分裂算法里使用历史割线信息。可与服务器端拟牛顿的分布式学习方法对读，比较包络下降与额外局部求解分别承担的作用。",
+      "order": 5,
+      "historical_reading": true
+    }
+  ]
+}
