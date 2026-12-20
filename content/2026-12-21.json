@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-21",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2301.11817",
+      "label": "分布式优化｜刻画网络变化对通信加速的限制",
+      "text": "各节点通过变化的链路共同最小化平均损失 $\\frac1n\\sum_i f_i(x)$，其中 $f_i$ 是节点 $i$ 的本地损失。作者发现，即使限制每轮能变动的边数，最坏实例仍可能很难加速。如果始终存在一组保持连通的共同链路，永久剔除曾断开的边可以让共识计算获得加速保证。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2008.07067",
+      "label": "半定规划｜给出谱束法转入线性收敛的条件",
+      "text": "半定规划要优化矩阵 $X$，同时满足 $X\\succeq0$ 和线性约束 $\\mathcal A(X)=b$。谱束法用少量特征向量压缩子问题。作者证明，在严格互补等条件下，若每轮提取的方向足以覆盖最优对偶松弛矩阵中可能的最大零空间维数，算法就能在解附近进入线性收敛。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2307.01655",
+      "label": "分布式约束优化｜分开衡量通信与本地求解成本",
+      "text": "节点 $i$ 要压低本地成本 $f_i(x_i)$、满足 $A_ix_i=b_i$，并和其他节点使用同一决策。作者让时变网络上的对偶算法线性收敛，把通信轮次、对偶梯度查询与本地约束矩阵乘法分开计数，并给出相应下界。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2407.10073",
+      "label": "近端束法｜用连续空步调整近端步长",
+      "text": "复合目标是 $f(x)+h(x)$，其中 $f$ 由次梯度建立切平面，$h$ 直接纳入子问题。试探点多次未能达到接受标准时，算法用这段历史调整步长。复杂度随总目标的强凸性改善，更新步无需给出强凸常数或最优值。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "1803.02461",
+      "label": "次梯度法｜弱凸问题从解附近也能线性收敛",
+      "text": "对 $\\min_{x\\in X}g(x)$，$X$ 是凸可行集，$g$ 允许一定的非凸性。如果目标差至少随到解集的距离线性增长，作者给出了一个没有额外驻点的邻域。只要从规定的近邻域出发，投影次梯度法配合合适步长就能让到解集的距离按比例收缩。",
+      "types": [
+        "field"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2301.11817",
+      "version": 1,
+      "title": "Is Consensus Acceleration Possible in Decentralized Optimization over Slowly Time-Varying Networks?",
+      "authors": [
+        "Dmitriy Metelev",
+        "Alexander Rogozin",
+        "Dmitry Kovalev",
+        "Alexander Gasnikov"
+      ],
+      "abstract": "We consider decentralized optimization problems where one aims to minimize a sum of convex smooth objective functions distributed between nodes in the network. The links in the network can change from time to time. For the setting when the amount of changes is arbitrary, lower complexity bounds and corresponding optimal algorithms are known, and the consensus acceleration is not possible. However, in practice the magnitude of network changes may be limited. We derive lower communication complexity bounds for several regimes of velocity of networks changes. Moreover, we show how to obtain accelerated communication rates for a certain class of time-varying graphs using a specific consensus algorithm.",
+      "submitted": "2023-01-27",
+      "updated": "2023-01-27",
+      "arxiv_url": "https://arxiv.org/abs/2301.11817v1",
+      "directions": [
+        "optimization-frontiers",
+        "distributed",
+        "time-varying-networks"
+      ],
+      "summary": "时变网络上的分布式优化要最小化 $f(x)=\\frac1n\\sum_{i=1}^{n} f_i(x)$，其中各节点只掌握自己的 $f_i$，每轮可联络的邻居随网络变化。对光滑强凸目标，作者按每轮允许改变的边数建立通信轮次下界。只允许随节点数按多项式上界增长的边变化，仍可能遇到任意时变网络的最坏下界。若每轮至多变动常数条边，下界随这一常数从静态网络的情形逐渐接近一般时变网络。\n\n作者还给出一条可以实现加速的路径。若整个网络序列共享一个始终连通的子图，各节点可以永久剔除曾经断开的链路，并在剩余网络上用动量加速共识。这个通信保证依赖共同连通子图。",
+      "reason": "研究把边的变化数量和持久连通性分别纳入分析。设计时变网络加速实验时，这两个因素可以分别控制，以观察改善来自网络结构还是外推策略。",
+      "order": 1,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2008.07067",
+      "version": 4,
+      "title": "Revisiting Spectral Bundle Methods: Primal-dual (Sub)linear Convergence Rates",
+      "authors": [
+        "Lijun Ding",
+        "Benjamin Grimmer"
+      ],
+      "abstract": "The spectral bundle method proposed by Helmberg and Rendl is well established for solving large-scale semidefinite programs (SDP) thanks to its low per iteration computational complexity and strong practical performance. In this paper, we revisit this classic method showing it achieves sublinear convergence rates in terms of both primal and dual SDPs under merely strong duality, complementing previous guarantees on primal-dual convergence. Moreover, we show the method speeds up to linear convergence if (1) structurally, the SDP admits strict complementarity, and (2) algorithmically, the bundle method captures the rank of the optimal solutions. Such complementary and low rank structure is prevalent in many modern and classical applications. The linear convergent result is established via an eigenvalue approximation lemma which might be of independent interest. Numerically, we confirm our theoretical findings that the spectral bundle method, for modern and classical applications, speeds up under these conditions. Finally, we show that the spectral bundle method combined with a recent matrix sketching technique is able to solve an SDP with billions of decision variables in a matter of minutes.",
+      "submitted": "2020-08-17",
+      "updated": "2022-11-04",
+      "arxiv_url": "https://arxiv.org/abs/2008.07067v4",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "summary": "大规模半定规划的一个标准形式是 $\\max_{X\\succeq 0}\\langle -C,X\\rangle$，且 $\\mathcal A(X)=b$。这里 $X$ 是对称矩阵，$C$ 给出线性目标，$\\mathcal A$ 和 $b$ 定义等式约束。谱束法在对偶侧惩罚约束矩阵的最大正特征值，用当前与历史的特征向量搭建小规模模型。\n\n作者将原始恢复与对偶收敛放到同一套分析中。强对偶下，两侧的可行性误差和原始—对偶目标差可获次线性保证。在严格互补、近端参数选取合适、每轮保留的当前特征方向数覆盖最优对偶松弛矩阵可能的最大零空间维数时，算法进入线性收敛阶段。",
+      "reason": "谱模型大小既影响每一步的计算量，也决定模型能否分辨最优点附近同时活跃的特征方向。定理用最优对偶松弛矩阵的秩结构刻画了这一取舍。",
+      "order": 2,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2307.01655",
+      "version": 2,
+      "title": "Decentralized optimization with affine constraints over time-varying networks",
+      "authors": [
+        "Demyan Yarmoshik",
+        "Alexander Rogozin",
+        "Alexander Gasnikov"
+      ],
+      "abstract": "The decentralized optimization paradigm assumes that each term of a finite-sum objective is privately stored by the corresponding agent. Agents are only allowed to communicate with their neighbors in the communication graph. We consider the case when the agents additionally have local affine constraints and the communication graph can change over time. We provide the first linearly convergent decentralized algorithm for time-varying networks by generalizing the optimal decentralized algorithm ADOM to the case of affine constraints. We show that its rate of convergence is optimal for first-order methods by providing the lower bounds for the number of communications and oracle calls.",
+      "submitted": "2023-07-04",
+      "updated": "2023-09-06",
+      "arxiv_url": "https://arxiv.org/abs/2307.01655v2",
+      "directions": [
+        "optimization-frontiers",
+        "distributed",
+        "time-varying-networks",
+        "constrained-feasibility"
+      ],
+      "summary": "时变网络上的各节点既要遵守本地仿射约束，也要就共同变量达成一致。论文研究 $\\min_{x_1,\\ldots,x_n}\\sum_i f_i(x_i)$，同时要求 $A_ix_i=b_i$ 和 $x_1=\\cdots=x_n$。其中 $f_i$ 是节点 $i$ 的光滑强凸成本，$A_i,b_i$ 描述本地等式。作者把本地等式和一致性纳入对偶问题，将时变网络上的加速方法推广到这类约束模型，得到线性收敛。\n\n反复通信可降低达到同一精度所需的对偶查询次数。固定的局部约束矩阵还能单独用多项式加速。原文给出相应一阶模型中的下界，分别对照通信、对偶查询和矩阵乘法的开销。",
+      "reason": "对时变网络上的对偶方法，这组上下界能区分两个实际瓶颈。一类来自每轮变化的通信拓扑，另一类来自固定的约束算子。它们对应不同的加速手段。",
+      "order": 3,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2407.10073",
+      "version": 4,
+      "title": "Universal subgradient and proximal bundle methods for convex and strongly convex hybrid composite optimization",
+      "authors": [
+        "Vincent Guigues",
+        "Jiaming Liang",
+        "Renato D.C. Monteiro"
+      ],
+      "abstract": "This paper develops two parameter-free methods for solving convex and strongly convex hybrid composite optimization problems, namely, a composite subgradient type method and a proximal bundle type method. Functional complexity bounds for the two methods are established in terms of the unknown strong convexity parameter. The two proposed methods are universal with respect to all problem parameters, including the strong convexity one, and require no knowledge of the optimal value. Moreover, in contrast to previous works, they do not restart nor use multiple threads.",
+      "submitted": "2024-07-14",
+      "updated": "2025-11-20",
+      "arxiv_url": "https://arxiv.org/abs/2407.10073v4",
+      "directions": [
+        "optimization-frontiers",
+        "historical-information"
+      ],
+      "summary": "在复合凸优化 $\\min_x f(x)+h(x)$ 中，$f$ 由次梯度描述，$h$ 作为可直接处理的凸项。目标总和的强凸性可能超过各分量强凸性之和。作者给出次梯度法和近端束法，让复杂度界反映总目标的强凸程度，更新规则无需这一常数和最优值。\n\n近端束法用已有切平面和新切平面更新目标下界。若试探点反复达不到接受要求，算法会调整近端步长。在可行域有界、次梯度有界的强凸情形，论文给出接近最优的目标误差复杂度。如何现场确认已达到指定目标误差，仍是开放问题。",
+      "reason": "连续空步直接提供了调节下一轮近端步长的信号。研究历史切平面如何改善后续子问题时，可以对照这一机制与固定近端步长的经典分析。",
+      "order": 4,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "1803.02461",
+      "version": 1,
+      "title": "Subgradient methods for sharp weakly convex functions",
+      "authors": [
+        "Damek Davis",
+        "Dmitriy Drusvyatskiy",
+        "Kellie J. MacPhee",
+        "Courtney Paquette"
+      ],
+      "abstract": "Subgradient methods converge linearly on a convex function that grows sharply away from its solution set. In this work, we show that the same is true for sharp functions that are only weakly convex, provided that the subgradient methods are initialized within a fixed tube around the solution set. A variety of statistical and signal processing tasks come equipped with good initialization, and provably lead to formulations that are both weakly convex and sharp. Therefore, in such settings, subgradient methods can serve as inexpensive local search procedures. We illustrate the proposed techniques on phase retrieval and covariance estimation problems.",
+      "submitted": "2018-03-06",
+      "updated": "2018-03-06",
+      "arxiv_url": "https://arxiv.org/abs/1803.02461v1",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "summary": "非光滑目标即使有非凸性，从靠近解的地方出发也可能用简单的投影次梯度法快速收敛。论文研究 $\\min_{x\\in X}g(x)$，其中 $X$ 是闭凸可行集，$g$ 加上适当的二次项后成为凸函数。若目标值与最优值的差至少随到解集的距离线性增长，作者证明解集周围有一片区域，其中的驻点都是最优解。\n\n从论文给定的邻域出发，使用最优值的 Polyak 步长和合适的几何递减步长都能使距离解集的误差线性收敛。固定步长版则把迭代带到由步长控制的误差范围内。",
+      "reason": "线性增长给出能抵消弱非凸性的量化尺度，直接解释了为什么邻域内可以下降到解集。对先做初始化、再用廉价次梯度细化的算法，可用这一条件判断局部阶段何时值得采用。",
+      "order": 5,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2207.09024",
+      "version": 4,
+      "title": "A single cut proximal bundle method for stochastic convex composite optimization",
+      "authors": [
+        "Jiaming Liang",
+        "Vincent Guigues",
+        "Renato D.C. Monteiro"
+      ],
+      "abstract": "This paper considers optimization problems where the objective is the sum of a function given by an expectation and a closed convex composite function, and proposes stochastic composite proximal bundle (SCPB) methods for solving it. Complexity guarantees are established for them without requiring knowledge of parameters associated with the problem instance. Moreover, it is shown that they have optimal complexity when these problem parameters are known. To the best of our knowledge, this is the first proximal bundle method for stochastic programming able to deal with continuous distributions. Finally, we present computational results showing that SCPB substantially outperforms the robust stochastic approximation (RSA) method in all instances considered.",
+      "submitted": "2022-07-19",
+      "updated": "2023-10-20",
+      "arxiv_url": "https://arxiv.org/abs/2207.09024v4",
+      "directions": [
+        "optimization-frontiers",
+        "historical-information",
+        "stochastic"
+      ],
+      "summary": "随机复合优化常要最小化 $\\mathbb E_\\xi[F(x,\\xi)]+h(x)$。其中 $\\xi$ 是随机样本，$F$ 为样本损失，$h$ 是已知的凸项。作者在同一近端周期内，把最近取得的样本线性模型逐步并入一条聚合切平面。子问题保持单切平面的规模，随机切平面只需在期望意义下给出下界。\n\n文章给出两种决定何时更新近端中心的规则，并分析随机输出的期望目标误差。已知相应问题尺度并据此调参时，两种规则的采样复杂度达到最优阶，至多相差对数因子。",
+      "reason": "单条聚合切平面保留历史样本的一阶信息，同时固定了子问题的规模。这个做法可以作为研究束信息压缩和噪声控制时的基线。",
+      "order": 6,
+      "historical_reading": true
+    },
+    {
+      "arxiv_id": "2110.03274",
+      "version": 2,
+      "title": "Three Operator Splitting with Subgradients, Stochastic Gradients, and Adaptive Learning Rates",
+      "authors": [
+        "Alp Yurtsever",
+        "Alex Gu",
+        "Suvrit Sra"
+      ],
+      "abstract": "Three Operator Splitting (TOS) (Davis & Yin, 2017) can minimize the sum of multiple convex functions effectively when an efficient gradient oracle or proximal operator is available for each term. This requirement often fails in machine learning applications: (i) instead of full gradients only stochastic gradients may be available; and (ii) instead of proximal operators, using subgradients to handle complex penalty functions may be more efficient and realistic. Motivated by these concerns, we analyze three potentially valuable extensions of TOS. The first two permit using subgradients and stochastic gradients, and are shown to ensure a $\\mathcal{O}(1/\\sqrt{t})$ convergence rate. The third extension AdapTOS endows TOS with adaptive step-sizes. For the important setting of optimizing a convex loss over the intersection of convex sets AdapTOS attains universal convergence rates, i.e., the rate adapts to the unknown smoothness degree of the objective. We compare our proposed methods with competing methods on various applications.",
+      "submitted": "2021-10-07",
+      "updated": "2022-02-18",
+      "arxiv_url": "https://arxiv.org/abs/2110.03274v2",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic",
+        "constrained-feasibility"
+      ],
+      "summary": "三算子分裂适用于 $\\min_x f(x)+g(x)+h(x)$。其中 $g,h$ 各自易做近端运算，合在一起可能难以处理。作者让算法用 $f$ 的次梯度或随机梯度继续工作，并给出由两个平均点分别代入各项构成的目标界及两点间的一致性界。若其中一项是集合的指示函数，迭代结果可用到该集合的距离衡量近似可行性。\n\n对于两个凸集交上的凸最小化，作者还用历史梯度大小自动调步长。若目标光滑且存在位于可行域内部的最优解，该版本能获得更快的目标与可行性界。",
+      "reason": "两种近端步骤分别对应不同的正则项或约束。论文同时跟踪目标与两点间距离，给出了在分裂分析中区分目标误差和可行性误差的具体做法。",
+      "order": 7,
+      "historical_reading": true
+    }
+  ]
+}
