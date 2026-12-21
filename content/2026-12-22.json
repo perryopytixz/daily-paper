@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-22",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.29890",
+      "label": "凸优化｜投影梯度走出多远就能降多少",
+      "text": "在 $\\min_{x\\in C} f(x)$ 中，$C$ 是闭凸可行集。以起点为中心，把比较范围限制在当前点走出的距离内，投影梯度法用标准固定步长可达到该范围内最优目标下降的约 84%。一个二维二次问题表明，这个常数无法提高。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2512.13547",
+      "label": "异步优化｜陈旧信息下加速不动点计算",
+      "text": "目标是找到满足 $T(x)=x$ 的点，其中 $T$ 是非扩张算子。用旧数据求 $T$ 或更新坐标时，算法把延迟误差纳入惯性迭代的分析。在论文的延迟与算子条件下，经过 $k$ 次更新，平方残差的期望降到 $O(k^{-2})$。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.30759",
+      "label": "随机优化｜让一次新梯度校正历史估计",
+      "text": "在闭凸集 $U$ 上最小化随机损失 $F(x,\\xi)$ 的期望，其中 $x$ 是决策，$\\xi$ 是随机输入。算法从历史梯度中选近邻建立代理，再用一次新梯度校正。强凸且样本梯度和分布满足文中正则条件时，末次迭代的误差率与查询下界吻合。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2609.00045",
+      "label": "有限和优化｜补齐小条件数的查询边界",
+      "text": "目标 $F(x)=\\frac1n\\sum_i f_i(x)$ 由 $n$ 个分量组成，每次只查一个分量。对满足全局梯度支配条件的目标，v4 补齐条件数接近 1 时的紧界，并指出全梯度下降何时达到最优查询量级。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.29905",
+      "label": "随机约束优化｜重尾噪声下给出残差界",
+      "text": "在 $\\min_x f(x)$ 中，目标 $f$、等式 $c(x)=0$ 和不等式 $h(x)\\le0$ 都是期望量，只能通过抽样估计。作者结合信赖域、对数障碍与历史梯度平滑，即使噪声方差可能无穷，也给出了衡量约束与驻点条件的期望残差界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2602.00791",
+      "label": "分布式优化｜区分节点计算和链路通信频率",
+      "text": "节点 $i$ 共同最小化平均损失 $\\frac1m\\sum_i F_i(x)$。作者允许各节点间歇计算、有向链路间歇传输，并分析它们对梯度跟踪的影响。数据异质时，固定的计算缺席可能留下误差平台。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.29890",
+      "version": 1,
+      "title": "A Same-Radius Guarantee for Projected Gradient Descent in Convex Optimization",
+      "authors": [
+        "Yinlu Wei",
+        "Zhihan Zhu",
+        "Yong Xia"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.29890v1",
+      "abstract": "We identify a same-radius property of projected gradient descent: for a convex $L$-smooth objective over a closed convex set, every iterate with stepsize $1/L$ achieves at least $83.9\\%$ of the best objective decrease attainable by any feasible point no farther from the starting point than the iterate itself. The sharp factor $\\rho_\\star=0.839286755214\\ldots$ is attained after one step on a two-dimensional convex quadratic. In contrast, even on a fixed disk with a fixed strongly convex quadratic, the supremum of the same-radius ratio over all nonzero steps along the first Frank-Wolfe search segment can be arbitrarily small. For an unconstrained accelerated gradient scheme, we obtain guarantees of $1/2$ at the auxiliary iterate's radius and $3/5$ at the main iterate's own radius.",
+      "summary": "对光滑凸问题 $\\min_{x\\in C} f(x)$，其中 $C$ 是闭凸可行集，作者用同等移动距离比较投影梯度法和最好的可行决策。以初始点 $x_0$ 为球心，以当前迭代点到 $x_0$ 的距离为半径，比较两者在这个球内能取得多少目标下降。步长取梯度 Lipschitz 上界的倒数时，投影梯度法每步至少实现球内最优目标下降的约 83.9%，且二维凸二次例子一步即可达到这个界。作者也给出了 Frank–Wolfe 首段的反例，以及无约束加速梯度法的同半径保证。",
+      "reason": "把移动距离单独作为比较尺度，可以检验迭代方向和步长把位移转化为目标下降的效率。紧例和 Frank–Wolfe 反例说明，标准目标误差界之外还有一个可区分算法的几何性质。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2512.13547",
+      "version": 2,
+      "title": "An Accelerated Fixed-Point-Based Framework with Stale-Memory Oracles for Asynchronous Algorithms",
+      "authors": [
+        "Nghia Nguyen-Trung",
+        "Quoc Tran-Dinh"
+      ],
+      "submitted": "2025-12-15",
+      "updated": "2026-12-17",
+      "directions": [
+        "asynchronous-distributed",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2512.13547v2",
+      "abstract": "We develop a novel accelerated fixed-point-based framework equipped with stale and asynchronous oracles to approximate a fixed point of a nonexpansive operator (or equivalently, a root of a co-coercive operator), a central problem in scientific computing. Our approach leverages both Nesterov's acceleration technique and the Krasnosel'skiǐ-Mann (KM) fixed-point iteration, while accounting for a wide class of stale and asynchronous oracles. Key to our approach is the introduction of a generic class of stale-memory oracles, which covers various asynchronous computational mechanisms. Under appropriate parameter update rules, we establish both $\\mathcal{O}(1/k^2)$ non-asymptotic and $o(1/k^2)$ asymptotic convergence rates in expectation for the squared norm of the residual. Our rate significantly improves the $\\mathcal{O}(1/k)$ rates in classical fixed-point-type methods, including their state-of-the-art asynchronous variants. We also establish $o(1/k^2)$ almost sure convergence rates and the almost sure convergence of iterates to a solution of the problem. Within our framework, we instantiate three classes of oracles: (i) delayed operator evaluations; (ii) cached block-coordinate updates with consistent or inconsistent reads; and (iii) a loopless SVRG estimator with delayed components for finite-sum settings. For each case, we instantiate our framework to obtain a concrete algorithmic variant that retains our convergence guarantees, with iteration complexity depending linearly on the maximum delay under consistent reads and polynomially under inconsistent reads. Finally, we illustrate our algorithms and theoretical results through two numerical examples: a group distributionally robust optimization problem and a well-known bilinear matrix game.",
+      "summary": "异步计算中的梯度或块信息可能在送达时已经过期。作者将目标写为 $T(x)=x$，其中 $T$ 是非扩张算子，再用统一的陈旧信息模型描述延时评估、缓存的坐标块读写与延时有限和估计。算法结合惯性外推和松弛不动点迭代，在本文的预言机与参数条件下，给出平方残差的期望 $O(k^{-2})$ 保证，并证明迭代点几乎处处收敛。其中 $k$ 为迭代次数，平方残差是 $\\|T(x_k)-x_k\\|^2$。",
+      "reason": "预言机模型把平均误差与缓存更新机制联系起来。三种具体实现提供了一个对照，可追查一致读取和不一致读取分别如何影响延迟代价。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.30759",
+      "version": 1,
+      "title": "A Stochastic Approximation Method with Gradient Reuse and Optimal Convergence Rates",
+      "authors": [
+        "Caroline Geiersbach",
+        "Lukas Pflug",
+        "Andrian Uihlein"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.30759v1",
+      "abstract": "We introduce a stochastic gradient method that attains a minimax-optimal rate in terms of stochastic gradient evaluations, using only a single new evaluation per iteration. CARGO (Corrected Aggregation of Reused Gradient Observations) exploits regularity of stochastic gradients by reusing previously computed sample information through a nearest-neighbor surrogate model with a correction at one fresh sample, yielding a conditionally unbiased estimator. For strongly convex optimization problems in Hilbert spaces with jointly Lipschitz continuous stochastic gradients and a sampling measure satisfying a lower mass condition with exponent $d$, we establish the last-iterate root mean square error rate $n^{-1/2-1/d}$ for suitable harmonic step sizes. We also prove a matching minimax lower bound that remains valid for algorithms with adaptively chosen gradient queries. Further results establish convergence rates for constant and nonharmonic step sizes and almost sure strong convergence under suitable conditions. Numerical experiments, including noninteger effective stochastic dimensions and a PDE-constrained optimal control problem under uncertainty, support the predicted rates.",
+      "summary": "在闭凸集 $U$ 上最小化期望损失 $\\mathbb E_\\xi[F(x,\\xi)]$ 时，作者把以前在决策 $x$ 和随机输入 $\\xi$ 上得到的梯度存起来，用邻近样本构造代理梯度，再用一次新的梯度求值作校正。校正后的估计在给定历史的条件下无偏。对强凸目标，在样本梯度联合 Lipschitz、采样分布满足下质量界并采用适当步长时，末次迭代到解的均方根距离达到 $O(n^{-1/2-1/d})$。这里 $n$ 计新梯度查询，$d$ 刻画随机输入分布的有效维数。论文给出了匹配的查询下界。",
+      "reason": "可以对照作者对既有样本复用方法的比较，区分以决策变量的平滑性降方差和利用随机输入空间的近邻结构降方差。查询界计入梯度求值，代理模型的积分与额外抽样另有成本。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2609.00045",
+      "version": 4,
+      "title": "Dense Weak Hiding: Closing Complexity Gaps in Nonconvex and PL Finite-Sum Optimization under Individual Smoothness",
+      "authors": [
+        "Yuxing Peng",
+        "Zhiqing Tang",
+        "Weijia Jia"
+      ],
+      "submitted": "2026-08-30",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2609.00045v4",
+      "abstract": "For nonconvex finite sums of $n$ individually smooth components, PAGE and SPIDER find an $\\varepsilon$-stationary point with $O(n + \\sqrt{n}\\Delta L_{\\max}/\\varepsilon^2)$ incremental first-order oracle (IFO) calls. The best prior lower bound under individual smoothness is $\\Omega(n + \\Delta L_{\\max}/\\varepsilon^2)$ for randomized linear-span algorithms, leaving a $\\sqrt{n}$ gap. We close this gap by proving an $\\Omega(n + \\sqrt{n}\\Delta L_{\\max}/\\varepsilon^2)$ lower bound for all randomized IFO algorithms choosing indices and queries adaptively from the full history, without linear-span restrictions. Since the PAGE/SPIDER upper bound holds under weaker mean-squared smoothness, both methods are minimax optimal under both smoothness assumptions. Using the same technique, we prove a new lower bound under the global Polyak-Lojasiewicz (PL) condition: for any condition number $\\kappa_{\\max} = L_{\\max}/\\mu \\ge 1$, any randomized IFO algorithm needs $\\Omega(n + n\\log(\\Delta/\\varepsilon)/\\log(1 + \\sqrt{n}/(\\kappa_{\\max}-1)))$ calls, which equals $\\Omega(n)$ at $\\kappa_{\\max}=1$ and $\\Omega(n + \\kappa_{\\max}\\sqrt{n}\\log(\\Delta/\\varepsilon))$ for $\\kappa_{\\max} \\ge \\sqrt{n}$. We match this with Restarted PAGE and, near $\\kappa_{\\max}=1$, full gradient descent, improving over standard PAGE's $O(n\\log(\\Delta/\\varepsilon))$ bound when $1 < \\kappa_{\\max} < \\sqrt{n}$. Both lower bounds use our dense weak hiding construction, spreading each hidden direction across all components so few queries reveal little while the average gradient preserves the full signal.",
+      "summary": "有限和优化要最小化 $F(x)=\\frac1n\\sum_{i=1}^n f_i(x)$，每次查询只访问一个分量 $f_i$ 的一阶信息。作者把决定困难实例下一步方向的信息分散到所有分量，用于限制自适应查询能获得的信息。新版将全局 Polyak–Łojasiewicz 条件下的紧界推进到条件数趋近于 1 的区域，由重启 PAGE 与全梯度下降给出匹配的上界，也扩展了期望查询预算下的结论。",
+      "reason": "当条件数接近 1 时，分量平滑度与整体增长常数之差会改变查询复杂度。新版定理给出了旧版分段结果尚未覆盖的边界，并解释全梯度下降在哪一段已是最优量级。",
+      "order": 4,
+      "update_note": "此前推荐 v1。v4 将全局 PL 有限和的紧查询界从条件数至少为 3 推进到所有条件数至少为 1，增加期望查询预算版本，并在接近 1 的范围用全梯度下降补足匹配上界。"
+    },
+    {
+      "arxiv_id": "2612.30058",
+      "version": 1,
+      "title": "Reflected Fenchel-Young Conformal Calibration for Decision-Aware Contextual Robust Optimization",
+      "authors": [
+        "Lingjie Zhao",
+        "Hansheng Jiang",
+        "Wei Qi"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.30058v1",
+      "abstract": "Conformal prediction is commonly used to construct uncertainty sets for contextual robust optimization. However, residual-based calibration can enlarge these sets in response to prediction errors that do not affect the optimal decision, inducing unnecessary conservatism. This motivates calibrating the regret of the nominal decision directly. However, we show that, under regularity conditions, minimizing worst-case regret over the resulting regret set uniquely recovers the nominal decision, so robust optimization leaves the decision unchanged. We address this limitation using reflected Fenchel-Young (FY) conformal scores for convex optimization with linear objective uncertainty. The score provides a richer characterization of decision performance, admitting an exact decomposition into nominal regret, the suboptimality of the hindsight optimizer under the prediction, and a reflected stability gap. Split conformal calibration gives finite-sample marginal guarantees. We further characterize when the calibrated set improves worst-case regret and develop a master--pricing algorithm with optimality certificates. Experiments confirm the predicted self-centering phenomenon and show that reflected FY refinement improves decision quality over residual-based robust baselines in portfolio and real-data solar-grid allocation problems.",
+      "summary": "预测后优化用预测值 $\\hat\\theta$ 决定 $x$，基础凸问题为 $\\min_x\\{\\Psi(x)-\\langle\\theta,x\\rangle\\}$，其中 $\\Psi$ 可包含约束的指示函数，$\\theta$ 是不确定的目标系数。作者证明，在论文给出的条件下，用预测决策的后悔值直接定义不确定集时，原预测决策仍是唯一使最坏后悔最小的解。为允许重新优化改变决策，论文改用包含反向目标差和反射参数下稳定性信息的评分，给出有限样本的边际后悔保证，以及在能取得定价子问题全局界时的最优性证书。",
+      "reason": "先判断校准集合是否允许调整决策，再评价鲁棒化的收益。论文用活跃的最坏情形参数刻画何时保留预测决策，并区分统计校准与鲁棒子问题的求解难点。",
+      "order": 5
+    },
+    {
+      "arxiv_id": "2612.29905",
+      "version": 1,
+      "title": "Trust-Region Interior-Point Stochastic Sequential Quadratic Programming for Expectation Constrained Optimization with Heavy-Tailed Noise",
+      "authors": [
+        "Yuchen Fang",
+        "Sen Na",
+        "James Demmel",
+        "Javad Lavaei"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.29905v1",
+      "abstract": "We propose a trust-region interior-point stochastic sequential quadratic programming (TR-IP-SSQP) method for solving stochastic nonlinear optimization problems with both equality and inequality expectation constraints, where the objective and constraint functions and their derivatives are not available exactly and can be accessed only through noisy stochastic samples. The trust-region framework enables the direct (unregularized) use of Hessian information, while inequality constraints are handled via an interior-point strategy based on a logarithmic barrier function with a prescribed decaying barrier parameter sequence. Our algorithm allows heavy-tailed noise in the stochastic estimates, requiring only bounded $p$-th moments for some $p\\in (1,2]$. To address this challenging noise regime, we combine momentum-based stochastic estimates with a normalization technique tailored to the trust-region SSQP setting. Under standard assumptions, we establish both asymptotic and non-asymptotic convergence guarantees. In particular, we prove a liminf-type almost-sure convergence result when the trust-region radius, momentum parameter, and barrier parameter follow suitable polynomial decay schedules. We further establish non-asymptotic convergence rates over a finite horizon of $T$ iterations. With a suitably chosen barrier parameter, the proposed method achieves a rate of $\\mathcal{O}(T^{-\\frac{p-1}{6p-4}})$ for the expected KKT residual when the trust-region radius and momentum parameters are constants chosen with knowledge of $p$, and a rate of $\\mathcal{O}(T^{-\\frac{p-1}{4p}})$ when they are chosen independently of $p$. Numerical experiments on a subset of CUTEst problems demonstrate the practical effectiveness of the proposed approach.",
+      "summary": "带期望约束的非线性优化要在 $c(x)=0$、$h(x)\\le0$ 下最小化 $f(x)$。目标 $f$、等式约束 $c$ 和不等式约束 $h$ 都是期望量，其函数值或导数只通过随机样本估计。作者将对数障碍放入信赖域序列二次规划，并以动量和归一化稳定随机估计。在噪声只具有限 $p$ 阶矩、$1<p\\le2$ 的条件下，论文给出期望 KKT 残差界，分别讨论调参需要与不需要已知 $p$ 的情形。",
+      "reason": "噪声同时进入目标与约束。把障碍参数、信赖域半径和梯度平滑一起分析，可以看清重尾条件下可行性与平稳性是如何共同计量的。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.30213",
+      "version": 1,
+      "title": "CREAM: A Smoothed Augmented Lagrangian Method for Stochastic Nonconvex Optimization with Robust Constraints",
+      "authors": [
+        "Yinbin Han",
+        "Meisam Razaviyayn"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.30213v1",
+      "abstract": "Constrained optimization problems are prevalent in operations research and machine learning, such as learning with fairness constraints and risk-constrained decision making. In many applications, the constraints have to be robustly satisfied over an uncertainty set. Each constraint function is then obtained by solving a maximization problem over this set. In this paper, we study stochastic nonconvex optimization with robust constraints. The main difficulty is the nonsmoothness of each constraint function, caused by the non-uniqueness of the maximizer. To address this difficulty, we replace each constraint function by its Moreau envelope. On the resulting smoothed problem, we propose a constrained robust envelope augmented Lagrangian method (CREAM) that finds an approximate KKT point of the original problem. The method is double-loop. The outer loop updates the multiplier and the penalty parameter, while the inner loop computes an approximate stationary point of the smoothed augmented Lagrangian. Specifically, the inner loop combines a proximal gradient method for the stationary point with a minimax subroutine that computes an approximate Moreau envelope and its gradient. Consequently, in the deterministic setting, a perturbation analysis of the proximal gradient method yields a total gradient complexity of $\\tilde{O}(\\epsilon^{-4})$ in the strongly concave case and $\\tilde{O}(\\epsilon^{-7})$ in the concave-only case. Furthermore, in the stochastic setting, a stability property of the approximate minimax solution enables variance reduction, and the total sample complexity becomes $\\tilde{O}(\\epsilon^{-9})$ and $\\tilde{O}(\\epsilon^{-14})$ in the two cases, respectively.",
+      "summary": "鲁棒约束要求决策 $x$ 在不确定集合 $Y_j$ 的最坏情形下满足条件。作者研究的模型为 $\\min_x\\{g(x)+h(x)\\}$，并要求 $c_j(x)=0$，其中 $c_j(x)=\\max_{y\\in Y_j}\\phi_j(x,y)$，$g$ 是平滑的期望成本，$h$ 是凸项。内层仅凹时，最大化问题可以有多个解，约束关于 $x$ 可能不可微。作者用 Moreau 包络平滑这些约束，并在增广拉格朗日法的内层用极小极大子程序估计包络与梯度。在约束正则条件下，论文给出近似可行性与基于平滑拉格朗日函数的平稳性保证，并区分内层强凹和仅凹时的求解成本。",
+      "reason": "文中把最坏情形求解误差传播到原约束的驻点与可行性指标。随机情形借助内层近似解的稳定性构造方差缩减，给出了两层求解成本的来源。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2612.30920",
+      "version": 1,
+      "title": "Positive bases of size $2n-1$ with maximal cosine measure",
+      "authors": [
+        "Gabriel Jarry-Bolduc"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.30920v1",
+      "abstract": "Direct-search methods poll the objective along a set of directions. This set is usually a positive basis. A positive basis is a set that positively spans the space and has no redundant element. The cosine measure of the set provides worst-case guarantees for these methods. It is the cosine of the largest angle between a direction of the space and its nearest element of the set. A positive basis of $\\mathbb{R}^n$ has between $n+1$ and $2n$ elements inclusively. The maximal cosine measure is known for the sizes $n+1$, $n+2$ and $2n$. In this paper, we determine the maximal cosine measure of a positive basis of size $2n-1$. It equals $1/\\sqrt{n+2}$. Up to isometry, the only optimal configuration consists of three directions at equal angles in a plane and $n-2$ pairs of opposite directions, orthogonal to the plane and to each other. The proof combines a structure theorem for these positive bases with elementary geometry. For $n=3$, the result recovers the fact that the triangular bipyramid is the best positive basis of five vectors.",
+      "summary": "无导数直接搜索用一组方向 $D$ 试探目标值。若 $D$ 是单位向量组成的正基，它的非负组合覆盖全空间。衡量最差方向覆盖的是余弦度量 $\\min_{\\|v\\|=1}\\max_{d\\in D}\\langle v,d\\rangle$，其中 $v$ 是任意单位向量。作者证明，在 $n$ 维空间放置 $2n-1$ 个方向时，最优余弦度量为 $1/\\sqrt{n+2}$。取等构型在旋转或反射意义下唯一，由一个平面内的正三角形方向及其正交补内的一组对向方向组成。",
+      "reason": "它解决了给定试探方向数时可获得多好覆盖的一个未闭合情形。对最坏方向的精确刻画可用于比较直接搜索的试探方向设计。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.31196",
+      "version": 1,
+      "title": "Oracle complexity lower bounds for approximating fixed points of weakly contractive $\\ell_p$ maps",
+      "authors": [
+        "Jelena Diakonikolas",
+        "Cristóbal Guzmán",
+        "David Martínez-Rubio"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.31196v1",
+      "abstract": "We prove oracle lower bounds for approximating fixed-point residuals of maps $\\mathbf{T}: [0,1]^d \\to [0,1]^d$ that are nonexpansive in any fixed $\\ell_p$ norm, namely, which satisfy $\\|\\mathbf{T}(\\mathbf{x})-\\mathbf{T}(\\mathbf{y})\\|_p \\leq \\|\\mathbf{x}-\\mathbf{y}\\|_p$ for some $p \\in [1,\\infty]$. Our lower bounds establish that, given $\\epsilon > 0,$ any possibly randomized algorithm that with constant probability outputs $\\widehat{\\mathbf{x}}$ such that $\\|\\mathbf{T}(\\widehat{\\mathbf{x}})-\\widehat{\\mathbf{x}}\\|_p \\leq \\epsilon$ must make $\\Omega\\big(\\frac{d\\log(1/\\epsilon)}{\\log(d)}\\big)$ queries to $\\mathbf{T}$ in the worst case, provided $d \\ll \\mathrm{poly}(1/\\epsilon)$. The bounds extend to $(1-\\gamma)$-contractions for $\\gamma<\\epsilon d^{-1/p}$ and are within a factor $O(\\log d)$ of known upper bounds for $p\\in\\{2,\\infty\\}$. This answers Chen, Li, and Yannakakis' question on improving $\\Omega(\\log(1/\\epsilon))$ lower bounds beyond $\\ell_2$.",
+      "summary": "对定义在单位立方体上的 $\\ell_p$ 非扩张映射 $T$，作者研究只查询映射值时，找到 $\\|T(x)-x\\|_p\\le\\epsilon$ 的点至少需要多少次查询。对论文规定的维数与精度范围，最坏情形下界同时随维数和精度要求提高，并适用于随机算法。论文还给出临近非扩张边界的压缩映射下界。在 $p=2$ 和 $p=\\infty$ 时，与已知上界仅差对数因子。",
+      "reason": "把不同范数放在同一预言机问题里比较，能看清近似残差的查询瓶颈，并为非扩张算子方法的上界提供参照。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.30234",
+      "version": 1,
+      "title": "High-Probability Reproducibility of the Stochastic Subgradient Method",
+      "authors": [
+        "Markus Engelund Dahl",
+        "Andrea Paudice",
+        "Clement Svendsen"
+      ],
+      "submitted": "2026-12-18",
+      "updated": "2026-12-18",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.30234v1",
+      "abstract": "In this paper, we establish high-probability reproducibility guarantees for the projected Stochastic subGradient Method for a broad class of convex optimization problems. Specifically, we bound the squared distance between the outputs of two independent runs under conditionally sub-Gaussian deviations of the subgradient estimates, with logarithmic dependence on the inverse failure probability. Our analysis unifies the smooth and Lipschitz settings, allows biased subgradient estimates, and applies to both the last iterate and arbitrary convex combinations of iterates. As applications, we derive joint optimization and reproducibility guarantees for the averaged clipped method under heavy-tailed noise and for the last iterate of the standard method with unbiased subgradient estimates under sub-Gaussian noise.",
+      "summary": "对闭凸可行集上的凸优化 $\\min_{x\\in C} f(x)$，作者比较从同一起点、按相同步长序列、使用独立样本运行两次投影随机次梯度法后，输出在参数空间里相差多远。分析用估计偏差和条件次高斯波动控制输出的平方距离，同时覆盖末次输出和迭代点的凸组合。利用裁剪控制重尾噪声后，作者也给出了同时约束求解误差和两次输出差异的高概率结果。",
+      "reason": "输出之间的距离和目标误差是两个可以分别控制的量。文章给出一套同时分析这两类指标的方法，并展示何时裁剪有助于获得可复现的输出。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2602.00791",
+      "version": 2,
+      "title": "Sporadic Gradient Tracking over Directed Graphs: A Theoretical Perspective on Decentralized Federated Learning",
+      "authors": [
+        "Shahryar Zehtabi",
+        "Dong-Jun Han",
+        "Seyyedali Hosseinalipour",
+        "Christopher Brinton"
+      ],
+      "submitted": "2026-01-31",
+      "updated": "2026-12-17",
+      "directions": [
+        "distributed",
+        "time-varying-networks"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2602.00791v2",
+      "abstract": "Decentralized Federated Learning (DFL) enables clients with local data to collaborate in a peer-to-peer manner to train a generalized model. In this paper, we propose a novel formulation that unifies two branches of work that have separately solved important challenges in DFL as special cases: (i) push-pull gradient tracking techniques for stable convergence over directed graphs and (ii) resource-aware methods for handling heterogeneous client. We propose $\\textit{Sporadic Gradient Tracking}$ ($\\texttt{Spod-GT}$), the first DFL algorithm that incorporates these factors over directed graphs by allowing flexible (i) client-specific gradient computation frequencies and (ii) heterogeneous and asymmetric inter-client communication frequencies. We conduct a rigorous convergence analysis of our methodology with a relaxed assumption on gradient diversity, providing $\\mathcal{O}(1/K)$ consensus and stationarity guarantees for GT over directed graphs under intermittent client participation. Through numerical experiments on image classification datasets, we demonstrate the efficacy of $\\texttt{Spod-GT}$ compared to well-known GT baselines.",
+      "summary": "有向网络上的节点协作最小化 $F(x)=\\frac1m\\sum_{i=1}^m F_i(x)$，其中 $F_i$ 是节点 $i$ 的本地损失。作者在推拉式梯度跟踪中允许不同节点和链路以不同频率计算或通信，并推导了非凸目标下共识与平稳性误差的界。固定的间歇计算与异质数据组合时，界可能留有稳态误差项。按总预算提高计算参与概率，可使前 $K$ 步的时间平均平方梯度降为 $O(1/K)$。",
+      "reason": "在共享轮次内分别让节点和有向链路间歇激活，能看清计算缺席与通信缺席对梯度跟踪造成的不同影响。非凸误差界对设计参与频率有直接参考价值。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2612.29675",
+      "version": 1,
+      "title": "Macroscopic Optimization of Multi-Agent Systems via Bilevel Strategies",
+      "authors": [
+        "Riccardo Brumali",
+        "Guido Carnevale",
+        "Sonia Martínez",
+        "Giuseppe Notarstefano"
+      ],
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "directions": [
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.29675v1",
+      "abstract": "This paper proposes a distributed bilevel optimization framework to control the macroscopic behavior of multi-agent systems by adjusting their microscopic states. We consider macroscopic behaviors described by probability density functions suitably parameterized by a set of basis functions. The parameters combining the basis functions are then considered as macroscopic variables and must be learned simultaneously. The interconnection between the arising learning and optimization tasks is formalized as a bilevel optimization problem. In this setting, the lower-level problem formalizes the learning task, while the upper-level problem encodes the desired target macroscopic behavior as a function of the agents' microscopic states. We propose a distributed strategy to solve the bilevel problem combining a distributed learning mechanism, with a hypergradient-based update of the microscopic states. % aimed at improving the collective macroscopic behavior. To mitigate the communication burden of distributed hypergradients, we also propose a communication-efficient variant of our method. We prove convergence to stationary points of the bilevel problem for both approaches by relying on timescale separation arguments which allow us to conveniently decompose the analysis of the two levels into the study of the convergence of the lower-level problem and the study of the upper-level problem. Finally, we validate the proposed methods through numerical simulations.",
+      "summary": "各节点选择各自的微观状态 $x_i$，共同降低宏观代价 $f(\\theta(x))$，其中 $x=(x_i)_i$，参数 $\\theta(x)$ 由本地损失的平均 $\\frac1N\\sum_{i=1}^N g_i(x_i,y)$ 对 $y$ 最小化得到。算法用邻居通信估计下层参数和上层超梯度。低通信版本通过分布式二次子问题求超梯度所需的逆 Hessian 向量乘积，减少了需要传输的信息。在下层强凸和给定的连通条件下，两个离散算法都收敛到上层平稳点集。",
+      "reason": "上层节点决策可以保持不同，下层参数仍要协调一致。双时间尺度分析展示了如何组织这两个目标，以及怎样压缩超梯度计算的通信内容。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2612.29715",
+      "version": 1,
+      "title": "Optimizers through the Lens of Fixed-Point Iterations",
+      "authors": [
+        "Tao Jiang",
+        "Tong Yang",
+        "Yuejie Chi",
+        "Ashok Cutkosky",
+        "Dominik Kallusky",
+        "Aaron Defazio",
+        "Lin Xiao"
+      ],
+      "submitted": "2026-12-17",
+      "updated": "2026-12-17",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.29715v1",
+      "abstract": "The variety of momentum used in deep learning optimizers requires a general framework to understand their effectiveness and develop more powerful schemes. We present a framework of fixed-point iterations---specifically, the inertial Krasnosel’skiĭ–Mann (iKM) iteration---and show that it subsumes many forms of momentum as special cases, including their combinations with different inner optimizers in both single- and double-loop algorithms. In addition, we derive a momentum-of-momentum (M2) optimizer based on the general iKM iteration. We conduct extensive experiments on training large language models and show that the M2 optimizer consistently outperforms specialized momentum methods. We also investigate iteration-dependent hyperparameter scheduling for the M2 optimizer by adapting a near-optimal iKM parameter schedule. The adapted schedule further improves upon the best-tuned constant parameters.",
+      "summary": "惯性不动点迭代求解 $T(x)=x$，其中 $x$ 是模型参数，$T$ 表示内层优化器执行的更新。作者把多种动量形式写进同一套外推与松弛参数，用外层动量组合具有内部状态的优化器，并给出随训练进度变化的参数安排。分析说明在期望更新算子非扩张且具有共同不动点等条件下，现有收敛结论如何适用。对语言模型训练的效果来自论文中的对比实验。",
+      "reason": "把历史参数的外推位置与内层优化器分开写，可以直接比较不同动量放在哪里，以及怎样把不动点理论中的参数安排转用到实际试验。",
+      "order": 13
+    }
+  ]
+}
