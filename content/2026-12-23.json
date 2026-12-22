@@ -1,0 +1,474 @@
+{
+  "date": "2026-12-23",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.32206",
+      "label": "非凸约束优化｜高阶导数能省目标查询，投影仍有下界",
+      "text": "考虑 $\\min_x f(x)+g(x)$，其中 $f$ 光滑但可非凸，$g$ 是凸项。若 $g$ 表示集合约束，近端运算就是投影。作者证明，即使完全知道二次目标，确定性算法要找到精度为 $\\varepsilon$ 的近似平稳点，最坏仍需 $\\Omega(\\varepsilon^{-2})$ 次投影。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.31611",
+      "label": "一阶加速｜同样的收缩率，历史梯度的组合决定抗扰性",
+      "text": "解正定二次问题时，切比雪夫多项式决定初始误差能缩小多少，却没有规定每一步的噪声会传到终点多少。作者保持无噪时的终点不变，在固定系数线性方法中分别找到了抵抗加性噪声和减小相对误差一阶影响的最优递推，两者都只需存常数个向量。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.33657",
+      "label": "半定规划｜复用牛顿步的计算，降低稠密问题的求解成本",
+      "text": "对 $n$ 阶半正定矩阵 $X$，要在线性等式约束下最大化线性目标 $\\langle C,X\\rangle$。当约束数与 $n$ 同阶且已知对偶解和严格可行裕量的界时，随机内点法跨步复用计算。略去对数因子，高概率求近似解的运算量从约 $n^{3.5}$ 降至 $n^{3.25+o(1)}$。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.33258",
+      "label": "随机优化｜重尾噪声下，Adam 的平稳性保证有明确分界",
+      "text": "设噪声的条件均值为零，条件 $p$ 阶矩有界。对一阶动量系数固定、运行 $T$ 步、二阶动量系数取 $1-1/T$ 的 Adam，作者证明，即使选用最优的常数基础步长，平均梯度范数平方的期望也只有在 $p>6/5$ 时才有一致趋零保证。一维反例就能达到这个界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2611.14811",
+      "label": "随机梯度下降｜末次迭代误差的对数因子无法再省",
+      "text": "在 $\\min_x n^{-1}\\sum_i f_i(x)$ 中，$n$ 个光滑凸损失有共同最优点。步长取光滑常数的倒数时，新版给出达到原上界的例子。无放回的一轮内，任何样本次序都会遇到这个下界。有放回时，样本数足够大，同一实例在期望下也达到下界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.32490",
+      "label": "分布式优化｜先用历史梯度降低噪声，再压缩通信",
+      "text": "节点共同最小化本地损失的平均值。各地数据不同时，即使到了总体最优点，本地梯度也可能很大。作者用历史梯度修正动量，再压缩相对上次完整传输的变化。对文中的光滑凸问题，适当安排完整传输后，压缩方差和数据异质性都不再影响误差界的主导项。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.34814",
+      "label": "随机优化｜看完整条轨迹再选平均权重，能省多少误差？",
+      "text": "对有独立同分布加性噪声的光滑凸二次问题，固定步长序列和批量后，按轨迹选择迭代点的凸组合，最坏期望误差与事先选好最优权重相同。在总样本预算和单步上限内，若批量也能调整，事先随机选好整套方案就能达到利用反馈的最优保证。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2602.20567",
+      "label": "去中心化训练｜有向图上，混合速度相同也可能稳定性不同",
+      "text": "换掉一条训练样本，影响会被节点的归一化操作放大多少？作者用三节点网络分离了混合与归一化的作用。对光滑凸损失，稳定性界中步长平方和前的系数，最坏会随最大与最小平稳权重之比线性增长。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.32206",
+      "version": 1,
+      "title": "The $Ω(\\varepsilon^{-2})$ Complexity Barrier for Nonconvex Constrained Optimization despite Higher-Order Smoothness",
+      "authors": [
+        "Hiroki Hamaguchi",
+        "Naoki Marumo",
+        "Akiko Takeda"
+      ],
+      "submitted": "2026-12-19",
+      "updated": "2026-12-19",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.32206v1",
+      "abstract": "We study the worst-case oracle complexity of deterministic algorithms for finding an $\\varepsilon$-stationary point of nonconvex composite problems with objective $f + g$, including constrained problems as a special case. Here, $g$ is convex and accessed through a proximal oracle. Proximal gradient descent requires $\\mathcal{O}(\\varepsilon^{-2})$ calls to the objective and proximal oracles under appropriate assumptions, but whether first-order acceleration or higher-order derivatives can improve these bounds as in the unconstrained case remains unclear. In this paper, we prove that both bounds are optimal for deterministic first-order algorithms. We construct two hard instance families: one for $\\Omega(\\varepsilon^{-2})$ objective oracle calls and one for $\\Omega(\\varepsilon^{-2})$ proximal oracle calls, even with unrestricted access to the other oracle, even in the constrained case. In both constructions, $f$ is quadratic, so all its derivatives of order two or higher are constant. For $q$th-order algorithms, the optimal proximal complexity remains $\\Theta(\\varepsilon^{-2})$ despite Lipschitz continuity of $\\nabla f$ and $\\nabla^q f$, while the optimal objective complexity is $\\Theta(\\varepsilon^{-(q + 1)/q})$. We also construct an algorithm attaining both bounds simultaneously.",
+      "summary": "求解 $\\min_x f(x)+g(x)$ 时，光滑项 $f$ 可以非凸，闭凸项 $g$ 通过近端运算处理。若 $g$ 是可行集的指示函数，近端运算就是投影。要找到满足 $\\operatorname{dist}(0,\\nabla f(x)+\\partial g(x))\\le\\varepsilon$ 的近似平稳点，多算几阶导数能省下多少次投影？\n\n作者把两类调用分开计数。对确定性算法，即使完全知道二次目标，最坏情况下仍要做 $\\Omega(\\varepsilon^{-2})$ 次投影。在相应光滑性假设下，使用 $q$ 阶导数可把目标查询次数降到 $\\Theta(\\varepsilon^{-(q+1)/q})$。文中的算法同时达到两类调用的最优阶。",
+      "reason": "两组困难实例分别公开目标或可行集，让读者看清究竟是哪一类信息限制了算法。评估高阶方法时，尤其要区分导数求值和投影的成本。",
+      "order": 1
+    },
+    {
+      "arxiv_id": "2612.31611",
+      "version": 1,
+      "title": "Chebyshev-Exact Acceleration under Gradient Variation",
+      "authors": [
+        "Dmitry Pasechnyuk-Vilensky",
+        "Martin Takáč"
+      ],
+      "submitted": "2026-11-01",
+      "updated": "2026-11-01",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.31611v1",
+      "abstract": "The Chebyshev polynomial optimally contracts the initial error of a quadratic problem, but does not determine how errors in successive gradient evaluations reach the final iterate. We characterize this freedom by a factorization of the polynomial's Bezoutian and construct two realizations with constant vector memory. Among fixed-coefficient scalar linear histories with the prescribed Chebyshev terminal, the first attains the exact finite-horizon optimum for additive errors with a shared energy budget and for mean-square error under additive martingale noise. The second attains the exact finite-horizon optimum for the local response to linearly relative errors and for first-order Hessian variation at every horizon, including an explicit parity correction at odd horizons. The Hessian-variation result holds for both operator and Hilbert-Schmidt energy budgets. The lower bounds allow arbitrary real coefficients and arbitrary memory. Both methods use exactly $N$ gradient evaluations and retain the exact Chebyshev terminal polynomial. Experiments on quantized distributed regression and consensus with a varying communication channel confirm the finite response predictions.",
+      "summary": "在正定二次问题中，设 $H$ 是海森矩阵，$x^\\star$ 是最优点。切比雪夫加速让第 $N$ 步的无噪误差等于 $p_N(H)(x_0-x^\\star)$，其中 $p_N$ 在给定谱区间上最小化最坏收缩率。即使这个多项式完全相同，历次梯度误差对终点的影响仍取决于中间各步怎样组合历史信息。\n\n作者在实现同一多项式的固定标量系数线性方法中，构造两种只需常数个向量的递推。一种在加性误差总能量受限或有加性鞅噪声时分别达到最优误差界，另一种把相对误差与海森矩阵变化的一阶影响降到最小。",
+      "reason": "把每一步查询和误差传播配成一组多项式，就能在保持无噪加速效果的同时比较抗扰性。下界还允许保留任意长的历史。",
+      "order": 2
+    },
+    {
+      "arxiv_id": "2612.33657",
+      "version": 1,
+      "title": "Semidefinite Programming Faster than $n^{3.5}$",
+      "authors": [
+        "Zhao Song",
+        "Ruizhe Zhang"
+      ],
+      "submitted": "2026-12-20",
+      "updated": "2026-12-20",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.33657v1",
+      "abstract": "We give faster algorithms based on interior-point methods (IPMs) for semidefinite programs (SDPs) with $m$ constraint matrices of size $n\\times n$. In the regime $m=\\Theta(n)$, standard IPMs take $\\widetilde O(\\sqrt n)$ iterations, so spending even linear time in the $\\Theta(n^3)$ input size per Newton update poses a natural $n^{3.5}$ barrier. This bound was achieved by Jiang, Kathuria, Lee, Padmanabhan, and Song (FOCS~2020) and Song and Zhang (2026). We break this long-standing barrier by designing a randomized algorithm that solves dense SDPs with $m=\\Theta(n)$ constraints to $\\epsilon$-accuracy in $n^{3.25+o(1)}$ time, up to polylogarithmic factors in $1/\\epsilon$ and the problem conditioning. We achieve this result by developing numerical data structures that reduce the amortized cost of an IPM iteration to $n^{2.75+o(1)}$, strictly below the $\\Theta(n^3)$ input size. More generally, our techniques improve the best-known running times for dense SDPs across nearly all regimes with $m>\\sqrt n$, as well as for SDPs with sparse constraint matrices.",
+      "summary": "稠密半定规划 $\\max_{X\\succeq0}\\langle C,X\\rangle$ 要求 $\\langle A_i,X\\rangle=b_i$。这里 $X$ 是 $n$ 阶半正定矩阵，$C$ 给出目标，$A_i$ 和 $b_i$ 指定线性约束。当约束数与 $n$ 同阶时，每次牛顿更新若都读一遍输入，约 $\\sqrt n$ 次迭代就要花费约 $n^{3.5}$ 的计算量。\n\n作者利用对偶松弛矩阵的谱结构，在迭代间复用计算。在已知对偶解大小和严格可行裕量等界时，随机内点法以高概率给出近似原始解和严格可行的近优对偶解。略去精度和条件参数等的对数因子，总运算量降至 $n^{3.25+o(1)}$。",
+      "reason": "改进来自降低每步的摊销代价。复杂度把初始化和恢复显式原始矩阵的开销也算在内，便于判断加速是否覆盖整个求解过程。",
+      "order": 3
+    },
+    {
+      "arxiv_id": "2612.33258",
+      "version": 1,
+      "title": "The Heavy Tail Behavior of Adam: Sharp Rates and a Phase Transition at $p=6/5$",
+      "authors": [
+        "Ruinan Jin",
+        "Hao Zhou",
+        "Xuefeng Bai",
+        "Zhiyong Wang"
+      ],
+      "submitted": "2026-12-20",
+      "updated": "2026-12-20",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.33258v1",
+      "abstract": "Gradient noise in deep learning produces more extremes than light-tailed models predict; finite $p$-moment models permit infinite variance for $1<p<2$. We characterize the expected average squared gradient norm of unmodified coordinatewise Adam under a classical finite-horizon parameter setting. For smooth objectives bounded below and adapted, conditionally centered noise with a bounded conditional full-vector $p$-moment, chord cancellation controls normalization bias through realized second-moment increments. An exact auxiliary-iterate identity and conditional control of stepsize variation handle arbitrary fixed momentum. For unit smoothness, unit initial gap, and a fixed positive noise budget, we obtain matching upper and lower bounds over all constant base stepsizes: the minimax rate is $\\Theta(1)$ for $1<p\\le 6/5$, $\\Theta(T^{3/p-5/2})$ for $6/5<p<4/3$, $\\Theta(\\sqrt{\\log(eT)}\\,T^{1/p-1})$ for $4/3\\le p<2$, and $\\Theta(T^{-1/2})$ at $p=2$. These orders hold in every fixed dimension, including one, with all model parameters fixed. Scalar hard instances combine persistent normalization memory with uphill motion; a smooth staircase proves that the square-root logarithm is necessary. Thus $p=6/5$ exactly separates uniform stationarity decay from nonvanishing minimax risk for this parameter family.",
+      "summary": "当随机梯度噪声只有有限的 $p$ 阶矩时，Adam 累积的梯度平方会把一次极端扰动的影响保留多久？作者研究光滑、有下界的目标，假设噪声条件均值为零，且整个噪声向量的条件 $p$ 阶矩一致有界。\n\n在总步数为 $T$、一阶动量系数固定、二阶系数取 $1-1/T$ 的逐坐标 Adam 中，作者对常数基础步长择优，给出平均梯度范数平方期望的匹配上下界。只有 $p>6/5$ 时，这一指标的最坏值才随步数趋零。即使只有一个变量，临界点仍然存在。",
+      "reason": "一维反例把归一化的长期记忆和沿上坡方向累积的位移联系起来。这个阈值针对指定参数族和平均平稳性指标，不能直接推到所有 Adam 调参方式。",
+      "order": 4
+    },
+    {
+      "arxiv_id": "2611.14811",
+      "version": 2,
+      "title": "Sharp last-iterate bounds for SGD with and without replacement",
+      "authors": [
+        "Yimin Zhong",
+        "Jiaxin Zhou"
+      ],
+      "submitted": "2026-11-10",
+      "updated": "2026-12-20",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2611.14811v2",
+      "abstract": "In this work, we study last-iterate convergence bounds for stochastic gradient descent (SGD) on convex and $\\beta$-smooth loss functions and improve the bound from $O((\\log T)^3/T)$ to $O((\\log T)^3/(T\\log\\log T))$ in the interpolation regime. The improvement comes from applying a horizon-dependent multiscale estimate of gradients to the comparison of trajectories. The bound applies to both sampling with replacement and sampling without replacement within one pass. At the stepsize $\\eta=\\beta^{-1}$, we prove that this rate is sharp. The same examples attain the bound of order $(\\log T)^2/T$ for the second moment of the stochastic gradient at the last iterate. Both lower bounds hold for every permutation under sampling without replacement and in expectation under sampling with replacement when $n\\ge T(T-1)$.",
+      "summary": "对有限和目标 $F(x)=n^{-1}\\sum_{i=1}^n f_i(x)$，假设各项凸、梯度的 Lipschitz 常数为 $\\beta$，并且有共同最优点。随机梯度下降用步长 $1/\\beta$ 走 $T$ 步，直接取最后一点 $x_T$，最坏期望目标误差究竟有多大？\n\n作者构造了一族损失函数，证明此前的 $O((\\log T)^3/(T\\log\\log T))$ 上界在阶上无法改进。无放回时，前 $T\\le n$ 步无论按什么次序访问不同样本，构造都给出下界。有放回时，同一构造在 $n\\ge T(T-1)$ 时给出期望下界。",
+      "reason": "同一实例还使末次随机梯度的二阶矩达到上界的量级。它能帮助判断分析中的对数因子有多少是算法本身的代价。",
+      "order": 5,
+      "update_note": "v1 给出了末次误差上界。v2 新增定理 2.3 和推论 2.4，证明在插值情形和指定步长下，目标误差及随机梯度二阶矩的最坏阶都能达到。"
+    },
+    {
+      "arxiv_id": "2612.32490",
+      "version": 1,
+      "title": "Do Compress, Feel Uncompressed: Aggressive Communication Compression via Double Momentum",
+      "authors": [
+        "Roey Iosub",
+        "Kfir Y. Levy"
+      ],
+      "submitted": "2026-12-19",
+      "updated": "2026-12-19",
+      "directions": [
+        "distributed",
+        "optimization-frontiers",
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.32490v1",
+      "abstract": "Gradient compression is the standard remedy for the communication bottleneck of distributed training, but it comes at a price that never fades. An unbiased compressor with variance parameter $\\omega$ inflates the leading term of compressed SGD by a factor of $\\sqrt{1+\\omega}$, so every bit saved per round is paid back in additional rounds. We show that this price is a consequence of what is being compressed. The noise of an unbiased compressor is proportional to the norm of its input. A stochastic gradient has a norm of order $\\sigma$ even at the optimum, whereas the estimator of $\\mu^2$-SGD, a double-momentum method that couples Anytime averaging with STORM, has an error that decays as $1/t$ and a norm that vanishes at the optimum. We propose Compressed $\\mu^2$-SGD, in which every worker compresses its own $\\mu^2$-SGD estimator and sends a single compressed vector per round, without error feedback or control variates. For smooth convex problems with $M$ workers and $N=MT$ samples, we prove that $\\omega$ enters only lower-order terms. The method keeps the optimal $O(1/\\sqrt{N})$ rate with compression as aggressive as $\\omega=\\Theta(\\sqrt{N})$ and as many as $M=\\Theta(\\sqrt{N})$ workers. For heterogeneous data, where the local estimators no longer vanish at the optimum, we introduce anchored compression. Workers compress only the change of their estimator since a periodic full-precision anchor, and the leading term becomes free of both $\\omega$ and the heterogeneity. Experiments on MNIST, CIFAR-10 and Tiny ImageNet demonstrate the benefit of our approach.",
+      "summary": "在 $\\min_{x\\in K} M^{-1}\\sum_{i=1}^M f_i(x)$ 中，$M$ 个节点各自掌握一项期望损失，$K$ 是有界凸集。直接压缩随机梯度时，即使已经接近最优点，采样噪声也会使待传向量保持较大，压缩误差随之累积。\n\n作者让节点先用历史梯度修正动量，再压缩估计量。各节点数据分布不同时，节点定期发送完整估计，其余轮次只压缩相对上次完整估计的变化。在光滑凸、总体无约束最优点落在集合内等条件下，适当选择刷新间隔，压缩方差和数据异质性都不进入期望目标误差的主导项。",
+      "reason": "两种协议的差别解释了为什么总体梯度变小还不够。各节点在同一点的梯度可能相互抵消，压缩前减去本地参考值正是为了解决这个问题。",
+      "order": 6
+    },
+    {
+      "arxiv_id": "2612.34814",
+      "version": 1,
+      "title": "Minimax Limits of Adaptive Averaging and Batching in SGD",
+      "authors": [
+        "Jiarun Shen",
+        "Xiao Li"
+      ],
+      "submitted": "2026-12-21",
+      "updated": "2026-12-21",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.34814v1",
+      "abstract": "Averaging SGD checkpoints can improve on the last iterate, while larger batches reduce gradient noise but consume more samples. We ask how much these choices can improve the worst-case guarantee under prescribed learning rates and the fixed SGD update rule. To characterize these limits, we study convex quadratics with curvature at most $L$ and additive IID noise, using convex averages with the same averaging weights in every coordinate. We prove that, for fixed batch sizes, choosing averaging weights from the observed trajectory has the same minimax value as fixing them optimally before training. For joint averaging and batching, integer batch sizes may also adapt to training feedback, with a total sample budget and a maximum batch size per update enforced on every run. The minimax value then equals that of the best randomized plan specifying all batch sizes and averaging weights before training, independently of the instance and samples. These randomized plans can strictly improve on deterministic plans. Both equalities hold for any positive learning-rate sequence, with the worst case taken over all finite dimensions. For inverse-root rates $\\gamma_t=c/\\sqrt{t+1}$, $0<c\\leq1/(2L)$, we further prove that the optimal additional risk above the exact noiseless minimax value for the same rates is $\\Theta(C^{-1/2}T^{-3/4}+\\log(T)/T)$, with $T$ updates, $qT$ samples, and maximum batch size $C\\geq q$. Here $q>1$ is a fixed integer, and initialization and noise budgets are fixed, positive, and finite. We conclude that these exact values provide benchmarks for comparing learning-rate sequences and bounding the improvement available beyond feasible averaging and batching plans.",
+      "summary": "随机梯度下降运行 $T$ 步后，可以根据整条轨迹选择输出 $\\sum_{t=0}^T w_t x_t$，其中 $x_t$ 是迭代点，各坐标共用一组非负、和为一的权重。对于带独立同分布加性噪声的光滑凸二次问题，作者固定正步长序列，在任意有限维上比较最坏期望目标误差。\n\n批量固定时，看完轨迹再选权重与事先选好最优权重具有相同的极小极大值。若批量也能随反馈调整，在文中的总样本预算和单步上限下，最优的事先随机方案同样能达到反馈策略的保证，且有时严格优于确定方案。",
+      "reason": "分开比较固定权重、事先随机化和利用反馈，才能辨清收益来自哪里。结论限定了更新规则，给出了评价历史迭代点平均策略的基准。",
+      "order": 7
+    },
+    {
+      "arxiv_id": "2602.20567",
+      "version": 2,
+      "title": "Stability and Generalization of Push-Sum Based Decentralized Optimization over Directed Graphs",
+      "authors": [
+        "Yifei Liang",
+        "Yan Sun",
+        "Xiaochun Cao",
+        "Li Shen"
+      ],
+      "submitted": "2026-02-24",
+      "updated": "2026-12-19",
+      "directions": [
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2602.20567v2",
+      "abstract": "We analyze the uniform stability of Stochastic Gradient Push on directed networks. For smooth convex losses, comparing local updates before mixing removes the spectral mixing factor from our bound. Normalization can still amplify the effect of a sample replacement. The worst-case coefficient of the sum of squared step sizes grows linearly with the ratio of the largest to the smallest stationary mass. We prove a matching lower bound even for networks that mix zero-sum deviations identically. Conversely, networks with identical spectra and stationary masses can differ in stability if one cancels a deviation that the other retains. When local steps on shared samples are non-expansive, the bound is independent of the network. With suitable small steps, common initialization and uniformly bounded network and regularity constants, the weighted average attains an inverse square root rate for excess risk in rounds proportional to sample size. For smooth non-convex losses, we bound stability and, under a common empirical Polyak--Łojasiewicz condition, the excess risk of a randomized output. In logistic regression with small steps, greater imbalance increases node disagreement with little change in loss sensitivity. On CIFAR-100, normalization amplifies deviations that survive mixing at a low-mass node.",
+      "summary": "有向网络上的随机梯度推送算法用节点收到的权重归一化本地模型。更换一条训练样本时，这个除法可能放大扰动。设 $\\pi_i$ 是节点 $i$ 的平稳权重，作者把本地更新放在网络混合之前比较，从光滑凸损失的一致稳定性上界中消去了谱混合因子。\n\n归一化的影响却仍然存在。步长平方和前的系数在最坏情况下随 $\\max_i\\pi_i/\\min_i\\pi_i$ 线性增长。若步长小到使共享样本上的本地更新不扩张，稳定性界还可与网络无关。",
+      "reason": "三节点构造让两张网络以相同方式混合零和扰动，却表现出不同的样本敏感度。分析有向图训练时，可以据此区分一致性误差和泛化稳定性。",
+      "order": 8
+    },
+    {
+      "arxiv_id": "2612.34960",
+      "version": 1,
+      "title": "Single-loop Adaptive Algorithm for Convex and Strongly Convex Optimization with Anytime Guarantees",
+      "authors": [
+        "Elisabetta Benedetti",
+        "Camille Castera",
+        "Jean-François Aujol",
+        "Simone Rebegoldi",
+        "Luca Zanni"
+      ],
+      "submitted": "2026-12-21",
+      "updated": "2026-12-21",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.34960v1",
+      "abstract": "We propose an optimization algorithm for minimizing convex $L$-smooth functions, called SCAA. It is an adaptive version of Nesterov's method with close-to-optimal rates of convergence: sub-linear $\\log(k)^2/k^2$ for convex functions and linear with exponent proportional to $\\sqrt{\\mu/L}$ for $\\mu$-strongly convex ones. SCAA works without a priori knowledge of whether the function is strongly convex, nor of its strong convexity parameter, which it estimates adaptively. It uses function values and the optimal value, but requires a single gradient evaluation per iteration. The rates hold at every iteration for the last iterate (anytime), with constants uniform over the class of functions. To the best of our knowledge, this is the first method with such guarantees that relies on straightforward updates: it adapts Nesterov's algorithm without backtracking, inner loops or restarts. We present numerical experiments showing that the method is competitive in both the convex and strongly convex settings, without knowing a priori which case it falls into.",
+      "summary": "最小化光滑凸函数 $f$ 时，若知道最优值 $f^\\star$，却不知道函数是否强凸，怎样自动调整 Nesterov 加速？作者同时检查局部曲率和一段时间内的下降速度。后者用目标差 $f(x_k)-f^\\star$ 和相邻迭代点的距离构造可计算的量，若下降太慢，就调低对强凸常数的估计。\n\n算法每步只求一次梯度，无需重启或内循环。一般凸情形下，第 $k$ 步目标误差为 $O(\\log^2(k)/k^2)$。若目标强凸，则得到加速的线性收敛保证。两种界都直接适用于当前迭代点。",
+      "reason": "单步进展不足以判断强凸性估计是否过高。文中解释了观察多久才足以作出调整，也说明了为什么这套检验需要知道最优值。",
+      "order": 9
+    },
+    {
+      "arxiv_id": "2612.33702",
+      "version": 1,
+      "title": "Scalable Quasi-Newton Hypodifferential Descent for High-Dimensional Strongly Convex Minimax Optimization",
+      "authors": [
+        "Majid E. Abbasov"
+      ],
+      "submitted": "2026-12-20",
+      "updated": "2026-12-20",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.33702v1",
+      "abstract": "High-dimensional finite minimax optimization of $s$ strongly convex smooth functions in $\\mathbb{R}^n$ poses a trade-off when $n \\gg s$. First-order and prox-linear schemes use only gradients and $s$-dimensional simplex subproblems, converging linearly at a rate governed by $L/m$. Epigraphic sequential quadratic programming (SQP) is superlinear but solves $(n{+}1)$-dimensional subproblems per step, while black-box nonsmooth quasi-Newton methods risk curvature breakdown across kinks. We propose Quasi-Newton Hypodifferential Descent (QN-HDD), a variable-metric method in the lifted hypodifferential space, matrix-free in its limited-memory form, combining the low subproblem cost of first-order schemes with quasi-Newton acceleration (superlinear for dense BFGS under stated conditions, rapid for limited memory). Using only component values and gradients (or lagged Hessians), each iteration solves one $s$-dimensional simplex quadratic program, performs Armijo backtracking on the nonsmooth objective, and requires no penalty parameters, subspace decomposition, or knowledge of problem constants or $f^*$. Freezing optimal simplex weights yields secant pairs along a smooth strongly convex Lagrangian surrogate, guaranteeing strict curvature positivity across kinks. Under regularity, strict complementarity, and spectral and trajectory conditions, we prove global Armijo convergence (unconditionally for L-BFGS), local superlinear convergence for dense BFGS with summable errors, and local two-step quadratic convergence for lagged Hessians. On an ill-conditioned benchmark ($n = 1000$), L-BFGS QN-HDD cuts iterations by over $14\\times$, operations by $4.4\\times$, and runtime by $10\\times$ versus prox-linear, at over $50\\times$ lower per-step runtime than SQP; it also remains effective without strong convexity ($m = 0$).",
+      "summary": "求解 $\\min_x\\max_{1\\le i\\le s} f_i(x)$ 时，即使每个分量函数 $f_i$ 都光滑且强凸，取最大值的分量也会切换。直接用前后两点的活跃梯度之差估计曲率，容易把分量切换误当成曲率变化。\n\n作者先在 $s$ 维单纯形上求分量权重，再用同一组权重计算两端的加权梯度差。即使跨过折点，割线对也保留正曲率。对完整矩阵 BFGS，局部超线性结论还要求活跃集正则、严格互补，以及关于迭代轨迹和矩阵谱的额外条件。",
+      "reason": "当变量维数远大于分量数时，可以用小规模权重问题提取曲率信息。正曲率引理也说明了保留历史梯度时，哪些权重需要一起固定。",
+      "order": 10
+    },
+    {
+      "arxiv_id": "2612.33496",
+      "version": 1,
+      "title": "Root-Superlinear Convergence of the Three-Dimensional Barzilai--Borwein Method and the Choice of Initial Points",
+      "authors": [
+        "Ran Gu"
+      ],
+      "submitted": "2026-12-20",
+      "updated": "2026-12-20",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.33496v1",
+      "abstract": "We consider three-dimensional strictly convex quadratic functions whose Hessian has three distinct eigenvalues that are not equally spaced. Assume that the initial gradient has nonzero components in all three eigendirections and that BB1 uses an exact line search at its first step. We prove that the iteration converges root-superlinearly if and only if, at some step, the Rayleigh quotient of the gradient comes within a positive threshold of an eigenvalue, where the threshold depends only on the spectrum. This gives a nonempty open set of initial points leading to root-superlinear convergence. In this open set, almost every initial point produces gradients that retain all three nonzero components at every finite step. Furthermore, if the relative position of the middle eigenvalue in the spectral interval is fixed and the initial error direction is uniformly distributed on the unit sphere, the probability of root-superlinear convergence tends to \\(1\\) as the condition number increases. We give a lower bound on this probability and show how the exponent in the bound depends on the relative spectral gaps.",
+      "summary": "Barzilai–Borwein 方法用前一步的信息选取当前步长。作者考察三维严格凸二次函数 $\\tfrac12x^\\top Ax-b^\\top x$，其中正定矩阵 $A$ 有三个互异且不等距的特征值，首步做精确线搜索，初始梯度在三个特征方向上都有非零分量。\n\n对长步长版本 BB1，只要某一步梯度 $g$ 的瑞利商 $g^\\top Ag/\\|g\\|^2$ 足够接近任一特征值，梯度范数就会比任何固定几何速度下降得更快。这个条件也是必要的，若始终没有进入由谱决定的邻域，收敛就只有线性速度。",
+      "reason": "一次靠近特征值为何能决定此后整条轨迹的速度，是这篇分析的关键。三维模型让步长滞后一轮对各个谱分量的作用可以逐项追踪。",
+      "order": 11
+    },
+    {
+      "arxiv_id": "2504.12601",
+      "version": 2,
+      "title": "Stability and last-iterate stationarity of stochastic momentum methods under local moment bounds",
+      "authors": [
+        "Ruinan Jin",
+        "Difei Cheng",
+        "Xin Shi",
+        "Shaodong Liu",
+        "Bo Zhang"
+      ],
+      "submitted": "2025-04-17",
+      "updated": "2026-12-20",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2504.12601v2",
+      "abstract": "Many convergence analyses of stochastic momentum methods require square-summable step sizes, which exclude widely used schedules such as \\(t^{-1/2}\\). Some existing analyses of nonconvex stochastic gradient descent allow slower step-size decay by imposing higher-order moment bounds on the gradient noise throughout the parameter space. In this paper, we show that both restrictions can be relaxed simultaneously for stochastic heavy-ball and lookahead Nesterov methods with fixed momentum. We consider lower-bounded \\(C^d\\) objectives on \\(\\mathbb{R}^d\\) with globally Lipschitz gradients bounded away from zero outside a bounded set. Stochastic gradients are conditionally unbiased and satisfy a global second-moment growth bound. For any \\(p\\geq2\\), we require a uniform conditional \\(p\\)-th moment bound only in an arbitrarily small fixed neighborhood of the critical set. We allow any positive deterministic step sizes satisfying \\(\\sum_t\\epsilon_t=\\infty\\) and \\(\\sum_t\\epsilon_t^p<\\infty\\). Using a stopping-time argument, we show that the iterates remain bounded almost surely, thereby establishing global stability. The objective values converge almost surely to a critical value, while the gradients and velocities converge to zero both almost surely and in mean square. Numerical experiments on a synthetic problem with heavy-tailed noise and a nonconvex classification task support our stability and convergence results.",
+      "summary": "随机重球法和带前瞻的 Nesterov 法用动量累积过去的更新。若步长按 $t^{-1/2}$ 衰减，步长平方和会发散，常见的稳定性证明不再适用。\n\n作者用停时分析区分临界点附近和远处的噪声。对文中的光滑非凸目标，要求远离有界区域时梯度范数有正下界，并保留全局二阶矩增长控制。只在临界集附近再要求适当的高阶矩界，就能覆盖上述步长，证明迭代几乎必然有界，当前点的梯度几乎必然且均方趋零。",
+      "reason": "结论跟踪每一步的平稳性。证明分开处理了动量位移和梯度，说明哪些位置确实需要更强的噪声控制。",
+      "order": 12
+    },
+    {
+      "arxiv_id": "2608.00482",
+      "version": 2,
+      "title": "On the Iterate Convergence of AdaGrad for Generalized Smooth Convex Optimization",
+      "authors": [
+        "Mathieu Besançon",
+        "Tung Quoc Le"
+      ],
+      "submitted": "2026-08-01",
+      "updated": "2026-12-20",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2608.00482v2",
+      "abstract": "We prove sequential convergence results for the AdaGrad algorithm family optimizing convex differentiable objectives. Specifically, we provide necessary and sufficient conditions for the convergence of iterates for the three main AdaGrad variants (AdaNorm, AdaDiag, AdaFull) when the objective is convex and locally $L$-smooth. We then harness this general result to study the three variants under the $(L_0,L_1)$-smoothness condition and show sequential convergence for AdaNorm with an arbitrary step size and for AdaDiag and AdaFull with a sufficiently small constant step size. Moreover, under a new assumption called $(L_0,L_1)$-polynomially modifiable smoothness, a particular case of the $(L_0,L_1)$ smoothness property, sequential convergence for these AdaGrad variants is proved for arbitrary step sizes. This result provides conditions under which AdaGrad retains its adaptivity, i.e., does not require instance-dependent parameter tuning. Finally, we prove that smoothness alone does not guarantee sequential convergence. In particular, we construct a counterexample based on the Mexican hat function, showing that algorithms such as AdaGrad and gradient descent might fail to converge in iterates.",
+      "summary": "AdaGrad 可以用一个标量、对角矩阵或完整矩阵累积历史梯度信息。对于有最优解、梯度局部 Lipschitz 连续的可微凸函数，作者证明这三类方法的迭代序列只要有界，就一定收敛到某个最优点。\n\n当光滑程度可随梯度范数增长时，三种方法的差别出现在怎样保证有界。在文中的 $(L_0,L_1)$ 光滑模型下，标量版本允许任意正的基础步长。对角和完整矩阵版本有小步长保证，作者还构造了对角版本迭代发散的凸例子。",
+      "reason": "用同一有界性判据比较三种历史缩放方式，能看清逐坐标自适应为何未必更稳。对角版本的反例没有解决完整矩阵版本能否任取步长的问题。",
+      "order": 13
+    },
+    {
+      "arxiv_id": "2612.35021",
+      "version": 1,
+      "title": "Decentralized Free-Support Wasserstein Barycenter",
+      "authors": [
+        "Xinbao Qiao",
+        "Bokai Hou",
+        "Peihua Mai",
+        "Wenqian Li",
+        "Wenjing Yan",
+        "Ying-Jun Angela Zhang"
+      ],
+      "submitted": "2026-12-21",
+      "updated": "2026-12-21",
+      "directions": [
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.35021v1",
+      "abstract": "We study the decentralized computation of free-support Wasserstein barycenters (WBs) over arbitrary connected undirected graphs. Existing decentralized WB methods typically prescribe a shared support and optimize only its associated weights. Although this formulation leads to a tractable convex consensus problem, it prevents the WB support from adapting to the geometry of the input measures. We instead propose a decentralized free-support WB solver that learns continuously movable locations. We establish theoretical guarantees under two distinct aggregation schemes: under fully connected aggregation, we prove monotone MM descent and a best-iterate Clarke-stationarity guarantee; under gossip-based aggregation, we characterize two regimes: using a fixed gossip depth yields topology-dependent bounds on disagreement and the network-average update, whereas increasing gossip sufficiently over rounds ensures that disagreement vanishes and every accumulation point of the exact-transport iterates is Clarke stationary. To our knowledge, this is the first fully decentralized framework for $p$-WB computation for arbitrary finite $p \\geq 1$ with continuously movable support locations. Experiments on synthetic measures, image distributions, and 3D point clouds show that learning movable supports improves both barycenter quality and resource efficiency. Compared with representative fixed-support decentralized solvers, our method achieves lower WB objectives and better geometric fidelity while reducing computation and communication by up to three orders of magnitude. The resulting WBs also provide effective nominal distributions for cooperative data-driven distributionally robust optimization (DRO), achieving the lowest validation loss among the decentralized-DRO baselines.",
+      "summary": "网络中每个节点持有一个分布 $\\mu_i$，大家希望找一个分布 $\\nu$，使平均运输成本 $n^{-1}\\sum_{i=1}^n W_2^2(\\nu,\\mu_i)$ 尽量小。这里 $W_2$ 是二阶 Wasserstein 距离。在这个二次成本模型中，作者固定 $\\nu$ 的各个原子等权，让它们的位置随迭代移动，省去预设公共网格的限制。\n\n节点根据本地最优运输方案更新位置，再与邻居交换结果。每轮只做固定次数的邻居平均，保证中会留下依赖网络的误差项。若逐轮增加通信使混合误差可求和，且运输子问题精确求解，节点分歧趋零，各聚点满足 Clarke 平稳性。",
+      "reason": "同一算法下，固定通信量和逐渐增加通信量能保证什么，可以直接对照。证明还区分了网络平均量的变化和各节点之间的分歧。",
+      "order": 14
+    },
+    {
+      "arxiv_id": "2612.34823",
+      "version": 1,
+      "title": "Communication-Budgeted Semi-Decentralized Rotation Averaging on SO(3) With Certified Convergence",
+      "authors": [
+        "Cunhao Li",
+        "Jingmou Nie",
+        "Jizhou Ou",
+        "Zhengchao Zeng",
+        "Wei Xiao",
+        "Liming Deng",
+        "Zhan Li"
+      ],
+      "submitted": "2026-12-21",
+      "updated": "2026-12-21",
+      "directions": [
+        "distributed"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.34823v1",
+      "abstract": "This paper addresses the rotation averaging problem on SO(3) subject to a per-slot communication budget. We develop a communication-budgeted rotation averaging (CBRA) algorithm within a semi-decentralized projected gradient framework, where cached local update vectors are selectively refreshed through geometry-dependent communication scheduling. By exploiting the intrinsic geometry of SO(3), we derive explicit Lipschitz bounds on the local update maps in exponential coordinates. Under a verifiable average contraction condition, we establish the existence and uniqueness of the constrained minimizer and derive a computable error certificate that bounds the geodesic distance to the optimal rotation. We further establish a budget dependent R-linear convergence rate and explicit communication complexity bounds without requiring individual local update maps to be contractive. Numerical experiments illustrate the theoretical results and demonstrate the communication efficiency of CBRA in achieving certified accuracy with heterogeneous local measurement distributions.",
+      "summary": "每个传感器都有若干旋转观测，但协调节点每轮只能联系部分传感器。作者在给定参考旋转附近的球内求解 $\\min_{R\\in\\Omega_r}\\sum_i\\phi_i(R)$，其中 $\\Omega_r$ 是允许的旋转范围，$\\phi_i$ 衡量旋转 $R$ 与第 $i$ 个传感器观测之间的平均平方测地距离。\n\n协调节点缓存各方的更新向量，每轮优先刷新误差上界大的项。在测量范围受限、局部映射平均收缩时，算法给出可计算的距离误差上界，并证明它随迭代线性下降。每轮可联系的节点越多，保证的收缩因子越小。",
+      "reason": "每个节点不必都满足收缩条件。局部几何界既决定通信次序，又给出停止准则，适合研究有限通信预算下怎样复用旧更新。",
+      "order": 15
+    },
+    {
+      "arxiv_id": "2612.33048",
+      "version": 1,
+      "title": "Federated Optimization over Asymmetric Links via Bandwidth-Aware Randomized Direction Assignment",
+      "authors": [
+        "Yifan Ji",
+        "Yuxuan Zhang",
+        "Xiaolu Wang",
+        "Puyu Cai",
+        "Jun Zhang"
+      ],
+      "submitted": "2026-12-20",
+      "updated": "2026-12-20",
+      "directions": [
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.33048v1",
+      "abstract": "Synchronous federated learning (FL) over asymmetric links incurs both the cost of broadcasting high-dimensional models and the delay of collecting updates over heterogeneous uplinks. We propose Federated Learning via Randomized Direction Assignment (FedRaDA), which addresses these challenges by jointly designing local optimization and communication around one shared low-dimensional update. Specifically, each client performs multiple local steps only on its assigned block of a common $r$-dimensional random subspace. Quota-controlled randomized assignment matches upload loads to bandwidth-based targets, while importance weighting corrects unequal assignment probabilities at the common round-start point. The server assembles the complementary blocks, and seeded reconstruction limits the shared broadcast and aggregation upload to $r$ scalars, apart from initialization and seed overhead. We derive a lower bound on the combined downlink--uplink transmission-time speedup over full-update synchronous FL that holds for every assignment realization. It shows that reusing the assignment across local steps couples the importance weights with the gradient-evaluation points. We address this coupling using a frozen common-point estimator and bounds on trajectory drift and martingale noise. Without assuming independent direction assignments, we establish an $\\mathcal{O}(\\sqrt{d/(rT)})$ stationarity rate for smooth nonconvex objectives under non-IID data, where $d$ is the model dimension and $T$ is the number of rounds. Experiments on OPT-1.3B fine-tuning show that FedRaDA reaches target accuracy on SST-2 and BoolQ with substantially less simulated transmission time than the evaluated baselines.",
+      "summary": "同步联邦优化要最小化各客户端损失 $f_i$ 的平均值 $\\frac1n\\sum_{i=1}^n f_i(x)$。当上下行带宽不对称时，每个客户端都传完整模型，最慢的链路就会拖长整轮通信。\n\n作者把共享随机子空间中的不同方向按带宽分给客户端，服务器拼合各自的低维更新。论文给出了每轮传输时间加速比的下界，并分析了多次本地更新造成的偏移。对光滑非凸目标，平稳性界显式依赖模型维数与子空间维数之比，实际训练中的传输时间收益由模拟评估。",
+      "reason": "通信界对每次随机分配都成立。将它和梯度范数界一起读，可以衡量少传几个方向带来的节省，以及可能多付出的优化轮数。",
+      "order": 16
+    },
+    {
+      "arxiv_id": "2612.32369",
+      "version": 1,
+      "title": "On local minimizers of the gap penalty for generalized bilevel programs",
+      "authors": [
+        "El Mostafa Kalmoun"
+      ],
+      "submitted": "2026-12-19",
+      "updated": "2026-12-19",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.32369v1",
+      "abstract": "The argument of Marcotte and Zhu (Mathematical Programming 74, 141-157, 1996) gives exactness of the gap penalty for global solutions of a generalized bilevel program when the strongly monotone lower-level variational inequality is geometrically stable near the upper-level component of a limit of global penalized solutions. They also stated that, above the same penalty parameter, the penalized and the original problems have the same local minimizers. We show by a simple example that this second statement fails in both directions for every sufficiently large parameter. The penalized problem can have infeasible strict local minimizers that tend to a strict local maximizer of the bilevel program as the parameter increases. Under a global error bound for the gap function, we then prove that the local minimizers coincide for all parameters above an explicit threshold. The natural threshold is the ratio of a bound on the gradient of the objective in the lower-level variable to the error-bound constant. Every parameter above this ratio is sufficient for global solutions. If the lower-level operator is affine in the lower-level variable, every positive parameter that is at least this ratio is sufficient for local minimizers, and this bound is sharp. For nonlinear operators, no fixed multiple of this ratio is sufficient for local minimizers",
+      "summary": "广义双层规划常把下层变分不等式换成间隙罚项。即使罚问题与原问题有相同的全局解，两者的局部极小点也可能同时出现遗漏和新增。\n\n在文中的反例中，$x\\in[0,3]$ 是上层变量，$y\\in[0,1]$ 是下层变量，下层解恒为 $y=0$。在上层目标 $(x-1)^2(2-x)-y$ 上加罚项 $\\mu[y^2+(x-1)^2y]$ 后，只要 $\\mu>1/2$，原局部极小点 $(1,0)$ 就消失，另一个不可行的局部极小点 $(1,1/(2\\mu))$ 则随之出现。作者还给出了恢复局部等价的充分条件。",
+      "reason": "原论证只控制全局解附近的罚项下降，无法排除远处的伪解。反例把这一缺口定位到具体位置，还能直接算出增大罚参数时伪解如何移动。",
+      "order": 17
+    },
+    {
+      "arxiv_id": "2612.33172",
+      "version": 1,
+      "title": "Fixed-Parameter ADMM for Nonconvex Nonsmooth Optimization",
+      "authors": [
+        "Han Lin",
+        "Jiale Yang",
+        "Shixiang Chen",
+        "Shiqian Ma"
+      ],
+      "submitted": "2026-12-20",
+      "updated": "2026-12-20",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.33172v1",
+      "abstract": "We establish convergence guarantees for fixed-penalty alternating direction methods of multipliers (ADMM) in nonconvex nonsmooth composite optimization. Our main sufficient condition is graph subtransversality (ST) at Karush-Kuhn-Tucker (KKT) graph points, a local error bound that allows nonunique multipliers. Combining ST with a residual-augmented Lyapunov function and weighted summation by parts, we control cumulative dual ascent despite the nonsmoothness of both blocks. For two ADMM splittings, covering exact and single-step gradient updates, we establish KKT stationarity of every cluster point and an ${O}(\\epsilon^{-2})$ iteration complexity for sufficiently large fixed penalties. The Kurdyka-Łojasiewicz property of the original objective at a single primal cluster point further yields whole-sequence convergence and explicit rates. Finally, we show that relaxing (ST) to Hölder subtransversality of any order $\\alpha\\in(0,1)$ can lead to nonconvergence even for exact ADMM.",
+      "summary": "考虑 $\\min_{x\\in C} f(x)+h(Ax)$，其中 $f$ 光滑，$A$ 是线性映射，$h$ 可以非光滑，$C$ 也可以非凸。令 $z=Ax$ 后，交替方向乘子法的两个分块都可能不光滑，单步的乘子变化因而很难控制。\n\n作者把残差加入能量函数，转而估计多步累计的对偶上升量。在文中的近端正则性、局部线性误差界及相应初始化要求下，选定足够大的固定罚参数就能保证每个聚点满足一阶最优性条件。将线性误差界弱化成低于一次的幂次界，即使精确求解子问题也可能不收敛。",
+      "reason": "分析允许乘子不唯一。文末还分别构造了误差界过弱和初值不合要求的例子，便于判断两种分裂方案各自的适用范围。",
+      "order": 18
+    },
+    {
+      "arxiv_id": "2612.23967",
+      "version": 2,
+      "title": "Online Inverse Linear Optimization with Optimal Regret Rates and Quadratic Overhead per Round",
+      "authors": [
+        "Zheyu Zhou"
+      ],
+      "submitted": "2026-12-15",
+      "updated": "2026-12-21",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.23967v2",
+      "abstract": "In online inverse linear optimization, a learner commits to an estimate of an expert's fixed, unknown linear utility before seeing each menu. It recommends a maximizer under this estimate and sees only the expert's choice. On the $d$-dimensional Euclidean unit ball, Cai et al. obtained $O(d)$ regret with quadratic work per round beyond menu optimization. Gupta et al. achieved $O(\\sqrt d)$ regret deterministically, but their work bound grows with time. Our deterministic learner attains the minimax regret rate $O(\\sqrt{\\min\\{T,d\\}})$ without knowing the horizon $T$. Each round uses one linear optimization call and $O(d^2)$ additional exact real operations, with a large absolute constant. For the strong separation game with known radius $R$, we obtain $O(R\\sqrt d)$ cumulative loss with quadratic work per round, answering a question of Gupta et al. A fixed variance cutoff limits how many updates our basic rule stores individually. We spread matrix computations across rounds to keep the work quadratic. Each group of delayed feedback vectors enters the error bound through its sum, so opposite vectors cancel. Separately, we prove that deterministic minimax regret equals $2\\sqrt T$ for $1\\le T\\le 2d-1$.",
+      "summary": "在线逆线性优化中，学习者在看到候选集合前先估计专家的效用向量 $w$，据此推荐 $x_t$，之后只看到专家选择的 $x_t^\\star$。当效用向量和候选点都在 $d$ 维欧氏单位球内，目标是控制 $T$ 轮累积损失 $\\sum_t w^\\top(x_t^\\star-x_t)$。\n\n作者推迟部分矩阵更新，并控制估计变化带来的误差。无需预知轮数，每轮调用一次线性优化，再做 $O(d^2)$ 次精确实数运算与比较，就能把遗憾控制在最优的 $O(\\sqrt{\\min\\{T,d\\}})$ 量级。这个运算界的常数较大。",
+      "reason": "把逐轮最坏开销与摊销开销分开比较，可以看出如何避免偶尔一次昂贵的矩阵重建。文中还求出了短时段确定性策略的精确极小极大值。",
+      "order": 19,
+      "update_note": "v1 的逐轮额外工作量界为次立方。v2 把每轮都降到平方量级，并证明当 $1\\le T\\le 2d-1$ 时，确定性极小极大遗憾恰为 $2\\sqrt T$。"
+    }
+  ]
+}
