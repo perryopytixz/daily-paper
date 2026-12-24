@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-25",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2102.04592",
+      "label": "线性规划｜从发散的迭代中判断哪一侧不可行",
+      "text": "在线性规划 $\\min_{x\\ge0}\\{c^\\top x:Ax=b\\}$ 中，$x$ 是决策变量，$c$ 是成本向量，$Ax=b$ 是等式约束。若原问题或对偶问题不可行，原始–对偶混合梯度法的迭代会沿确定的方向发散。把第 $k$ 步的迭代点除以 $k$，就能逐步逼近这个方向，从中提取可检验的不可行性证书。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2206.07638",
+      "label": "异步优化｜用机器数代替最大延迟估计误差",
+      "text": "多台机器共同最小化平均损失 $\\mathbb E_\\xi[f(x;\\xi)]$，其中 $x$ 是共享参数，$\\xi$ 是随机样本。服务器收到梯度就更新，对迟到较久的梯度减小步长。作者只需跟踪每台机器尚未交回的那次更新，就能用机器数控制延迟带来的误差。光滑情形的这项保证要求各机独立同分布采样，且延迟与样本独立。",
+      "types": [
+        "field",
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2102.04592",
+      "version": 1,
+      "title": "Infeasibility detection with primal-dual hybrid gradient for large-scale linear programming",
+      "authors": [
+        "David Applegate",
+        "Mateo Díaz",
+        "Haihao Lu",
+        "Miles Lubin"
+      ],
+      "submitted": "2021-02-09",
+      "updated": "2021-02-09",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2102.04592v1",
+      "abstract": "We study the problem of detecting infeasibility of large-scale linear programming problems using the primal-dual hybrid gradient method (PDHG) of Chambolle and Pock (2011). The literature on PDHG has mostly focused on settings where the problem at hand is assumed to be feasible. When the problem is not feasible, the iterates of the algorithm do not converge. In this scenario, we show that the iterates diverge at a controlled rate towards a well-defined ray. The direction of this ray is known as the infimal displacement vector $v$. The first contribution of our work is to prove that this vector recovers certificates of primal and dual infeasibility whenever they exist. Based on this fact, we propose a simple way to extract approximate infeasibility certificates from the iterates of PDHG. We study three different sequences that converge to the infimal displacement vector: the difference of iterates, the normalized iterates, and the normalized average. All of them are easy to compute, and thus the approach is suitable for large-scale problems. Our second contribution is to establish tight convergence rates for these sequences. We demonstrate that the normalized iterates and the normalized average achieve a convergence rate of $O(1/k)$, improving over the known rate of $O(1/\\sqrt{k})$. This rate is general and applies to any fixed-point iteration of a nonexpansive operator. Thus, it is a result of independent interest since it covers a broad family of algorithms, including, for example, ADMM, and can be applied settings beyond linear programming, such as quadratic and semidefinite programming. Further, in the case of linear programming we show that, under nondegeneracy assumptions, the iterates of PDHG identify the active set of an auxiliary feasible problem in finite time, which ensures that the difference of iterates exhibits eventual linear convergence to the infimal displacement vector.",
+      "summary": "求解线性规划时，迭代点越走越远，怎样判断问题本身是否无解？论文研究标准形式\n$$\\min_{x\\ge 0}\\ c^\\top x\\quad\\text{s.t.}\\quad Ax=b$$\n其中 $x$ 是决策变量，$c$ 给出单位成本，$A$ 和 $b$ 描述等式约束。若能找到向量 $y$ 使 $A^\\top y\\ge 0$ 且 $b^\\top y<0$，就能证明没有非负的 $x$ 满足这些等式。\n\n作者证明，原始或对偶问题不可行时，原始–对偶混合梯度法（PDHG）的迭代会沿确定的方向发散。从这个方向的对偶分量可以读出原问题不可行的证书，原始分量则对应对偶问题的不可行性。将当前点或历次均值分别归一化后，两者都能以 $O(1/k)$ 的误差逼近该方向，其中 $k$ 为迭代次数。若极限射线非退化，相邻两步之差最终还会线性收敛到同一方向向量。",
+      "reason": "证明把两个问题分开处理。先说明如何从不收敛的序列估计位移，再用线性规划的结构判断位移能证明哪一侧不可行。读完可以看出，求解器为何要检查证书中的不等式，仅凭迭代点的范数变大还不够。",
+      "historical_reading": true,
+      "order": 1
+    },
+    {
+      "arxiv_id": "2206.07638",
+      "version": 2,
+      "title": "Asynchronous SGD Beats Minibatch SGD Under Arbitrary Delays",
+      "authors": [
+        "Konstantin Mishchenko",
+        "Francis Bach",
+        "Mathieu Even",
+        "Blake Woodworth"
+      ],
+      "submitted": "2022-06-15",
+      "updated": "2023-04-20",
+      "directions": [
+        "optimization-frontiers",
+        "asynchronous-distributed",
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2206.07638v2",
+      "abstract": "The existing analysis of asynchronous stochastic gradient descent (SGD) degrades dramatically when any delay is large, giving the impression that performance depends primarily on the delay. On the contrary, we prove much better guarantees for the same asynchronous SGD algorithm regardless of the delays in the gradients, depending instead just on the number of parallel devices used to implement the algorithm. Our guarantees are strictly better than the existing analyses, and we also argue that asynchronous SGD outperforms synchronous minibatch SGD in the settings we consider. For our analysis, we introduce a novel recursion based on \"virtual iterates\" and delay-adaptive stepsizes, which allow us to derive state-of-the-art guarantees for both convex and non-convex objectives.",
+      "summary": "如果按最慢机器的延迟统一设置步长，大量及时到达的梯度也只能让参数移动一小步。考虑 $M$ 台机器共同求解\n$$\\min_x F(x),\\qquad F(x)=\\mathbb E_\\xi[f(x;\\xi)],$$\n其中 $x$ 是共享参数，$f(x;\\xi)$ 是样本 $\\xi$ 上的损失。服务器每收到一个梯度就更新一次，发送梯度的机器随即用新参数开始下一次计算。\n\n作者按每个梯度的实际延迟调整步长。为了分析误差，他们构造了一条虚拟序列，把每次更新提前到相应的梯度刚开始计算时。真实序列与虚拟序列相差的，恰是各台机器尚未交回的更新之和。这样就能用并行机器数控制误差，收敛界中不再出现最大延迟。\n\n对各机独立同分布采样、延迟与样本独立的光滑问题，凸情形控制加权平均点的期望目标误差，非凸情形控制随机输出点的梯度范数平方的期望。与同步小批量方法的用时比较取决于论文的计算模型。",
+      "reason": "值得细读引理 1。即使某个梯度迟到了上万步，它在两条序列的差中也只出现一次。这个恒等式解释了为何可以保留迟到的梯度，同时让它对更新的影响随延迟减小。",
+      "historical_reading": true,
+      "order": 2
+    },
+    {
+      "arxiv_id": "2106.11879",
+      "version": 2,
+      "title": "Asynchronous Stochastic Optimization Robust to Arbitrary Delays",
+      "authors": [
+        "Alon Cohen",
+        "Amit Daniely",
+        "Yoel Drori",
+        "Tomer Koren",
+        "Mariano Schain"
+      ],
+      "submitted": "2021-06-22",
+      "updated": "2021-11-15",
+      "directions": [
+        "optimization-frontiers",
+        "asynchronous-distributed",
+        "distributed",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2106.11879v2",
+      "abstract": "We consider stochastic optimization with delayed gradients where, at each time step $t$, the algorithm makes an update using a stale stochastic gradient from step $t - d_t$ for some arbitrary delay $d_t$. This setting abstracts asynchronous distributed optimization where a central server receives gradient updates computed by worker machines. These machines can experience computation and communication loads that might vary significantly over time. In the general non-convex smooth optimization setting, we give a simple and efficient algorithm that requires $O( \\sigma^2/\\epsilon^4 + \\tau/\\epsilon^2 )$ steps for finding an $\\epsilon$-stationary point $x$, where $\\tau$ is the average delay $\\smash{\\frac{1}{T}\\sum_{t=1}^T d_t}$ and $\\sigma^2$ is the variance of the stochastic gradients. This improves over previous work, which showed that stochastic gradient decent achieves the same rate but with respect to the maximal delay $\\max_{t} d_t$, that can be significantly larger than the average delay especially in heterogeneous distributed systems. Our experiments demonstrate the efficacy and robustness of our algorithm in cases where the delay distribution is skewed or heavy-tailed.",
+      "summary": "异步随机梯度可能迟到很多轮，但参数在这段时间里几乎没动。针对光滑、可能非凸的目标函数 $f$，作者希望找到参数 $x$ 使 $\\|\\nabla f(x)\\|\\le\\varepsilon$，其中 $\\varepsilon$ 是梯度范数的容许上限。服务器收到在旧参数上计算的随机梯度后，先比较旧参数与当前参数的距离。两点足够近就更新，相距太远就跳过这一步。\n\n当延迟与随机梯度的噪声独立时，所需轮数取决于实际平均延迟，设置步长时无须预知这个平均值。达到论文给出的轮数后，至少有一半的概率在迭代过程中出现过满足要求的点。这个保证并不指定最后一步，也没有给出从整条轨迹中识别该点的规则。",
+      "reason": "同样是迟到十轮的梯度，在快速移动和接近停滞的阶段可能得到相反的处理。把这项距离检验与按延迟缩小步长的方法对照，可以看清两种做法各自需要服务器掌握哪些信息。",
+      "historical_reading": true,
+      "order": 3
+    }
+  ]
+}
