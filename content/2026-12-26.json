@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-26",
+  "status": "complete",
+  "frontiers_status": "recommendations",
+  "highlights": [
+    {
+      "arxiv_id": "2612.41255",
+      "label": "线性规划｜退化变量也能在有限步内归零",
+      "text": "对线性规划 $\\min\\{c^\\top x:Ax=b,\\ x\\ge0\\}$，原始变量与对偶松弛量可能同时趋零。作者证明，若原始和对偶最优解存在，原始–对偶混合梯度法采用满足收敛条件的固定步长，就能让所有趋零分量在有限步内归零并保持为零。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.41420",
+      "label": "随机优化｜随时停止的末次迭代有对数代价",
+      "text": "用投影次梯度法最小化非光滑强凸函数，步长预先给定，停止时刻未知。第 $t$ 步期望目标误差的最优维数无关界为 $O(\\log t/t)$。即使用确定性次梯度，最坏情形也会在无穷多个时刻达到同阶下界。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.41315",
+      "label": "凸优化｜复用线性子问题的解减少查询",
+      "text": "在紧凸集 $C$ 上最小化凸函数 $f$ 时，作者保留历次线性子问题的解，用它们构造可行查询并寻找分离方向。即使 $f$ 不光滑，固定维数、直径和次梯度上界后，线性优化和一阶查询的次数也只随精度倒数的对数增长。",
+      "types": [
+        "field",
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2612.32369",
+      "label": "双层规划｜对间隙开方能排除伪局部解",
+      "text": "下层变分不等式的间隙 $G$ 为零才表示可行。直接惩罚 $G$ 可能留下不可行的局部极小点。新版证明，在下层强单调、可行集为有界多面体等条件下，改用 $\\mu\\sqrt{G}$，罚系数 $\\mu$ 超过明确阈值后，罚问题与原问题的局部极小点和全局极小点分别一致。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2612.40203",
+      "label": "拟牛顿法｜等式约束下的全局超线性界",
+      "text": "对 $\\min_{Ax=b}f(x)$，作者证明从可行点出发，原空间的 BFGS 迭代和曲率更新可与约束矩阵零空间中的更新逐步对应。在目标凸且足够光滑、KKT 矩阵的逆一致有界等条件下，由此得到目标误差的显式全局超线性界。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2611.06739",
+      "label": "非光滑优化｜精度如何影响驻点查询下界",
+      "text": "在球或盒等已知集合内寻找近似 Goldstein 驻点，确定性算法仍可能要查询 $(L_f/\\epsilon)^{\\Omega(d)}$ 次局部信息。这里 $d$ 是维数，$\\epsilon$ 是驻点容差，$L_f$ 是目标的 Lipschitz 上界。新版给出这一精度依赖，要求维数至少为 10、$\\epsilon/L_f$ 足够小且采样半径相应缩小。",
+      "types": [
+        "field"
+      ]
+    },
+    {
+      "arxiv_id": "2608.29300",
+      "label": "拟牛顿法｜平滑尺度改变后重查历史曲率",
+      "text": "求解 $\\min_x\\max_i f_i(x)$ 时，平滑参数改变会影响原有曲率估计。作者用当前对角度量重新筛选保存的位移和梯度差，使线搜索步长下界不随平滑参数缩小。在分量足够光滑、相关水平集紧等条件下，逐步减小平滑参数和内层容差可保证聚点满足 Clarke 平稳性。",
+      "types": [
+        "group"
+      ]
+    },
+    {
+      "arxiv_id": "2601.06977",
+      "label": "分布式优化｜非线性资源约束下的分块求解",
+      "text": "各节点选择 $x_j$ 以最小化总成本，共享资源约束 $\\sum_j h_j(x_j)\\le0$ 汇总各节点的用量与配额之差。服务器协调局部更新，局部求解误差可以非零，但须可求和。若凸问题存在 KKT 点，经过 $k$ 轮，平均点的目标误差与约束违反量都为 $O(1/k)$。",
+      "types": [
+        "group"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2612.41255",
+      "version": 1,
+      "title": "On Finite Identification in PDHG for Linear Programming",
+      "authors": [
+        "Tianhao Liu",
+        "Haihao Lu",
+        "Dongdong Ge"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.41255v1",
+      "abstract": "We resolve an open question about finite identification in the primal-dual hybrid gradient method (PDHG) for linear programming. With fixed step sizes, every primal variable that converges to zero reaches it in finitely many iterations and stays there. The difficulty arises at degenerate indices, where the dual slack also tends to zero. Using a new proof framework based on generating functions, we show that once PDHG identifies all strictly complementary indices, both quantities remain exactly zero at every degenerate index. This gives an example of finite identification without the nondegeneracy assumption typically used in proofs based on partial smoothness. After identification, PDHG reduces to solving a fixed linear system. The resulting bound on the local linear convergence rate is independent of the global sharpness constant and helps explain the rapid convergence observed in practice. For infeasible or unbounded problems, the PDHG basis still stabilizes in finite time.",
+      "order": 1,
+      "summary": "用原始–对偶混合梯度法（PDHG）解线性规划 $\\min\\{c^\\top x:Ax=b,\\ x\\ge0\\}$ 时，某个分量趋于零，是否意味着它迟早会精确等于零并留在那里？最难判断的是退化情形，此时对应的对偶松弛量也趋于零。\n\n作者用生成函数分析投影对后续迭代的影响，证明只要原始和对偶最优解存在，采用满足收敛条件的固定步长，所有趋零分量都会在有限步内归零并保持为零。此后迭代只需求解一个固定的线性系统。",
+      "reason": "线性收敛本身解释不了何时停止切换活跃集。第 3 定理的证明处理了投影后再次离开零点的可能，也说明了为什么后期速率可以由识别出的子矩阵来估计。"
+    },
+    {
+      "arxiv_id": "2612.41420",
+      "version": 1,
+      "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+      "authors": [
+        "Filippo de Feo"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.41420v1",
+      "abstract": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimension-free anytime rate is $(\\log t)/t$ for both deterministic and stochastic subgradients.",
+      "order": 2,
+      "summary": "在闭凸集 $X$ 上最小化非光滑强凸函数 $f$，如果不知道哪一轮会停，能否事先排好一列步长，让投影随机次梯度法的末次迭代始终保持最优精度？\n\n以 $\\mathbb E[f(x_t)-f^\\star]$ 衡量第 $t$ 步的误差，其中 $f^\\star$ 为最优值。在次梯度条件二阶矩有界等假设下，最优的维数无关保证为 $O(\\log t/t)$。任意预定步长序列都在无穷多个时刻碰到同阶的最坏情形下界，即使用确定性次梯度也一样。",
+      "reason": "已知终点时可以针对最后一步设计步长。文中的下界指出，要求同一序列同时照顾所有停止时刻，才会付出这一对数代价。"
+    },
+    {
+      "arxiv_id": "2612.41315",
+      "version": 1,
+      "title": "Logarithmic Oracle Complexity for Convex Minimization with Linear Oracles",
+      "authors": [
+        "Jannis Halbey",
+        "Karl Welzel",
+        "Sebastian Pokutta"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.41315v1",
+      "abstract": "We study convex minimization over a compact convex set $C$ using an exact linear minimization oracle (LMO) and a first-order oracle. We present two approaches that certify an $\\varepsilon$-optimal feasible point with $O(\\log(1/\\varepsilon))$ calls to each oracle for fixed dimension, diameter bound and subgradient bound. Both cover nonsmooth objectives and sets with empty interior. Our joint ellipsoid approach uses subgradients of a convex Lipschitz extension of the objective on an enclosing ball. Our main result, Primal-Directional Localization, requires only objective values and bounded subgradients on $C$. It reuses past LMO answers across centers to construct feasible queries and search for separating directions.",
+      "order": 3,
+      "summary": "考虑紧凸集 $C$ 上的凸最小化 $\\min_{x\\in C} f(x)$。算法从一个可行点出发，只能在 $C$ 内查询函数值和有界次梯度，另可调用线性优化器求 $\\arg\\min_{s\\in C}\\langle p,s\\rangle$，其中 $p$ 为指定方向。\n\n作者在更换搜索中心后保留已有的线性最优解，利用这些点构造可行查询或寻找分离方向。即使目标不光滑、可行集没有内点，算法仍能返回带误差证书的可行解。固定维数、直径和次梯度上界后，两类查询次数对精度倒数都只呈对数增长。",
+      "reason": "值得看算法 1 如何利用同一批旧解缩小两个搜索区域。查询次数与计算几何中心的代价要分开看，后者会影响高维实现。"
+    },
+    {
+      "arxiv_id": "2612.32369",
+      "version": 2,
+      "title": "On local minimizers of the gap penalty for generalized bilevel programs",
+      "authors": [
+        "El Mostafa Kalmoun"
+      ],
+      "submitted": "2026-12-19",
+      "updated": "2026-12-23",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.32369v2",
+      "abstract": "Under suitable stability assumptions, the gap function of a lower-level variational inequality provides an exact penalty for global solutions of a generalized bilevel program. The penalized problem can be nonconvex, so it is important to know whether its local minimizers also solve the original problem locally. We study which gap penalties have this property, and from which penalty parameter. Simple examples with a strongly monotone lower level show that a parameter that is exact for global solutions need not be sufficient, contrary to a statement in the literature. For every sufficiently large parameter, the penalized problem can have infeasible strict local minimizers, and these can tend to a strict local maximizer of the bilevel program. We then assume a global error bound for the gap and give a penalty parameter for which the two problems have the same local minimizers. If the operator is affine in the lower-level variable, the usual error-bound estimate for global exactness suffices. For nonlinear operators, a factor that depends on the ratio of the Lipschitz and strong monotonicity constants is necessary in general, and we determine the best such factor for operators with symmetric Jacobian. Finally, we show that the square root of the gap needs no additional stability assumption. Above an explicit and sharp threshold, the corresponding penalized problem has the same local and global minimizers as the bilevel program.",
+      "order": 4,
+      "summary": "广义双层规划中，上层选择 $x$，下层变量 $y$ 要满足变分不等式。作者用间隙函数\n$$G(x,y)=\\max_{z\\in Y}\\langle F(x,y),y-z\\rangle$$\n衡量违反程度，其中 $Y$ 为下层可行集，$F$ 为下层算子。在 $y\\in Y$ 时，间隙为零恰好表示下层条件成立。\n\n直接惩罚 $G$ 可能留下不可行的局部极小点。新版证明，在下层算子强单调、$Y$ 为有界多面体等条件下，改用 $\\mu\\sqrt{G}$，罚系数 $\\mu$ 超过明确阈值后，罚问题和原问题的局部极小点及全局极小点分别一致。代价是根号罚项在可行点附近可能失去 Lipschitz 连续性。",
+      "reason": "第 11 定理为每个不可行点构造下降方向。这一步解释了怎样排除伪局部解，也揭示了单靠全局误差界还缺什么。",
+      "update_note": "v1 给出直接惩罚间隙的反例和等价条件。v2 新增根号间隙罚的尖锐阈值，无须再假设原间隙具有全局线性误差界。"
+    },
+    {
+      "arxiv_id": "2612.40203",
+      "version": 1,
+      "title": "Global Complexity of Quasi-Newton Method for Linear Equality Constrained Problem",
+      "authors": [
+        "Qiujiang Jin",
+        "Hang Yu"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "historical-information",
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.40203v1",
+      "abstract": "Recent advances in quasi-Newton methods have established explicit non-asymptotic global convergence rates for unconstrained optimization, while analogous guarantees for constrained optimization remain largely unexplored. In this paper, we propose a BFGS-type quasi-Newton method with an inexact line search for linear equality-constrained optimization (BFGS LECO). The proposed method operates directly on the constrained problem, uses only first-order gradient information, and requires only matrix-vector multiplications at each iteration, avoiding explicit Hessian computations and linear system solves. We establish explicit non-asymptotic global linear and superlinear convergence rates under gradient Lipschitz continuity, strong convexity of the KKT matrix, and Hessian Lipschitz continuity. We further extend our analysis to self-concordant objective functions. To the best of our knowledge, these results provide the first explicit non-asymptotic global superlinear convergence guarantees for a quasi-Newton method in constrained convex optimization. Numerical experiments corroborate our theoretical findings.",
+      "order": 5,
+      "summary": "求解 $\\min_{Ax=b}f(x)$ 时，如何在保持可行的同时，利用相邻迭代的梯度差更新曲率？作者给出采用非精确线搜索的 BFGS 方法，直接在原变量中迭代。\n\n当 $A$ 行满秩且从可行点出发时，适当匹配初始矩阵，就能把迭代与约束矩阵零空间中的标准 BFGS 逐步对应起来。在目标凸、梯度与 Hessian 满足光滑性要求、KKT 矩阵的逆一致有界时，论文给出目标误差的显式全局线性和超线性上界。",
+      "reason": "第 3.1 定理同时对应了迭代点和曲率矩阵。要把无约束的速率分析用于带约束更新，矩阵的对应关系尤其关键。"
+    },
+    {
+      "arxiv_id": "2611.06739",
+      "version": 4,
+      "title": "Deterministic Oracle Complexity for Goldstein Stationarity in Nonsmooth Nonconvex Optimization with Constraints",
+      "authors": [
+        "Yixi Ding",
+        "Ya-xiang Yuan"
+      ],
+      "submitted": "2026-11-04",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2611.06739v4",
+      "abstract": "We study the deterministic oracle complexity of finding a $(\\delta,\\epsilon)$-Goldstein stationary point of a Lipschitz function under constraints. Our main result concerns products of convex bodies, including balls and boxes. Each block contains a ball of radius at least $r_{\\mathrm{in}}>0$ and lies in a concentric ball whose radius is at most a fixed multiple of the inner radius. Fix a Lipschitz bound $L_f$ for the objective and an upper bound on the initial objective-value gap. On each prescribed $d$-dimensional feasible set in this class, every deterministic algorithm requires $(L_f/\\epsilon)^{\\Omega(d)}$ calls to a local objective oracle in the worst case, even with full knowledge of the set. The bound holds for $d\\ge10$ when $\\epsilon/L_f$ is sufficiently small and $\\delta$ is at most a sufficiently small multiple of $\\epsilon/L_f$. Each constructed objective has a global minimizer in the interior of the feasible set. For convex objectives, we add a distance penalty to the classical construction for minimization on a ball. On any closed set star-shaped with respect to a ball, this yields a lower bound of $\\Omega(\\epsilon^{-2})$ objective-oracle calls. For fixed objective bounds and ball radius, this holds when $d\\gtrsim\\epsilon^{-2}$ and $\\delta\\lesssim\\epsilon$. The same order holds for Goldstein KKT stationarity under a convex coercive inequality with a Slater point if the complementary slackness tolerance satisfies $\\eta\\lesssim\\epsilon$.",
+      "order": 6,
+      "summary": "考虑 $\\min_{x\\in X} f(x)$，其中 $f$ 为 Lipschitz 连续函数，$X$ 是预先指定的凸体乘积，各块的内外球半径比受控。Goldstein 驻点判据汇集半径 $\\delta$ 内可行点的次梯度与法向量，取凸包后要求它到原点的距离不超过 $\\epsilon$。\n\n即使算法完全知道 $X$，在维数 $d\\ge10$、相对精度 $\\epsilon/L_f$ 足够小且邻域半径相应缩小时，确定性算法最坏情况下也至少要查询局部目标信息 $(L_f/\\epsilon)^{\\Omega(d)}$ 次。这里 $L_f$ 是目标的 Lipschitz 上界。构造的困难实例甚至有位于可行集内部的全局极小点。",
+      "reason": "推论 3.2 把精度和维数放进同一条下界。它适用于球与盒等熟悉的集合，能排除把困难单纯归因于约束集未知或最优点落在边界的解释。",
+      "update_note": "v3 给出固定精度下随维数指数增长的下界。v4 重新构造困难实例，使指数的底数显式依赖精度，并说明相应的采样半径要求。"
+    },
+    {
+      "arxiv_id": "2608.29300",
+      "version": 6,
+      "title": "A Diagonally Modified L-BFGS Method for Finite Minimax Problems",
+      "authors": [
+        "Wenzhe Zhao"
+      ],
+      "submitted": "2026-08-29",
+      "updated": "2026-12-24",
+      "directions": [
+        "historical-information"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2608.29300v6",
+      "abstract": "This paper proposes a diagonally modified L-BFGS method (DMLBFGS) based on hyperbolic smoothing for finite minimax problems. The diagonal matrix incorporates the component gradients and the residuals of the lifted problem. For any fixed nonnegative diagonal coefficient, we establish a quadratic upper bound that yields a positive lower bound on the Armijo step length independent of the smoothing parameter. We introduce two correction strategies for negative curvature. The E and H corrections project the secant vector onto a half-space in the Euclidean and $B^{-1}$ metrics, respectively, where $B$ is the current direct L-BFGS matrix. Screening the stored pairs in the current metric yields uniform relative spectral bounds for the L-BFGS matrices. Each inner loop terminates in finitely many steps for any positive tolerance. When the smoothing parameters and inner tolerances tend to zero, every accumulation point of the primal iterates is Clarke stationary. For fixed smoothing, the Polyak--Łojasiewicz inequality along the inner iterates yields Q-linear convergence of the objective gaps and R-linear convergence of the iterates and gradients. Numerical experiments compare the two corrections under structured and scalar initialization.",
+      "order": 7,
+      "summary": "有限极小极大问题 $\\min_x\\max_{1\\le i\\le m}f_i(x)$ 的各个分量可以很光滑，取最大值后却会出现折点。随着平滑参数改变，旧迭代积累的曲率信息未必适合当前子问题。\n\n作者在平滑后的增广变量中构造对角度量，修正负曲率信息，并用当前度量重新检查记忆中的位移与梯度差。在分量二阶连续可微、相关水平集紧等条件下，线搜索步长有与平滑参数无关的正下界。平滑参数和内层容差趋零时，原变量的每个聚点都满足 Clarke 平稳性。",
+      "reason": "第 7 节的收敛分析依靠两个独立环节。一个控制平滑模型的曲率，另一个保证通过筛选的旧信息不会使近似矩阵过度偏离当前度量。"
+    },
+    {
+      "arxiv_id": "2601.06977",
+      "version": 3,
+      "title": "Alternating Direction Method of Multipliers for nonlinear constrained convex problems and applications to distributed resource allocation and constrained machine learning",
+      "authors": [
+        "Zhengjie Xiong",
+        "Yangyang Xu"
+      ],
+      "submitted": "2026-01-11",
+      "updated": "2026-12-23",
+      "directions": [
+        "distributed",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2601.06977v3",
+      "abstract": "We study a class of structured convex optimization problems with two-block separable objective functions, nonlinear convex functional constraints, and affine coupling constraints. This class of problems is motivated by applications in distributed resource allocation and constrained machine learning. We propose a nonlinear alternating direction method of multipliers (NL-ADMM) that retains the classical ADMM splitting structure while accommodating general convex functional constraints. By exploiting convexity, the proposed method does not require smoothness of the objective functions or differentiability of the constraint mapping. Assuming the existence of a KKT solution, we prove convergence of the objective value and the constraint violation, and establish an ergodic $O(1/k)$ convergence rate for NL-ADMM. Numerical results on distributed resource allocation and constrained machine learning show that NL-ADMM requires fewer communication rounds than the classical augmented Lagrangian method, one instantiation of Douglas--Rachford splitting method, and two recent first-order methods.",
+      "order": 8,
+      "summary": "分布式资源分配常要求 $\\min\\sum_j f_j(x_j)$ 且 $\\sum_j h_j(x_j)\\le0$，其中 $x_j$ 是各节点的决策，$h_j$ 表示对共享资源约束的贡献。总量约束允许留有余量，又把各节点耦合在一起。\n\n作者把这类问题放进两块凸优化模型，将非线性凸不等式和仿射等式分别处理，保留交替方向乘子法的分块更新。资源分配采用服务器协调，各节点并行求解局部问题。若存在 KKT 点且第一块求解残差可求和，平均迭代点的目标误差和约束违反量都按 $O(1/k)$ 衰减，其中 $k$ 为迭代轮数。",
+      "reason": "资源分配例子展示了如何把全局不等式拆给各节点。第 3.5 定理同时控制目标误差的两侧，便于判断尚未完全可行的平均点。"
+    },
+    {
+      "arxiv_id": "2612.41356",
+      "version": 1,
+      "title": "Linear-Time Projection onto the $\\ell_{1,\\infty}$ Norm Ball",
+      "authors": [
+        "Laurent Condat"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.41356v1",
+      "abstract": "We consider the Euclidean projection of a matrix of size $n\\times m$ onto the $\\ell_{1,\\infty}$ norm ball, that is, onto the set of matrices for which the sum, over the rows, of the largest absolute value in each row is at most a prescribed radius. This operation is a basic building block for structured sparsity in machine learning and signal processing. For exact algorithms, that is, algorithms that return the projection after a finite number of steps, the best worst-case complexity bound known so far is $O(nm\\log(nm))$. We propose an exact algorithm whose worst-case complexity is $O(nm)$, which is optimal. The algorithm is a two-level breakpoint search: at every round, a weighted median of row-wise pivots is tested, which allows us to discard a constant fraction of the elements still under consideration, while the rows that are completely resolved are aggregated into a single affine function.",
+      "order": 9,
+      "summary": "矩阵 $Y$ 向混合范数球的欧氏投影可写为\n$$\\min_X \\tfrac12\\|X-Y\\|_F^2\\quad\\text{s.t.}\\quad \\sum_i\\max_j |X_{ij}|\\le s,$$\n其中 $s$ 是各行最大绝对值之和的预算。每行都有自己的截断高度，所有行又共用一个预算。\n\n算法先在各行选取候选断点，再用加权中位数决定下一步检查的位置。每轮都能排除固定比例的剩余元素，已确定的行只需保留一项仿射贡献。对 $n\\times m$ 矩阵，最坏情况下用 $O(nm)$ 次运算就能精确完成投影。",
+      "reason": "关键在于如何分配各行的权重。即使剩余元素在行间分布很不均匀，算法仍能保证总工作量与输入规模同阶。"
+    },
+    {
+      "arxiv_id": "2612.40460",
+      "version": 1,
+      "title": "Efficient Randomized Sampling for Linear Bandits with Optimal Minimax Regret",
+      "authors": [
+        "Aditya Gopalan"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.40460v1",
+      "abstract": "We give algorithms inspired by Thompson sampling that achieve $O(d\\sqrt{n})$ regret over $n$ rounds for stochastic linear bandits with arbitrary compact action sets in $\\mathbb{R}^d$. This matches the minimax lower bound and closes a longstanding gap between the best known frequentist expected regret guarantees for linear Thompson sampling with inflated perturbations, of order $\\widetilde{O}(d^{3/2}\\sqrt{n})$, and the minimax rate. Our algorithms retain the computational simplicity of Thompson sampling, requiring just one call to a linear optimization oracle per round. To our knowledge, this gives the first computationally efficient algorithmic strategy attaining the minimax regret rate for general linear bandits given access to a linear optimization oracle.",
+      "order": 10,
+      "summary": "在线性老虎机问题中，每轮从固定紧集里选一个动作 $x_t$，观察带噪声的回报 $y_t=\\langle x_t,\\theta^\\star\\rangle+\\xi_t$。未知向量 $\\theta^\\star$ 决定各动作的平均收益，$\\xi_t$ 是观测噪声。\n\n作者把高斯采样的均值更新与每轮的探索分开，分别采用分阶段刷新和随机刷新。动作与参数范数有界、噪声条件次高斯时，两种算法每轮都只需调用一次线性优化器，$n$ 轮的期望伪遗憾为 $O(d\\sqrt n)$，其中 $d$ 是动作维数。这一上界在长时段达到极小极大最优阶。",
+      "reason": "分阶段版本在每段内固定采样均值，同时继续根据新动作更新协方差。这样的安排简化了对估计误差与探索代价相互影响的分析。"
+    },
+    {
+      "arxiv_id": "2612.40367",
+      "version": 1,
+      "title": "The Grothendieck Landscape for a Class of SDPs",
+      "authors": [
+        "Zhuanghua Liu",
+        "Bohao Ma",
+        "Junyu Zhang"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.40367v1",
+      "abstract": "We study the Burer--Monteiro factorization of semidefinite programs (SDPs) with polyhedral constraints on diagonals and general-form box constraints on part of the off-diagonals, which includes the classic MaxCut SDPs, the weighted Lovász theta SDPs, the Max-$k$-Cut SDPs, and the Kim--Kojima relaxation of submodular quadratic programming. We prove a Grothendieck-type inequality showing that every second-order KKT point of a width-$r$ factorization has at most $O(d/(r-d))$ optimality gap, where $d$ is some mild structural threshold that can be predetermined by the constraint graph, and can be further sharpened under additional problem-specific structures. Finally, we show that the dependence on $r$ is sharp under a wide class of constraint structures and present numerical experiments that confirm the bounds.",
+      "order": 11,
+      "summary": "半定规划常用 $X=YY^\\top$ 降低存储开销，其中 $Y$ 只有 $r$ 列。代价是原本的凸问题变成非凸问题，二阶最优性条件能保证多好的目标值便成为关键。\n\n对对角元受多面体约束、部分非对角元受区间约束的半定规划，作者用约束图和活跃结构刻画门槛 $d$。当 $r>d$ 时，任一二阶 KKT 点的目标差都能用原问题目标值域宽度的 $O(d/(r-d))$ 倍来控制。论文还给出一类随宽度变化时达到同阶的例子。",
+      "reason": "这个界把分解宽度和约束结构联系起来。第 3 节构造随机临界方向，用二阶必要条件直接比较因子化解和原问题最优解。"
+    },
+    {
+      "arxiv_id": "2609.23519",
+      "version": 2,
+      "title": "Semidefinite Implementations of the Proximal Point Algorithm and Consequences for Progressive Decoupling in Optimization",
+      "authors": [
+        "Xudong Li",
+        "R. Tyrrell Rockafellar",
+        "Defeng Sun"
+      ],
+      "submitted": "2026-09-20",
+      "updated": "2026-12-24",
+      "directions": [
+        "optimization-frontiers"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2609.23519v2",
+      "abstract": "The proximal point algorithm for finding a zero of a maximal monotone mapping is the engine that drives augmented Lagrangian methods and various splitting schemes in convex optimization, where proximal terms that are merely positive semidefinite can be helpful in preconditioning. Here a semidefinite extension of that algorithm is developed with new features which guarantee convergence, typically even linear convergence, in broader territory than previously foreseen. Moreover, inexact minimization is allowed in the subproblems in a variable-metric implementation which might open up quasi-Newton-like approaches. The key to the extension is applying an advanced form of the positive definite proximal point algorithm to a projected monotone mapping derived from the given mapping, and combining that with a completion step. For this to work, the maximality of the projected mapping is essential, but maximality is not automatic. The circumstances that guarantee maximality are definitively analyzed and convenient criteria for maximality are thereby identified. Consequences of the extended algorithm are worked out for application to convex inf-projection, augmented Lagrangian steps, and bracketed progressive decoupling based on Spingarn's partial inverse as a scheme for problem decomposition.",
+      "order": 12,
+      "summary": "求极大单调算子的零点 $0\\in T(z)$ 时，半正定近端度量只能约束部分方向的位移。若子问题只求近似解，落在度量核空间里的残差也可能影响收敛。\n\n新版把残差分成值域和核空间两部分，允许两边都有误差。当各步度量共用值域与核空间、变化受控且近端步可实现时，加权可求和条件保证值域分量收敛。要把结论扩展到整个序列，还需控制核空间分量并保证极限处的补全唯一。",
+      "reason": "对照两条停止准则可以看出，如何用额外权重换取对核空间误差的控制。文中还区分了到解集的距离收敛与整个迭代点收敛。",
+      "update_note": "v1 的停止准则要求核空间残差为零。v2 的定理 4.3 允许该残差非零，分别给出加权与不加权的误差条件，推论 4.5 相应扩展了线性速率分析。"
+    },
+    {
+      "arxiv_id": "2612.40233",
+      "version": 1,
+      "title": "Online Distributed Optimization With Limited Communication Data Rate, Part I: Two-Parameter Asymptotic Zero-Error Encoding and Decoding",
+      "authors": [
+        "Songquan Yao",
+        "Siyu Xie",
+        "Tao Li"
+      ],
+      "submitted": "2026-12-24",
+      "updated": "2026-12-24",
+      "directions": [
+        "distributed",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.40233v1",
+      "abstract": "For distributed online optimization problems with limited communication data rates, we propose an algorithm using a two-parameter asymptotic zero-error quantization scheme. A differential encoding and decoding scheme is developed with a step size and a scaling function, which determine the update size and the reduction rate of the quantizer's dynamic range, respectively. We show that the quantizers remain unsaturated if the lower bounds of quantization levels are met. Accordingly, we show that one bit per scalar component suffices for both the decision and the auxiliary variables. By properly choosing the step sizes of the proposed algorithm, we establish an upper bound on the dynamic regret related to bits used for communication, ensuring the algorithm can track the optimal solution of dynamically changing objective functions. Finally, a numerical simulation validates the theoretical findings and the practical effectiveness of the proposed algorithm.",
+      "order": 13,
+      "summary": "节点在第 $t$ 轮共同求解 $\\min_{x\\in X}\\sum_i f_{i,t}(x)$，每个节点只掌握自己的局部损失和梯度，通信还受到位数限制。作者在强连通有向图上分别传递决策和梯度跟踪信息。发送端预测邻居已有的估计值，只量化需要修正的差额。\n\n针对光滑局部损失和强凸总损失，论文给出量化器不饱和的参数条件。即使每个标量只有三档输出，也能在合适的参数下避免饱和。最优点路径长度和梯度累积变化足够小时，动态遗憾随轮数次线性增长。",
+      "reason": "可把式（8）的三个输出符号与引理 4.1 对照来看。三档量化的保证与实际如何编码零值是两个问题，估算每轮传输量时要说明编码约定。"
+    },
+    {
+      "arxiv_id": "2509.18213",
+      "version": 3,
+      "title": "Distributed Range-Based Passive Target Localization with Sensor Position Estimation",
+      "authors": [
+        "Qiaojia Zhu",
+        "Xiaojing Shen",
+        "Haiqi Liu",
+        "Pramod K. Varshney"
+      ],
+      "submitted": "2025-09-21",
+      "updated": "2026-12-24",
+      "directions": [
+        "distributed",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2509.18213v3",
+      "abstract": "This paper addresses the distributed range-based localization of multiple passive targets in wireless sensor networks, where the position of only a subset of sensors (anchors) is known and each sensor has a limited sensing range. To mitigate the impact of sensor calibration errors on target localization, we jointly estimate target and non-anchor sensor positions using inter-sensor and sensor--target ranges in a unified nonlinear least-squares formulation. By introducing local copies of each target position and enforcing agreement across neighboring sensors, we develop a scaled proximal alternating direction method of multipliers for passive target localization (SP-ADMM-PTL), which admits closed-form updates and operates entirely over the physical sensor network. We establish the convergence of SP-ADMM-PTL to a Karush--Kuhn--Tucker point of the reformulated problem, with an O(1/T) best-iterate bound on the squared stationarity residual. Numerical experiments show that SP-ADMM-PTL generally outperforms a two-stage benchmark in target localization accuracy and achieves accuracy comparable to that of an augmented-graph benchmark without introducing virtual target nodes.",
+      "order": 14,
+      "summary": "传感器要同时估计多个目标及部分传感器自身的位置。每条测距记录都带来形如 $(\\|p_i-p_j\\|-d_{ij})^2$ 的误差项，其中 $p_i,p_j$ 为两端位置，$d_{ij}$ 为实测距离。只有相邻传感器能直接通信。\n\n作者让每个传感器保存目标位置的局部副本，在物理网络上施加邻居一致性约束。借助辅助方向变量，近端交替方向乘子法的更新都有闭式解。网络连通、罚参数足够大等条件下，迭代收敛到重构问题的 KKT 点，前 $T$ 步中最小的平稳性残差平方为 $O(1/T)$。",
+      "reason": "命题 1 说明引入副本为何保持最优值关系。定理 1 进一步把重构问题的极限点与原非光滑定位问题的 Clarke 平稳点联系起来。"
+    },
+    {
+      "arxiv_id": "2606.28879",
+      "version": 2,
+      "title": "Analysis of Adam Algorithms for Stochastic Dynamic Systems",
+      "authors": [
+        "Xin Zheng",
+        "Yifei Jin",
+        "Lei Guo"
+      ],
+      "submitted": "2026-06-27",
+      "updated": "2026-12-24",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2606.28879v2",
+      "abstract": "The adaptive moment estimation algorithm, known as Adam, is widely used in modern machine learning, owing to its low per-iteration complexity and strong empirical performance. Despite its prevalent use, the theoretical foundation of Adam remains largely unexplored for time-varying and nonstationary systems. In fact, the existing theoretical analyses of Adam-type algorithms are primarily concerned with time-invariant model parameters and explicitly or implicitly rely on independent and identically distributed (i.i.d.) data assumptions, under which the learning task can be formulated as minimizing a fixed expected objective with a static minimizer. However, such assumptions are often violated in time-varying and nonstationary systems, thereby calling for a theoretical investigation beyond the conventional yet idealized i.i.d. setting. The main objective of this paper is to solve this challenging problem by establishing a general theory of Adam for time-varying and nonstationary stochastic systems. The main difficulty lies in analyzing the products of nonstationary and dependent random matrices induced by Adam's coupled first- and second-moment recursions. We will overcome this difficulty by constructing a new stochastic Lyapunov function that blends these two moment dynamics with the parameter estimation error. Under a stochastic excitation condition that allows nonstationary and dependent data, we will derive an explicit parameter tracking error bound and, without any excitation condition, an output prediction error bound, quantifying the effects of stepsize, first- and second-momentum parameters, gradient noise and parameter drift. These bounds not only provide guarantees for Adam performance, but also provide guidelines for hyperparameter selection. Experiments on both synthetic and real-world data illustrate our theory and design guidelines.",
+      "order": 15,
+      "summary": "当真实参数随时间漂移，Adam 的两组历史矩会保留多少过时信息？作者研究随机系统 $y_{k+1}=G_k(\\phi_k,\\theta_k,\\varepsilon_{k+1})$，其中 $\\phi_k$ 是输入，$\\theta_k$ 是待跟踪参数，噪声 $\\varepsilon_{k+1}$ 影响下一次观测。\n\n论文对不作偏差修正的投影 Adam 构造联合 Lyapunov 函数，把参数估计误差与一、二阶矩放在一起分析。数据满足随机激励条件时，作者给出参数跟踪误差界，分辨噪声与漂移的贡献。若只控制平均输出预测误差，在相应损失条件下可以去掉激励要求。",
+      "reason": "定理 1 和定理 2 回答了不同问题。能预测系统输出，未必能辨认产生该输出的参数，这一区别会改变对步长和历史权重的要求。"
+    },
+    {
+      "arxiv_id": "2605.22432",
+      "version": 4,
+      "title": "AMUSE: Anytime Muon with Stable Gradient Evaluation",
+      "authors": [
+        "Jueun Kim",
+        "Baekrok Shin",
+        "Jihun Yun",
+        "Beomhan Baek",
+        "Minhak Song",
+        "Chulhee Yun"
+      ],
+      "submitted": "2026-05-21",
+      "updated": "2026-12-23",
+      "directions": [
+        "historical-information",
+        "stochastic"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2605.22432v4",
+      "abstract": "Modern deep learning commonly relies on AdamW with prescribed learning rate schedules, but recent works challenge both components: Schedule-Free optimization removes explicit schedules via iterate averaging, and Muon improves the update geometry by orthogonalizing momentum for matrix parameters. Despite Muon's strong empirical performance, its underlying mechanism remains partially understood. We study Muon through the river-valley loss landscape, where useful training progress occurs along a flat, low-curvature bulk subspace (the river), while high-curvature dominant directions form steep valley walls that induce oscillations. We empirically show that while Muon's orthogonalization accelerates river progress by increasing the bulk component, it also amplifies dominant-direction noise, causing oscillatory trajectories. Building on this, we propose Anytime MUon with Stable gradient Evaluation (AMUSE), which integrates Muon's rapid bulk progress with the stabilizing effect of Schedule-Free averaging. AMUSE uses a time-varying interpolation coefficient that initially evaluates gradients near the fast Muon sequence for rapid adaptation, then gradually shifts toward the stable averaged sequence to suppress valley-wall oscillations. As a result, AMUSE requires no learning rate schedules and supports anytime training. Across vision tasks and large language model pretraining, AMUSE consistently improves the performance-iteration Pareto frontier over (Schedule-Free) AdamW and Muon.",
+      "order": 16,
+      "summary": "矩阵参数优化器 Muon 对动量做近似正交化。作者在实验中把更新分解到不同曲率的方向，观察到平坦方向上的进展加快时，陡峭方向的噪声也可能引发振荡。\n\n新方法 AMUSE 保留一条快速迭代轨迹及其历史平均。早期在靠近快速轨迹的位置计算梯度，随后逐渐向平均轨迹靠拢。作者在视觉任务和语言模型预训练中比较了不同取梯度位置的效果，报告了更好的训练表现。这里的加速证据来自实验。",
+      "reason": "图 2 至图 4 分开测量动量、实际更新和梯度的方向分量，可以用来判断历史平均究竟在哪一步缓解了振荡。"
+    },
+    {
+      "arxiv_id": "2612.39866",
+      "version": 1,
+      "title": "Geometry Determines Local Acceleration in Griffin-Lim Phase Retrieval",
+      "authors": [
+        "Binh T. Nguyen",
+        "Khoa D. Nguyen",
+        "Thai Bao Huynh"
+      ],
+      "submitted": "2026-11-18",
+      "updated": "2026-11-18",
+      "directions": [
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2612.39866v1",
+      "abstract": "Acceleration in Griffin-Lim phase retrieval is commonly tuned heuristically, despite substantial instance-to-instance variation in local geometry. We show that this geometry determines the local acceleration problem. At a regular feasible solution, the Griffin-Lim Jacobian is self-adjoint positive semidefinite, with eigenvalues equal to the squared cosines of the principal angles between the signal-consistency subspace and the tangent space of the magnitude manifold. This correspondence turns local acceleration into an explicit spectral design problem and forces an unavoidable radial zero mode, so the realizable transverse interval is $[0, L]$. For the three-parameter AGLA family, we derive the exact modal dynamics of the linearization and solve the minimax spectral-radius problem in closed form. The solution is unique, and the geometry-optimal design achieves a strictly smaller worst-case local factor than optimally tuned FGLA, and hence GLA. When the local spectrum is unknown, acceleration becomes an information problem. We characterize exactly how inaccurate an estimated dominant edge may be while preserving this advantage, show that passive trajectory observations cannot identify spectral directions they do not excite, and give conditions under which trajectory-based Ritz estimates recover the dominant edge. A checkpoint safeguard yields local convergence of the online method without requiring a consistent estimator, in exact arithmetic. Real-audio STFT experiments confirm the geometry-spectrum identity and finite-horizon oracle acceleration on 24 geometries, and reveal a robustness-rate separation: under matched projection budgets, online adaptation improves joint convergence success over tuned NAGLA but not over adaptive restart, and trails both at equal wall-clock time; rollback improves success on difficult noisy initializations.",
+      "order": 17,
+      "summary": "相位恢复要找出满足 $c\\in U$ 且 $|c_i|=s_i$ 的系数向量，$U$ 是变换的值域，$s_i$ 是观测幅值。Griffin–Lim 法在两个集合间交替投影。作者证明，在正则解附近，值域与幅值流形切空间的夹角决定了线性化后的谱，也决定了惯性外推的局部最优参数。\n\n历史轨迹没有激发的谱方向，单靠观察旧迭代无法辨认。作者给出从轨迹估计谱上端点的条件，并在下降不足时退回基本投影步。在精确算术和局部初始化下，即使谱估计不一致，这个保护机制仍能保证收敛到解的相位等价类。",
+      "reason": "第 5 节把主方向缺失、整体相位干扰和估计误差分开。残差很小仍可能漏掉决定加速参数的方向，这对判断能否信任历史外推很重要。"
+    },
+    {
+      "arxiv_id": "2605.17819",
+      "version": 5,
+      "title": "An ODE-Based Implicit Accelerated Primal-Dual Method for Nonsmooth Convex Optimization with Linear Equality Constraints",
+      "authors": [
+        "Chise Ishii",
+        "Yasushi Narushima"
+      ],
+      "submitted": "2026-05-18",
+      "updated": "2026-12-24",
+      "directions": [
+        "historical-information",
+        "constrained-feasibility"
+      ],
+      "arxiv_url": "https://arxiv.org/abs/2605.17819v5",
+      "abstract": "We study the continuous-time dynamics of primal-dual algorithms for linearly constrained convex optimization problems and provide a quantitative convergence analysis using Lyapunov functions. Accelerated rates for such problems usually require a smooth or strongly convex objective, excluding many nonsmooth models such as sparse and low-rank models. We analyze a second-order primal-dual ordinary differential inclusion (ODI) for problems whose objective is proper, lower semicontinuous, and convex, but not necessarily differentiable. Assuming only a flatness condition on the Lagrangian, which every convex objective satisfies and which covers flat problems, whose objective grows more slowly than any quadratic near the solutions, we show that, once the trajectory stays near a saddle point, the Lagrangian gap decays at the accelerated rate O(1/t^2) for suitable parameters, that flatter problems admit a wider range of the acceleration parameters, and give explicit rates otherwise; when an error bound also holds and the primal solution is unique, the same rate holds in an additional range. We then derive an accelerated primal-dual algorithm by a fully implicit discretization of the ODI, with the new dual variable computed by an inner solver. A discrete Lyapunov analysis shows that the Lagrangian gap decays as O(1/k^2) once the iterates enter a neighborhood of a saddle point. In both settings, the constraint violation and the objective error also decay at this rate for suitable parameters. Numerically, acceleration pays off on flat problems, which satisfy no error bound, whereas implicit methods without acceleration are faster on problems that are not flat.",
+      "order": 18,
+      "summary": "对线性等式约束问题 $\\min_{Ax=b}F(x)$，目标 $F$ 可以是不可微的凸函数。作者从二阶原始–对偶动力系统推导带惯性的全隐式迭代，利用内层求解器更新对偶变量。\n\n当迭代进入满足局部能量条件的鞍点邻域，且内层误差受到控制时，适当选择参数可使相对鞍点的拉格朗日间隙按 $O(1/k^2)$ 衰减。进一步选取加速参数，约束违反量和目标误差也能达到同阶。这里的 $k$ 只统计外层迭代。",
+      "reason": "论文在离散能量估计中保留内层误差，并比较去掉惯性项后的表现。读者可以据此区分外层加速与每步隐式求解的成本。"
+    }
+  ]
+}
