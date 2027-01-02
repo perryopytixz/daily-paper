@@ -1,23 +1,25 @@
 # Daily Paper
 
-每日论文推荐，关注数学优化、数值算法与求解器领域的研究进展。
+**English** · [简体中文](./README.zh-CN.md)
 
-**[访问网站 ↗](https://perryopytixz.github.io/daily-paper/)**
+A daily selection of arXiv papers on mathematical optimization, numerical algorithms, and solvers.
 
-## 栏目介绍
+**[Visit the website ↗](https://perryopytixz.github.io/daily-paper/)**
 
-- **Daily Paper**　数学优化领域的理论、算法与前沿研究。
-- **Daily Solvers**　数值求解算法、求解器及其研发进展。
+## Editions
 
-## 阅读与浏览
+- **[Daily Paper](https://perryopytixz.github.io/daily-paper/)** covers new theoretical results and algorithms in mathematical optimization.
+- **[Daily Solvers](https://perryopytixz.github.io/daily-paper/#edition=solvers)** covers numerical methods and the design and implementation of solvers.
 
-- **每日推荐**　提供论文原文、英文摘要、中文导读及推荐理由。
-- **每日速览**　快速浏览前沿亮点与特别推荐。
-- **分类与搜索**　支持按研究方向和关键词查找论文。
-- **历史归档**　按日期浏览往期推荐。
+## Reading and search
 
-## Acknowledgements
+- **Papers** · Each entry links to the paper and includes its English abstract and a Chinese guide to the main ideas and why we recommend it.
+- **Highlights** · View or download the daily highlight sheets from the past seven days.
+- **Recent issues** · Search by keyword or filter by topic across the current week and the previous two weeks.
+- **Archives** · Search all issues of [Daily Paper](https://perryopytixz.github.io/daily-paper/archive/index.html) or [Daily Solvers](https://perryopytixz.github.io/daily-paper/archive/solvers.html), filter by month, or browse by date.
 
-感谢 [arXiv](https://arxiv.org/) 提供开放的学术论文资源。
+## Acknowledgments
 
-论文版权归原作者及相应权利人所有。中文导读与推荐理由仅供学术交流，具体内容请以原文为准。
+We thank [arXiv](https://arxiv.org/) for making these papers openly available.
+
+Copyright remains with the authors and other rights holders. The guides and recommendations are for academic discussion. Please refer to the original papers for the authors’ results and conclusions.

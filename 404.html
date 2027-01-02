@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Paper</title>
+<p>Page unavailable. <a href="/daily-paper/archive/">Browse the archive</a></p>
+<script>
+  const match = location.pathname.match(/\/archive\/(\d{4}-\d{2}-\d{2})\.html$/);
+  if (match) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    params.set('date', match[1]);
+    location.replace('read.html?date=' + match[1] + '#' + params);
+  }
+</script></html>

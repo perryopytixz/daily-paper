@@ -1,7 +1,42 @@
-(() => {
+(async () => {
   'use strict';
   const root = document.getElementById('dp-design');
-  const { config, dates, digests, solverDigests, demo, archive, archived } = JSON.parse(document.getElementById('daily-paper-data').textContent);
+  const { config, dates, digests, solverDigests, demo, archive, archived, recentStart } = JSON.parse(document.getElementById('daily-paper-data').textContent);
+  const archiveURL = date => date >= recentStart ? '../' : `read.html?date=${date}`;
+  if (archived && !dates.length) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const date = params.get('date') || new URLSearchParams(location.search).get('date');
+    const solvers = params.get('edition') === 'solvers';
+    const index = solvers ? 'solvers.html' : 'index.html';
+    root.querySelector('.dp-archive').href = index;
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !(archive.paper.includes(date) || archive.solvers.includes(date))) {
+      location.replace(index);
+      return;
+    }
+    if (date >= recentStart) {
+      params.set('date', date);
+      location.replace('../#' + params);
+      return;
+    }
+    const status = root.querySelector('#dp-status');
+    status.textContent = 'Loading issue…';
+    try {
+      const [response, { paperHTML }] = await Promise.all([fetch(date + '.json'), import('./text.js')]);
+      if (!response.ok) throw new Error('Issue unavailable');
+      const issue = await response.json();
+      for (const [edition, list] of [['paper', digests], ['solvers', solverDigests]]) {
+        const digest = issue[edition];
+        if (!digest && !archive[edition].includes(date)) continue;
+        if (digest?.date !== date) throw new Error('Wrong issue');
+        for (const paper of digest.papers) paper.html = paperHTML(window.katex, paper);
+        list.push(digest);
+      }
+      dates.push(date);
+    } catch {
+      status.textContent = 'Could not load this issue. Reload the page or open Archive to choose another date.';
+      return;
+    }
+  }
   const displayWeeks = config.display_weeks;
   const editions = {
     paper: { ...config, digests },
@@ -56,7 +91,7 @@
     selectEdition(params.get('edition'));
     const requested = params.get('date');
     if (requested && !dates.includes(requested) && archive?.[state.edition].includes(requested)) {
-      location.replace((archived ? '' : 'archive/') + requested + '.html#' + params);
+      location.replace((archived ? archiveURL(requested) : `archive/read.html?date=${requested}`) + '#' + params);
       return;
     }
     state.expired = Boolean(requested && !dates.includes(requested));
@@ -64,6 +99,16 @@
     state.direction = params.get('direction') || 'all';
     state.query = (params.get('q') || '').slice(0, 200);
     render();
+    const id = params.get('paper');
+    if (id && !state.expired && !state.query) {
+      const article = document.getElementById(paperElementId(id));
+      if (article) {
+        article.tabIndex = -1;
+        article.dataset.located = '';
+        article.focus({ preventScroll: true });
+        article.scrollIntoView({ block: 'start' });
+      }
+    }
   }
   function dayParams(date) {
     const params = new URLSearchParams({ date });
@@ -104,7 +149,7 @@
       const links = archive[state.edition];
       const previous = links.find(date => date < state.date);
       const next = links.findLast(date => date > state.date);
-      const adjacent = (date, label) => date ? `<a href="${date}.html#${escape(dayParams(date))}">${label}</a>` : '<span></span>';
+      const adjacent = (date, label) => date ? `<a href="${archiveURL(date)}#${escape(dayParams(date))}">${label}</a>` : '<span></span>';
       const latest = state.edition === 'solvers' ? '../#edition=solvers' : '../';
       root.querySelector('.dp-calendar').innerHTML = `<nav class="dp-issue-nav" aria-label="Browse issues">
         ${adjacent(previous, '‹ Previous')}<a href="${latest}">Latest</a>${adjacent(next, 'Next ›')}</nav>`;
