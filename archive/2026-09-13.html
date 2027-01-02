@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Daily Paper</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/style.css?v=2214d3af0357">
+  <script id="daily-paper-data" type="application/json">{"config":{"title":"Daily Paper","subtitle":"Optimization research digest","archive_url":"archive/index.html","display_weeks":3,"timezone":"Asia/Singapore","directions":[{"id":"optimization-frontiers","name":"Optimization Frontiers"},{"id":"historical-information","name":"Historical Information-based Optimization"},{"id":"distributed","name":"Distributed Optimization"},{"id":"constrained-feasibility","name":"Constrained Optimization and Feasibility"},{"id":"asynchronous-distributed","name":"Asynchronous Distributed Optimization"},{"id":"stochastic","name":"Stochastic Optimization"},{"id":"safety-critical","name":"Safety-critical Optimization"},{"id":"time-varying-networks","name":"Optimization over Time-varying Networks"}],"solvers":{"title":"Daily Solvers","subtitle":"Linear Systems & Mixed-Integer Optimization","archive_url":"archive/solvers.html","directions":[{"id":"linear-system-solvers","name":"Linear System Solvers"},{"id":"mixed-integer-optimization","name":"Mixed-Integer Optimization"},{"id":"continuous-optimization-solvers","name":"Continuous Optimization Solvers"},{"id":"solver-engineering","name":"Solver Engineering"},{"id":"high-performance-computing","name":"High-Performance Computing"},{"id":"learning-for-solvers","name":"Learning for Solvers"},{"id":"surveys-benchmarks","name":"Surveys & Benchmarks"}]}},"dates":["2026-09-13"],"demo":false,"archive":{"paper":["2027-01-02","2027-01-01","2026-12-31","2026-12-30","2026-12-29","2026-12-28","2026-12-27","2026-12-26","2026-12-25","2026-12-24","2026-12-23","2026-12-22","2026-12-21","2026-12-20","2026-12-19","2026-12-18","2026-12-17","2026-12-16","2026-12-15","2026-12-14","2026-12-13","2026-12-12","2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07","2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-29","2026-11-28","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-22","2026-11-21","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-15","2026-11-14","2026-11-12","2026-11-11","2026-11-10","2026-11-09","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02","2026-11-01","2026-10-31","2026-10-30","2026-10-29","2026-10-28","2026-10-27","2026-10-26","2026-10-25","2026-10-24","2026-10-23","2026-10-22","2026-10-21","2026-10-20","2026-10-19","2026-10-18","2026-10-17","2026-10-16","2026-10-15","2026-10-14","2026-10-13","2026-10-12","2026-10-11","2026-10-10","2026-10-09","2026-10-08","2026-10-07","2026-10-06","2026-10-05","2026-10-04","2026-10-03","2026-10-02","2026-10-01","2026-09-30","2026-09-29","2026-09-28","2026-09-27","2026-09-26","2026-09-25","2026-09-24","2026-09-23","2026-09-22","2026-09-21","2026-09-20","2026-09-19","2026-09-18","2026-09-17","2026-09-16","2026-09-15","2026-09-14","2026-09-13","2026-09-12","2026-09-11","2026-09-10","2026-09-09","2026-09-08","2026-09-07","2026-09-06"],"solvers":["2027-01-02"]},"archived":true,"digests":[{"date":"2026-09-13","status":"complete","frontiers_status":"no_matches","papers":[]}],"solverDigests":[]}</script>
+  <script defer src="../assets/app.js?v=850a7149d59c"></script>
+</head>
+<body>
+<div id="dp-design" data-style="serif">
+  <div class="dp-preview" hidden>Design preview · Illustrative content only</div>
+  <header class="dp-header">
+    <div class="dp-identity">
+      <nav class="dp-editions" aria-label="Research digests">
+        <button type="button" class="dp-brand" data-edition="paper" aria-pressed="true">Daily Paper</button>
+        <button type="button" class="dp-brand" data-edition="solvers" aria-pressed="false">Daily Solvers</button>
+      </nav>
+      <div class="dp-subbrand">Optimization research digest</div>
+    </div>
+    <a class="dp-archive" href="index.html" aria-label="Archive">Archive&nbsp;↗</a>
+  </header>
+  <div class="dp-layout">
+    <aside class="dp-sidebar" aria-label="Research directions">
+      <p class="dp-side-label">RESEARCH DIRECTIONS</p>
+      <nav class="dp-directions" aria-label="Filter by research direction"></nav>
+      <select class="dp-mobile-direction" aria-label="Filter by research direction"></select>
+      <div class="dp-side-note"><strong id="dp-window-label"></strong>Browse all dates in the archive.</div>
+    </aside>
+    <main class="dp-main">
+      <div class="dp-calendar">
+        <div class="dp-week-navigation"><span id="dp-week-range"></span><div class="dp-week-arrows"><button type="button" class="dp-week-arrow" data-week-step="1" aria-label="Previous week"><span aria-hidden="true">‹</span></button><button type="button" class="dp-week-arrow" data-week-step="-1" aria-label="Next week"><span aria-hidden="true">›</span></button></div></div>
+        <nav class="dp-week-tabs" aria-label="Choose a recent week"></nav>
+        <nav class="dp-datebar" aria-label="Select a day in this week"></nav>
+        <p class="dp-range-hint"></p>
+      </div>
+      <div class="dp-search" role="search" aria-label="Search this issue">
+        <label class="dp-sr-only" for="dp-search-input">Search titles, authors, arXiv IDs or Chinese guides</label>
+        <div class="dp-search-field">
+          <svg class="dp-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg>
+          <input id="dp-search-input" type="search" placeholder="Search papers…" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dp-search-hint">
+          <button type="button" class="dp-search-clear" data-clear-search hidden>Clear</button>
+        </div>
+        <p id="dp-search-hint">Titles, authors, arXiv IDs and Chinese guides · This issue</p>
+      </div>
+      <div class="dp-heading">
+        <div><h1 id="dp-date-title"></h1><p class="dp-meta" id="dp-status"></p></div>
+        <button type="button" class="dp-view-overview" lang="zh-CN" aria-haspopup="dialog" aria-controls="dp-overview" hidden>
+          <span>查看速览图</span><span class="dp-overview-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <dialog id="dp-overview" aria-labelledby="dp-overview-title" lang="zh-CN">
+        <div class="dp-overview-bar">
+          <strong id="dp-overview-title"></strong>
+          <a class="dp-overview-save" download>下载图片</a>
+          <button type="button" class="dp-overview-close" aria-label="关闭速览图" autofocus>×</button>
+        </div>
+        <div class="dp-overview-body">
+          <p class="dp-overview-state" role="status"></p>
+          <img class="dp-overview-img" alt="" width="720" hidden>
+        </div>
+      </dialog>
+      <div id="dp-results" aria-live="polite"></div>
+      <noscript>Please enable JavaScript to browse papers by date and direction.</noscript>
+      <footer class="dp-footer">
+        <span class="dp-footer-range"></span>
+        <span class="dp-visit-counter" lang="zh-CN" role="status" hidden>
+          <img class="dp-visit-badge" alt="本站累计访问次数" height="20" loading="eager" decoding="async" referrerpolicy="no-referrer" hidden>
+          <span class="dp-visit-fallback">本站累计访问 <span class="dp-visit-status">读取中…</span></span>
+        </span>
+      </footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>
